@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Code Is Slop: slide-by-slide guide</title>
+<meta name="claude:search" content="A slide-by-slide study guide to a conference talk on keeping code quality high while AI coding agents ship thousands of pull requests. Each slide has its timestamp, what it shows, what it means and the action step it implies, followed by a consolidated checklist. Clean black-and-white layout with a yellow accent and an inverted pyramid diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mute:light-dark(#5a5a56,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#ecece8);--acc:#ffe600;--accink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+a{color:inherit}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:clamp(28px,5vw,64px) 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.hero p{max-width:60ch}
+.meta{color:var(--mute);font-size:14px}
+.mark{background:var(--acc);color:var(--accink);padding:0 .2em}
+.do{border-top:3px solid var(--line);padding-top:14px;margin-top:20px}
+.do ol{margin:8px 0 0;padding-left:1.2em}
+.do li{margin:4px 0}
+figure{margin:0;background:var(--plane);padding:clamp(16px,3vw,32px)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="meta">Lauren Tan (poteto), SpaceXSI · AI Engineer Code Summit · 17:31</p>
+      <h1>Trust agents by fixing the code they learn from, not the prompts you give them</h1>
+      <p>The talk argues that agent output is only as good as the codebase, checks and verification around it. Her team reports about <span class="mark">11,000 PRs in a month</span> with a revert rate near 0.5%, after roughly six months of building those foundations.</p>
+      <div class="do">
+        <strong>What to do first</strong>
+        <ol>
+          <li>Turn your three most repeated agent corrections into lint rules with helpful error messages.</li>
+          <li>Give agents a way to run the app and show you screenshots or video.</li>
+          <li>Automate nothing until those two are solid.</li>
+        </ol>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 520 380" role="img" aria-label="Inverted pyramid: codebase at the wide top, then static analysis, verification, prose and human review at the narrow bottom, with cost rising downward">
+        <g font-family="Hanken Grotesk,system-ui,sans-serif" fill="currentColor">
+          <polygon points="60,20 500,20 280,360" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="86" y1="80" x2="474" y2="80" stroke="currentColor"/>
+          <line x1="125" y1="140" x2="435" y2="140" stroke="currentColor"/>
+          <line x1="164" y1="200" x2="396" y2="200" stroke="currentColor"/>
+          <line x1="203" y1="260" x2="357" y2="260" stroke="currentColor"/>
+          <polygon points="60,20 500,20 474,80 86,80" fill="#ffe600"/>
+          <text x="280" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#111">Codebase</text>
+          <text x="280" y="68" text-anchor="middle" font-size="12" fill="#111">API design, architecture, refactoring</text>
+          <text x="280" y="110" text-anchor="middle" font-size="18" font-weight="500">Static analysis</text>
+          <text x="280" y="128" text-anchor="middle" font-size="12">lint, types, compilers, tests</text>
+          <text x="280" y="172" text-anchor="middle" font-size="17" font-weight="500">Verification</text>
+          <text x="280" y="189" text-anchor="middle" font-size="12">runtime, formal</text>
+          <text x="280" y="232" text-anchor="middle" font-size="16" font-weight="500">Prose</text>
+          <text x="280" y="248" text-anchor="middle" font-size="11">rules, skills, agents.md</text>
+          <text x="280" y="290" text-anchor="middle" font-size="13" font-weight="500">Human</text>
+          <text x="280" y="306" text-anchor="middle" font-size="13" font-weight="500">review</text>
+          <line x1="24" y1="30" x2="24" y2="340" stroke="currentColor" stroke-width="2"/>
+          <polygon points="17,334 31,334 24,352" />
+          <text x="34" y="200" font-size="13" transform="rotate(90 34 200)">cost rises</text>
+        </g>
+      </svg>
+      <figcaption>Her "poteto pyramid", redrawn. Spend most effort at the wide, cheap top; reach the narrow, costly bottom least often.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-top:3px solid var(--line);border-bottom:1px solid var(--plane)}
+nav .scroll{display:flex;gap:4px;white-space:nowrap;padding:8px 0}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--acc);color:var(--accink);outline:none}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav aria-label="Sections"><div class="wrap scroll">
+  <a href="#s1">1 · Opening</a><a href="#s2">2 · Pyramid and codebase</a><a href="#s3">3 · Dune</a><a href="#s4">4 · Comments to lint</a><a href="#s5">5 · Runtime verification</a><a href="#s6">6 · Formal and UI testing</a><a href="#s7">7 · Token spend</a><a href="#s8">8 · Results</a><a href="#s9">9 · Foundations first</a><a href="#check">Checklist</a>
+</div></nav>
+
+<style>
+section.ch{padding:clamp(36px,5vw,64px) 0 8px}
+.ch>.wrap>h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
+.ch>.wrap>.lead{color:var(--mute);max-width:70ch;margin:0 0 20px}
+.slide{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);border-top:1px solid var(--plane);padding:18px 0}
+.slide .t{font-size:28px;font-weight:700;line-height:1}
+.slide .t small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:6px}
+.slide h3{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.slide p{margin:0}
+.slide .act p{background:var(--plane);padding:10px 12px}
+.slide.key .act p{background:var(--acc);color:var(--accink)}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.slide{grid-template-columns:minmax(0,1fr)}.slide .t{font-size:22px}}
+</style>
+
+<section class="ch" id="s1"><div class="wrap">
+<h2>1 · Turning slop into gold</h2>
+<p class="lead">Opening framing: anyone can now produce code at huge volume, so the real skill is keeping quality up while doing it.</p>
+<p class="note">Slides below are reconstructed from the talk's transcript and the official talk page, with one checked against the video frame (the pyramid). Wording is a summary, not the slide text.</p>
+
+<div class="slide"><div class="t">01<small>0:12</small></div>
+<div><h3>Shows</h3><p>Title and intro: she works on Grok Bot at SpaceXSI. Show of hands: who has looked at someone else's code and judged it slop?</p></div>
+<div><h3>Means</h3><p>Everyone distrusts code they didn't write. That distrust is the problem the talk sets out to solve for agent-written code.</p></div>
+<div class="act"><h3>Action</h3><p>Notice where you currently distrust agent code. Those spots are where your guardrails are missing.</p></div></div>
+
+<div class="slide"><div class="t">02<small>0:42</small></div>
+<div><h3>Shows</h3><p>She shipped about 3,000 pull requests to production in one month.</p></div>
+<div><h3>Means</h3><p>Volume used to be irrelevant except for rare outliers. With agents it becomes normal, so quality controls must scale with it.</p></div>
+<div class="act"><h3>Action</h3><p>Don't treat PR count as the goal. Treat it as a stress test of your quality system.</p></div></div>
+
+<div class="slide"><div class="t">03<small>0:54</small></div>
+<div><h3>Shows</h3><p>"Coding machines": famously productive engineers, such as Bret Taylor rewriting Google Maps over a weekend.</p></div>
+<div><h3>Means</h3><p>Agents let any engineer reach that output level.</p></div>
+<div class="act"><h3>Action</h3><p>No action. Context for the thesis.</p></div></div>
+
+<div class="slide key"><div class="t">04<small>1:11</small></div>
+<div><h3>Shows</h3><p>Thesis: the engineer's job is now to keep or raise code quality while massively increasing productivity.</p></div>
+<div><h3>Means</h3><p>Speed alone isn't the job. Speed without a quality system just produces more slop.</p></div>
+<div class="act"><h3>Action</h3><p>Measure quality signals (reverts, bugs, performance) alongside output from day one.</p></div></div>
+
+<div class="slide key"><div class="t">05<small>1:23</small></div>
+<div><h3>Shows</h3><p>It's about trust: not blind trust, but investing in the agent's environment so it reliably does the right thing. Some call this a software factory.</p></div>
+<div><h3>Means</h3><p>Trust is earned by the environment, not by the model or the prompt.</p></div>
+<div class="act"><h3>Action</h3><p>Budget time for environment work (checks, structure, verification), not just feature work.</p></div></div>
+
+<div class="slide"><div class="t">06<small>1:42</small></div>
+<div><h3>Shows</h3><p>It took her six months to reach thousands of PRs, many shipped while she slept. She expects others to get there faster.</p></div>
+<div><h3>Means</h3><p>This is an incremental build-up, not a switch you flip.</p></div>
+<div class="act"><h3>Action</h3><p>Plan this as a multi-month programme with small weekly improvements.</p></div></div>
+</div></section>
+
+<section class="ch" id="s2"><div class="wrap">
+<h2>2 · The pyramid and codebase quality</h2>
+<p class="lead">Where to spend effort, and why the codebase itself is the most important input an agent gets.</p>
+
+<div class="slide key"><div class="t">07<small>2:03</small></div>
+<div><h3>Shows</h3><p>The inverted "poteto pyramid": codebase, static analysis, verification, prose, human review, with cost rising toward the bottom.</p></div>
+<div><h3>Means</h3><p>The top two layers are deterministic and constrain agents by default. Verification checks behaviour and intent. Prose needs judgment, so it's least reliable. Human review is the most expensive.</p></div>
+<div class="act"><h3>Action</h3><p>For every problem, try to solve it at the highest layer possible. Write a rule in prose only if code can't express it.</p></div></div>
+
+<div class="slide key"><div class="t">08<small>3:01</small></div>
+<div><h3>Shows</h3><p>Agents' outputs follow their inputs, and your codebase is one of the largest inputs.</p></div>
+<div><h3>Means</h3><p>A correction written in code is reproducible. A correction written in agents.md may or may not be followed.</p></div>
+<div class="act"><h3>Action</h3><p>Each time you correct an agent, ask: can this become a lint rule, type, test or API change instead of a new line of instructions?</p></div></div>
+
+<div class="slide"><div class="t">09<small>3:27</small></div>
+<div><h3>Shows</h3><p>The codebase as a garden. In 2024 she reviewed about 3 PRs a day; now it's more like 300. Code arrives as a continuous stream.</p></div>
+<div><h3>Means</h3><p>Each engineer is effectively running a team of hundreds of agents, so the codebase grows organically.</p></div>
+<div class="act"><h3>Action</h3><p>Stop relying on reading every PR. Shift effort to shaping what the stream grows around.</p></div></div>
+
+<div class="slide"><div class="t">10<small>4:03</small></div>
+<div><h3>Shows</h3><p>A building growing around concrete foundations: constraints and guardrails are what new code grows around.</p></div>
+<div><h3>Means</h3><p>Engineering is becoming gardening: you set structure and let growth happen within it.</p></div>
+<div class="act"><h3>Action</h3><p>Write down the 5–10 structural rules your codebase should always obey, then enforce them in code.</p></div></div>
+
+<div class="slide key"><div class="t">11<small>4:26</small></div>
+<div><h3>Shows</h3><p>Weeds and pests: workarounds, anti-patterns, deprecated code and tech debt get copied by the next agent because they look like the established pattern.</p></div>
+<div><h3>Means</h3><p>Every bad example in the repo is a template agents will multiply.</p></div>
+<div class="act"><h3>Action</h3><p>Remove or quarantine deprecated code and workarounds. Keep the codebase as pristine as possible so agents copy good patterns.</p></div></div>
+</div></section>
+
+<section class="ch" id="s3"><div class="wrap">
+<h2>3 · Dune and enforceable architecture</h2>
+<p class="lead">Real examples from the framework her team built to bake lessons into the code itself.</p>
+
+<div class="slide"><div class="t">12<small>5:00</small></div>
+<div><h3>Shows</h3><p>Dune: the team's client framework for Grok Bot, roughly "Next.js for Electron apps", packed with constraints and lint rules.</p></div>
+<div><h3>Means</h3><p>The tech isn't special. Its value is that lessons from building desktop apps are encoded as enforceable rules.</p></div>
+<div class="act"><h3>Action</h3><p>Consider a thin internal framework or shared lint config that encodes your team's hard-won lessons.</p></div></div>
+
+<div class="slide key"><div class="t">13<small>5:26</small></div>
+<div><h3>Shows</h3><p>Anything that needs nuance to use well leads to slop. Example: React's useEffect is banned in product code and allowed only inside a few Dune APIs.</p></div>
+<div><h3>Means</h3><p>The whole category of misuse is eliminated, so reviewers never need to catch it again.</p></div>
+<div class="act"><h3>Action</h3><p>List APIs agents misuse often in your stack. Ban them in product code and wrap the legitimate uses in a safe API.</p></div></div>
+
+<div class="slide key"><div class="t">14<small>6:10</small></div>
+<div><h3>Shows</h3><p>Context through directory structure. In Cursor, agents imported main-thread code into the renderer, causing jank. In Grok Bot, the two live in separate top-level folders and cross-imports are blocked.</p></div>
+<div><h3>Means</h3><p>Folder layout tells agents where code belongs, and a dependency-graph analyzer plus lint rules enforce it.</p></div>
+<div class="act"><h3>Action</h3><p>Mirror your architecture boundaries in top-level folders and add import-boundary lint rules between them.</p></div></div>
+</div></section>
+
+<section class="ch" id="s4"><div class="wrap">
+<h2>4 · Replacing comments with lint rules</h2>
+<p class="lead">Why written guidance fails with agents, and what replaces it.</p>
+
+<div class="slide"><div class="t">15<small>6:56</small></div>
+<div><h3>Shows</h3><p>Agents use markdown (docs, comments, rules, skills) to justify not doing the right thing, or over-apply a small correction as an unbreakable rule.</p></div>
+<div><h3>Means</h3><p>Prose gives agents an escape hatch and drifts out of proportion.</p></div>
+<div class="act"><h3>Action</h3><p>Audit your rules files and comments for rationalisations and over-rotated one-off corrections. Remove or convert them.</p></div></div>
+
+<div class="slide"><div class="t">16<small>7:22</small></div>
+<div><h3>Shows</h3><p>Cursor example: agents reached for imperative timers (setTimeout, requestAnimationFrame, requestIdleCallback) as quick fixes for a clash between VS Code's imperative style and React's declarative style. The hack spread to 183 timers.</p></div>
+<div><h3>Means</h3><p>An architecture mismatch plus a tolerated workaround hurt both app performance (garbage collection, jank) and agent output.</p></div>
+<div class="act"><h3>Action</h3><p>Fix the underlying architecture clash rather than tolerating a workaround. Search your repo for patch-style fixes that are multiplying.</p></div></div>
+
+<div class="slide"><div class="t">17<small>8:06</small></div>
+<div><h3>Shows</h3><p>Code comments (highlighted in red) where agents explained why the timer quick fix was justified.</p></div>
+<div><h3>Means</h3><p>Justifying comments make a bad pattern look approved, so it spreads faster.</p></div>
+<div class="act"><h3>Action</h3><p>Treat "why this hack is OK" comments as a red flag in review.</p></div></div>
+
+<div class="slide key"><div class="t">18<small>8:20</small></div>
+<div><h3>Shows</h3><p>Grok Bot bans about 99% of comments: they go stale, humans skip them, they aren't enforceable, and they give agents an excuse.</p></div>
+<div><h3>Means</h3><p>A note to the next agent is well meant but can't be trusted.</p></div>
+<div class="act"><h3>Action</h3><p>Default to no comments. Move "don't do X" knowledge into checks that fail.</p></div></div>
+
+<div class="slide key"><div class="t">19<small>8:52</small></div>
+<div><h3>Shows</h3><p>Lint rules with clear, helpful error messages that tell the agent to fix the root cause instead of patching around it.</p></div>
+<div><h3>Means</h3><p>The error message is the new instruction, and it appears exactly when needed.</p></div>
+<div class="act"><h3>Action</h3><p>For each custom lint rule, write an error message that explains the right fix, not just what's wrong.</p></div></div>
+
+<div class="slide key"><div class="t">20<small>9:10</small></div>
+<div><h3>Shows</h3><p>General principle: every correction becomes a deterministic check or a design change that removes the problem. Repeat until little is left to review and agents merge most of their own PRs.</p></div>
+<div><h3>Means</h3><p>Code review shrinks as checks grow.</p></div>
+<div class="act"><h3>Action</h3><p>Keep a running log of review comments. Convert each repeated one into a check, and track how the log shrinks.</p></div></div>
+</div></section>
+
+<section class="ch" id="s5"><div class="wrap">
+<h2>5 · Runtime verification and feature maps</h2>
+<p class="lead">Letting agents check their own work, so review becomes looking at evidence.</p>
+
+<div class="slide key"><div class="t">21<small>9:40</small></div>
+<div><h3>Shows</h3><p>Verification makes agents more autonomous. Code review has shrunk to inspecting verification artifacts: videos, screenshots, diagrams, formal checks.</p></div>
+<div><h3>Means</h3><p>You review proof that it works, not the diff line by line.</p></div>
+<div class="act"><h3>Action</h3><p>Require each agent PR to attach evidence: a screenshot, short video or test output.</p></div></div>
+
+<div class="slide key"><div class="t">22<small>10:02</small></div>
+<div><h3>Shows</h3><p>Runtime verification: the agent runs the code itself and uses the same debugging tools humans do, like the Chrome DevTools Protocol.</p></div>
+<div><h3>Means</h3><p>Agents can find their own bugs before you see the PR.</p></div>
+<div class="act"><h3>Action</h3><p>Give agents a scripted way to launch your app and drive it (DevTools Protocol, Playwright or similar).</p></div></div>
+
+<div class="slide key"><div class="t">23<small>10:21</small></div>
+<div><h3>Shows</h3><p>Feature map: a site map of every feature from the user's point of view, built into the runtime-verification skills.</p></div>
+<div><h3>Means</h3><p>Shared vocabulary, so a vague reference to "the thing in the left sidebar" maps to a precise feature.</p></div>
+<div class="act"><h3>Action</h3><p>Write a feature map for your app: each screen, feature and how to reach it. Put it where agents can read it.</p></div></div>
+
+<div class="slide"><div class="t">24<small>10:37</small></div>
+<div><h3>Shows</h3><p>Custom CLIs inside skills, so agents reuse the same driver every time.</p></div>
+<div><h3>Means</h3><p>Fewer tokens spent re-inventing the harness, and the harness itself can be tested.</p></div>
+<div class="act"><h3>Action</h3><p>Wrap repeated agent actions (launch app, log in, navigate to feature) in a small CLI that skills call.</p></div></div>
+</div></section>
+
+<section class="ch" id="s6"><div class="wrap">
+<h2>6 · Formal verification and UI testing</h2>
+<p class="lead">Heavier tools the team is experimenting with, as one more layer rather than a cure-all.</p>
+
+<div class="slide"><div class="t">25<small>10:50</small></div>
+<div><h3>Shows</h3><p>Formal verification: TLA+ to model-check major user flows such as notifications across devices and platforms; Lean to prove algorithms, such as their virtualization library being free of flicker and jitter.</p></div>
+<div><h3>Means</h3><p>It has already found real bugs, but it's still experimental and not a silver bullet.</p></div>
+<div class="act"><h3>Action</h3><p>Pick one high-risk flow or algorithm and try a formal model of it. Keep it scoped as an experiment.</p></div></div>
+
+<div class="slide"><div class="t">26<small>11:35</small></div>
+<div><h3>Shows</h3><p>Property-based testing for UIs with a library called Bombadil, which has caught UI bugs.</p></div>
+<div><h3>Means</h3><p>Generated inputs find edge cases hand-written tests miss.</p></div>
+<div class="act"><h3>Action</h3><p>Add property-based tests for one UI component or flow that breaks often.</p></div></div>
+</div></section>
+
+<section class="ch" id="s7"><div class="wrap">
+<h2>7 · Spending tokens on verification</h2>
+<p class="lead">Where the compute budget should go, and why this is newly affordable.</p>
+
+<div class="slide key"><div class="t">27<small>11:51</small></div>
+<div><h3>Shows</h3><p>A post from Cindy Sridharan: six months ago she couldn't trust agents because of subtle bugs; now about 70% of her daily tokens go into verification. Tan says her own usage looks similar.</p></div>
+<div><h3>Means</h3><p>Trust came from adding verification, not from better generation.</p></div>
+<div class="act"><h3>Action</h3><p>Check what share of your agent spend goes to verification. Move budget toward it.</p></div></div>
+
+<div class="slide"><div class="t">28<small>12:22</small></div>
+<div><h3>Shows</h3><p>None of these techniques are new. They were just too expensive to write and maintain before. Agents make them cheap, starting a golden age of testing and verification.</p></div>
+<div><h3>Means</h3><p>Tests and proofs you once skipped as uneconomical are now worth doing.</p></div>
+<div class="act"><h3>Action</h3><p>Revisit testing ideas you shelved for cost reasons and have agents write and maintain them.</p></div></div>
+
+<div class="slide"><div class="t">29<small>12:54</small></div>
+<div><h3>Shows</h3><p>Her "state chart" skill in the pstack plugin, which visualises state machines from the user's point of view.</p></div>
+<div><h3>Means</h3><p>A diagram of states is easier to review than code, and shows whether the agent understood your intent.</p></div>
+<div class="act"><h3>Action</h3><p>Ask agents to produce a state diagram for any stateful feature and review it alongside screenshots. <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack source</a></p></div></div>
+</div></section>
+
+<section class="ch" id="s8"><div class="wrap">
+<h2>8 · 11,000 PRs and a 0.5% revert rate</h2>
+<p class="lead">The claimed payoff of the investment.</p>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:8px 0 20px}
+.figs div{background:var(--bg);padding:16px}
+.figs b{display:block;font-size:clamp(28px,4vw,44px);line-height:1;font-weight:700}
+.figs span{font-size:14px;color:var(--mute)}
+.figs div:first-child{background:var(--acc);color:var(--accink)}.figs div:first-child span{color:var(--accink)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="figs">
+  <div><b>~11,000</b><span>PRs shipped by the team in one month</span></div>
+  <div><b>~0.5%</b><span>Revert rate, steady and falling relatively</span></div>
+  <div><b>227</b><span>People with at least one PR in October</span></div>
+  <div><b>~1/day</b><span>New stable client release</span></div>
+</div>
+
+<div class="slide"><div class="t">30<small>13:32</small></div>
+<div><h3>Shows</h3><p>Team velocity rising: about 11,000 PRs to production last month and roughly one stable release a day.</p></div>
+<div><h3>Means</h3><p>The foundations let output keep scaling.</p></div>
+<div class="act"><h3>Action</h3><p>Track release cadence as a health metric, not just PR count.</p></div></div>
+
+<div class="slide"><div class="t">31<small>13:54</small></div>
+<div><h3>Shows</h3><p>The core team ships more, and many drive-by contributors with little context also contribute: 227 people in October.</p></div>
+<div><h3>Means</h3><p>Guardrails let newcomers contribute safely without deep knowledge of the system.</p></div>
+<div class="act"><h3>Action</h3><p>Test your guardrails by asking whether a newcomer's agent could ship safely in your repo.</p></div></div>
+
+<div class="slide key"><div class="t">32<small>14:14</small></div>
+<div><h3>Shows</h3><p>Despite the speed, the share of reverted PRs has dropped and holds at about half a percent.</p></div>
+<div><h3>Means</h3><p>Quality held up while volume grew, which is the thesis in numbers.</p></div>
+<div class="act"><h3>Action</h3><p>Track your revert rate (and bug rate) as the main quality metric while you scale agent use.</p></div></div>
+
+<div class="slide"><div class="t">33<small>14:30</small></div>
+<div><h3>Shows</h3><p>App performance improved since launch: startup, typing, opening and switching chats are all faster, even as an Electron app.</p></div>
+<div><h3>Means</h3><p>Performance can improve under high velocity when anti-patterns are blocked.</p></div>
+<div class="act"><h3>Action</h3><p>Add performance benchmarks to CI so regressions are caught automatically.</p></div></div>
+</div></section>
+
+<section class="ch" id="s9"><div class="wrap">
+<h2>9 · Foundations before software factories</h2>
+<p class="lead">The closing advice: build the inner loop first, then automate.</p>
+
+<div class="slide key"><div class="t">34<small>15:11</small></div>
+<div><h3>Shows</h3><p>Before building a software factory, fix corrections in the codebase: add a lint rule to stop new occurrences, clean up old ones, then strengthen verification.</p></div>
+<div><h3>Means</h3><p>This work is a prerequisite to automation anyway.</p></div>
+<div class="act"><h3>Action</h3><p>For each anti-pattern: lint rule first (stop new ones), then clean up existing ones.</p></div></div>
+
+<div class="slide key"><div class="t">35<small>15:32</small></div>
+<div><h3>Shows</h3><p>If your inner coding loop produces slop, automating it just produces more slop and burns more tokens.</p></div>
+<div><h3>Means</h3><p>Automation amplifies whatever quality you already have.</p></div>
+<div class="act"><h3>Action</h3><p>Don't automate a loop until its manual version reliably produces good PRs.</p></div></div>
+
+<div class="slide"><div class="t">36<small>15:49</small></div>
+<div><h3>Shows</h3><p>Once code, static analysis, and runtime and formal verification are in place, an outer loop is easy to build: connectors, routines that start cloud agents, and projects orchestrating hundreds or thousands of agents.</p></div>
+<div><h3>Means</h3><p>The factory sits on top of the foundations, not instead of them.</p></div>
+<div class="act"><h3>Action</h3><p>When ready, add one scheduled or event-triggered agent routine and watch its output closely.</p></div></div>
+
+<div class="slide key"><div class="t">37<small>16:21</small></div>
+<div><h3>Shows</h3><p>Release loop example: each new release triggers a cloud agent project that fuzzes the whole app like a real user, opens a fix PR per bug and auto-merges it.</p></div>
+<div><h3>Means</h3><p>This works only because PRs in their codebase tend to be good by default, and most product code no longer needs deep human review.</p></div>
+<div class="act"><h3>Action</h3><p>A first version: on release, have an agent exercise the app and file bugs. Add auto-fix and auto-merge only after that proves reliable.</p></div></div>
+
+<div class="slide"><div class="t">38<small>16:56</small></div>
+<div><h3>Shows</h3><p>Closing: with solid foundations and good organic architecture, you can ship at high velocity without giving up quality.</p></div>
+<div><h3>Means</h3><p>A summary of the whole talk.</p></div>
+<div class="act"><h3>Action</h3><p>Use the checklist below to start.</p></div></div>
+</div></section>
+
+<style>
+#check{background:var(--plane);margin-top:40px;padding:clamp(36px,5vw,64px) 0}
+#check h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;align-items:start;border-top:2px solid var(--line);padding-top:10px}
+.steps li::before{content:counter(s);font-size:26px;font-weight:700;line-height:1}
+.steps label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px}
+.steps input{width:22px;height:22px;margin-top:2px;accent-color:#111;flex:none}
+.steps small{display:block;color:var(--mute);font-size:13px}
+.caveat{margin-top:36px;border-top:3px solid var(--line);padding-top:14px}
+.caveat ul{margin:6px 0 0;padding-left:1.2em}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="check"><div class="wrap">
+<h2>Action checklist, in the order to do it</h2>
+<ol class="steps">
+  <li><label><input type="checkbox" id="c1"><span>Log every correction you make to agents for a week.<small>Slides 08, 20</small></span></label></li>
+  <li><label><input type="checkbox" id="c2"><span>Turn the top three into lint rules with fix-the-root-cause error messages.<small>Slides 19, 34</small></span></label></li>
+  <li><label><input type="checkbox" id="c3"><span>Ban nuanced footgun APIs in product code; wrap legitimate uses.<small>Slide 13</small></span></label></li>
+  <li><label><input type="checkbox" id="c4"><span>Mirror architecture in top-level folders and block cross-boundary imports.<small>Slide 14</small></span></label></li>
+  <li><label><input type="checkbox" id="c5"><span>Clean out deprecated code, workarounds and justifying comments.<small>Slides 11, 15–18</small></span></label></li>
+  <li><label><input type="checkbox" id="c6"><span>Give agents a scripted way to run and drive the app.<small>Slides 22, 24</small></span></label></li>
+  <li><label><input type="checkbox" id="c7"><span>Write a feature map of the app from the user's view.<small>Slide 23</small></span></label></li>
+  <li><label><input type="checkbox" id="c8"><span>Require screenshots, video or test output on agent PRs.<small>Slide 21</small></span></label></li>
+  <li><label><input type="checkbox" id="c9"><span>Shift token budget toward verification.<small>Slides 27–28</small></span></label></li>
+  <li><label><input type="checkbox" id="c10"><span>Trial property-based or formal checks on one risky flow.<small>Slides 25–26, 29</small></span></label></li>
+  <li><label><input type="checkbox" id="c11"><span>Track revert rate, bug rate and performance as you scale.<small>Slides 32–33</small></span></label></li>
+  <li><label><input type="checkbox" id="c12"><span>Only then add automated outer loops, starting with release fuzzing.<small>Slides 35–37</small></span></label></li>
+</ol>
+<p class="note">Ticks are saved in this browser only.</p>
+
+<div class="caveat">
+<strong>Worth weighing before you copy this</strong>
+<ul>
+  <li>PR count is a weak metric on its own; many viewers compared it to counting lines of code.</li>
+  <li>Some of the volume likely comes from agents reviewing, filing issues and fixing each other's work, which can create churn.</li>
+  <li>Open question: how do humans keep a mental model of a system changing this fast?</li>
+  <li>The speaker says the setup took about six months.</li>
+</ul>
+<p class="meta">Sources: <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">video</a> · <a href="https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine">official talk page</a></p>
+</div>
+</div></section>
+
+<script>
+{
+  const boxes = document.querySelectorAll('.steps input');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('slop-checklist') || '{}'); } catch (e) {}
+  boxes.forEach(b => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem('slop-checklist', JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+}
+</script>
+</body>
+</html>
