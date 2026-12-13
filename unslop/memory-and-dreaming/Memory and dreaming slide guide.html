@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory and dreaming: slide-by-slide guide</title>
+<meta name="claude:search" content="A slide-by-slide study guide to a conference talk about memory and dreaming for self-learning AI agents. Each slide has its timestamp, what it shows, what it means and an action step, grouped into chapters with key slides highlighted. It ends with a tickable checklist, headline numbers and caveats, in a newspaper-graphics style on a pale pink page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Code w/ Claude 2026, San Francisco · Mahesh Murag, Anthropic · May 6, 2026 · about 23:40</p>
+<h1>Memory lets agents learn while they work. Dreaming lets them learn from each other.</h1>
+<p class="lede">A slide-by-slide guide to the talk "Memory and dreaming for self-learning agents": 39 slides in 8 chapters, each with what it shows, what it means and one action. Key slides are highlighted. A checklist, headline numbers and caveats are at the end.</p>
+<p class="meta"><a href="https://www.youtube.com/watch?v=RtywqDFBYnQ">Watch the video</a> · <a href="https://claude.com/code-with-claude/session/sf-memory-and-dreaming-for-self-learning-agents">Official session page</a></p>
+<div class="hero">
+<div class="box mem"><h4>Memory: during the task</h4><p>Agents read and write files in memory stores in real time, with read-only and read-write scopes, safe concurrent writes and full version history.</p><div class="flow"><span>Agent works</span><span>→ reads notes</span><span>→ writes findings</span><span>→ next agent reuses them</span></div></div>
+<div class="box dream"><h4>Dreaming: between sessions</h4><p>A background job reads many agents' recent transcripts and produces cleaner memory: new cross-agent patterns, merged duplicates, removed stale notes, verified facts.</p><div class="flow"><span>Many transcripts</span><span>→ find patterns</span><span>→ curate store</span><span>→ tomorrow's agents improve</span></div></div>
+</div>
+<div class="layers">
+<div><b>Storage</b>Where memory lives, with metadata and attribution</div>
+<div><b>Structure and content</b>Files in a hierarchy; Skills as procedural memory</div>
+<div><b>Process</b>When and how memory updates: the job dreaming takes on</div>
+</div>
+<p class="cap">The three layers of a memory system, as described at 9:39. My own diagram, not a copy of the slide.</p>
+</div>
+<nav class="scroll"><a href="#ch1">1. Introduction to agent memory</a><a href="#ch2">2. The role of memory in agents</a><a href="#ch3">3. Designing the memory system</a><a href="#ch4">4. Enterprise control and features</a><a href="#ch5">5. Introducing Dreaming</a><a href="#ch6">6. Why dreaming matters</a><a href="#ch7">7. Memory and dreaming in practice</a><a href="#ch8">8. Consolidating and using memory</a><a href="#checklist">Checklist</a><a href="#numbers">Numbers</a><a href="#caveats">Caveats</a></nav>
+<div class="wrap">
+<div class="note"><b>How this was built.</b> The slides couldn't be viewed: YouTube held the video player at a sign-in check, and the chapter thumbnails are wide stage shots where the screen can't be read. So each slide here is reconstructed from the full transcript and checked against Anthropic's session page, blog posts and API docs. Slide boundaries and titles are my best reading, and all text is my own summary.</div>
+<section class="chap" id="ch1"><h2><span>Chapter 1 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=0s">0:00</a></span>Introduction to agent memory</h2><div class="grid"><article class="slide">
+<header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=0s">0:00</a></header>
+<h3>Title: Memory and dreaming for self-learning agents</h3>
+<dl><dt>What it shows</dt><dd>The session title and speaker, Mahesh Murag of Anthropic&#x27;s platform team, at Code w/ Claude in San Francisco.</dd><dt>What it means</dt><dd>A launch talk: memory is in public beta and dreaming launches that day as a research preview.</dd><dt>Action</dt><dd class="act">Note that everything here is about Claude Managed Agents, Anthropic&#x27;s hosted agent API.</dd></dl>
+</article><article class="slide">
+<header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=43s">0:43</a></header>
+<h3>What this session covers</h3>
+<dl><dt>What it shows</dt><dd>Three parts: why memory matters, how to design memory for frontier agents, and dreaming.</dd><dt>What it means</dt><dd>The talk moves from the idea, to the design choices, to a working demo.</dd><dt>Action</dt><dd class="act">Skim the chapter list below and jump to the part you need.</dd></dl>
+</article><article class="slide">
+<header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=55s">0:55</a></header>
+<h3>Each primitive lets agents do more</h3>
+<dl><dt>What it shows</dt><dd>A progression of building blocks: MCP for tools and data, Claude Code and the Agent SDK as harnesses, Skills (October) for new abilities.</dd><dt>What it means</dt><dd>Each one got out of the model&#x27;s way and handed it more of its environment to manage.</dd><dt>Action</dt><dd class="act">Map which of these you already use; memory builds on top of them.</dd></dl>
+</article><article class="slide">
+<header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=118s">1:58</a></header>
+<h3>The unsolved problem</h3>
+<dl><dt>What it shows</dt><dd>Continuous self-learning and managing context over long tasks.</dd><dt>What it means</dt><dd>Agents can run for hours, but each run starts from zero and forgets what it learned.</dd><dt>Action</dt><dd class="act">Write down where your agents repeat the same work or the same mistake across runs.</dd></dl>
+</article></div></section><section class="chap" id="ch2"><h2><span>Chapter 2 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=128s">2:08</a></span>The role of memory in agents</h2><div class="grid"><article class="slide key">
+<header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=128s">2:08</a><span class="badge">Key slide</span></header>
+<h3>Memory is the next primitive</h3>
+<dl><dt>What it shows</dt><dd>Memory as the path to agents that improve from their own experience.</dd><dt>What it means</dt><dd>The talk&#x27;s thesis: learning between runs is what&#x27;s missing, and memory supplies it.</dd><dt>Action</dt><dd class="act">Treat memory as part of your agent&#x27;s design, not an add-on.</dd></dl>
+</article><article class="slide key">
+<header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=140s">2:20</a><span class="badge">Key slide</span></header>
+<h3>What agents can learn</h3>
+<dl><dt>What it shows</dt><dd>Three sources: the task (success criteria, mistakes, strategies), the environment (codebases, files) and other agents.</dd><dt>What it means</dt><dd>Memory isn&#x27;t only notes about the user; it&#x27;s knowledge about the work and the system.</dd><dt>Action</dt><dd class="act">For each agent, list what it should remember under these three headings.</dd></dl>
+</article><article class="slide">
+<header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=174s">2:54</a></header>
+<h3>Self-managed memory in multi-agent systems</h3>
+<dl><dt>What it shows</dt><dd>A swarm of agents on separate tasks in one environment, building a shared picture over time.</dd><dt>What it means</dt><dd>The biggest gains come when agents learn from each other, not just themselves.</dd><dt>Action</dt><dd class="act">Identify agents in your system that share an environment and could share memory.</dd></dl>
+</article><article class="slide">
+<header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=195s">3:15</a></header>
+<h3>Memory in Claude Managed Agents: public beta</h3>
+<dl><dt>What it shows</dt><dd>The launch and its three goals: strong results by default, support for many concurrent agents, and enterprise control.</dd><dt>What it means</dt><dd>These three goals organise the rest of the design section.</dd><dt>Action</dt><dd class="act">Create a memory store and attach it to a test session.</dd></dl>
+</article><article class="slide">
+<header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=226s">3:46</a></header>
+<h3>Customer result: Rakuten</h3>
+<dl><dt>What it shows</dt><dd>Rakuten&#x27;s internal knowledge agents made far fewer first-pass mistakes, with better token use, cost and latency.</dd><dt>What it means</dt><dd>Agents caught mistakes and passed them to the next run. Captions say 90%; Anthropic&#x27;s blog says 97% fewer errors, 27% lower cost, 34% lower latency.</dd><dt>Action</dt><dd class="act">Pick one metric (first-try errors, tokens per task) to measure before and after you add memory.</dd></dl>
+</article></div></section><section class="chap" id="ch3"><h2><span>Chapter 3 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=260s">4:20</a></span>Designing the memory system</h2><div class="grid"><article class="slide">
+<header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=260s">4:20</a></header>
+<h3>Requirement 1: maximise intelligence by default</h3>
+<dl><dt>What it shows</dt><dd>The first and most important design requirement.</dd><dt>What it means</dt><dd>Memory should make the agent smarter with no tuning from you.</dd><dt>Action</dt><dd class="act">Start with the defaults before adding custom memory logic.</dd></dl>
+</article><article class="slide">
+<header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=276s">4:36</a></header>
+<h3>Earlier memory designs</h3>
+<dl><dt>What it shows</dt><dd>CLAUDE.md in Claude Code (notes the agent and user leave in one file) and the SDK&#x27;s memory tool with fixed parameters.</dd><dt>What it means</dt><dd>Both were useful but constrained; they decided too much for the model.</dd><dt>Action</dt><dd class="act">If you still hand-maintain one big notes file, plan to move to a store the agent manages.</dd></dl>
+</article><article class="slide key">
+<header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=325s">5:25</a><span class="badge">Key slide</span></header>
+<h3>Memory as a file system</h3>
+<dl><dt>What it shows</dt><dd>Memory modelled as files in a hierarchy that Claude manages itself with bash and grep.</dd><dt>What it means</dt><dd>Same bet as Skills: agents are already good at managing files, so give memory the same shape.</dd><dt>Action</dt><dd class="act">Let the agent organise files; keep many small focused files rather than a few large ones.</dd></dl>
+</article><article class="slide">
+<header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=350s">5:50</a></header>
+<h3>Newer models are better at file-based memory</h3>
+<dl><dt>What it shows</dt><dd>Claude Opus 4.7 (then the latest) was best-in-class at deciding what to remember and how to structure it.</dd><dt>What it means</dt><dd>The design leans on model judgment, so it improves as models improve.</dd><dt>Action</dt><dd class="act">Use the strongest model you can afford for agents that write memory.</dd></dl>
+</article><article class="slide">
+<header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=389s">6:29</a></header>
+<h3>Requirement 2: scale with multi-agent systems</h3>
+<dl><dt>What it shows</dt><dd>Developers running 10 to 15 Claude Code sessions; enterprises running hundreds or thousands of agents on shared state.</dd><dt>What it means</dt><dd>Memory has to work when many agents read and write it at once.</dd><dt>Action</dt><dd class="act">Count how many agents will touch each store at peak.</dd></dl>
+</article><article class="slide key">
+<header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=435s">7:15</a><span class="badge">Key slide</span></header>
+<h3>Permission scopes</h3>
+<dl><dt>What it shows</dt><dd>One agent with read-only access to an org-wide store (best practices, runbooks) and read-write access to a working store.</dd><dt>What it means</dt><dd>Mix and match stores per session to separate stable knowledge from scratch notes.</dd><dt>Action</dt><dd class="act">Make reference knowledge read-only; give write access only where agents must learn.</dd></dl>
+</article><article class="slide">
+<header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=464s">7:44</a></header>
+<h3>Concurrency</h3>
+<dl><dt>What it shows</dt><dd>Optimistic concurrency: an agent checks a content hash before writing, so it won&#x27;t overwrite another agent&#x27;s update.</dd><dt>What it means</dt><dd>Safe shared memory without locks.</dd><dt>Action</dt><dd class="act">In your own API writes, send the content_sha256 precondition and retry on mismatch.</dd></dl>
+</article></div></section><section class="chap" id="ch4"><h2><span>Chapter 4 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=492s">8:12</a></span>Enterprise control and features</h2><div class="grid"><article class="slide">
+<header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=491s">8:11</a></header>
+<h3>Requirement 3: developer and enterprise control</h3>
+<dl><dt>What it shows</dt><dd>The property customers asked for most: control over production agents.</dd><dt>What it means</dt><dd>Memory must be inspectable and predictable before companies trust it.</dd><dt>Action</dt><dd class="act">Decide who in your team reviews memory and how often.</dd></dl>
+</article><article class="slide key">
+<header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=505s">8:25</a><span class="badge">Key slide</span></header>
+<h3>Version history and attribution</h3>
+<dl><dt>What it shows</dt><dd>A full log of every memory change, with which agent, session and time made it; agents can read the log too.</dd><dt>What it means</dt><dd>You can trace any decision back to the note that caused it, and undo it.</dd><dt>Action</dt><dd class="act">Use versions to audit, roll back bad edits and redact sensitive data (kept 30 days).</dd></dl>
+</article><article class="slide">
+<header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=540s">9:00</a></header>
+<h3>A standalone, portable API</h3>
+<dl><dt>What it shows</dt><dd>Memory reachable outside agent sessions: PII scanning, separate cleanup pipelines, cloning to other systems.</dd><dt>What it means</dt><dd>No lock-in; memory is your data to process as you like.</dd><dt>Action</dt><dd class="act">Set up a periodic scan for personal or secret data in memory.</dd></dl>
+</article><article class="slide key">
+<header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=579s">9:39</a><span class="badge">Key slide</span></header>
+<h3>Three layers of a memory system</h3>
+<dl><dt>What it shows</dt><dd>Storage (data and metadata), structure and content (files, Skills as procedural memory), and process (when and how memory updates).</dd><dt>What it means</dt><dd>The memory API solves storage and structure; process is the hard part left.</dd><dt>Action</dt><dd class="act">Write one line for each layer describing how your system handles it.</dd></dl>
+</article><article class="slide">
+<header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=632s">10:32</a></header>
+<h3>Limits seen at scale</h3>
+<dl><dt>What it shows</dt><dd>Sessions missing what other agents already learned, shared mistakes repeated, and stores not kept tidy.</dd><dt>What it means</dt><dd>Each agent only sees its own task, so nobody maintains the whole store.</dd><dt>Action</dt><dd class="act">Look for duplicate or stale notes in any shared memory you already run.</dd></dl>
+</article></div></section><section class="chap" id="ch5"><h2><span>Chapter 5 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=681s">11:21</a></span>Introducing Dreaming</h2><div class="grid"><article class="slide key">
+<header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=679s">11:19</a><span class="badge">Key slide</span></header>
+<h3>Introducing dreaming</h3>
+<dl><dt>What it shows</dt><dd>Dreaming: a process that looks across recent sessions for patterns and mistakes and writes organised, current memory. Research preview.</dd><dt>What it means</dt><dd>This is the answer to the process layer.</dd><dt>Action</dt><dd class="act">Request research-preview access if you want to try it.</dd></dl>
+</article><article class="slide">
+<header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=702s">11:42</a></header>
+<h3>Customer result: Harvey</h3>
+<dl><dt>What it shows</dt><dd>Harvey saw about a 6x increase in task completion on one realistic legal scenario.</dd><dt>What it means</dt><dd>Big gain, but one benchmark and customer-reported.</dd><dt>Action</dt><dd class="act">Test dreaming on one benchmark task of your own before rolling it out.</dd></dl>
+</article><article class="slide">
+<header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=734s">12:14</a></header>
+<h3>How dreaming works</h3>
+<dl><dt>What it shows</dt><dd>A batch job separate from live sessions, started from the Console or API, on a schedule or when agents finish a task.</dd><dt>What it means</dt><dd>Learning happens between runs, not during them.</dd><dt>Action</dt><dd class="act">Pick a trigger: nightly, or when a batch of agents spins down.</dd></dl>
+</article><article class="slide">
+<header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=764s">12:44</a></header>
+<h3>What a dream does</h3>
+<dl><dt>What it shows</dt><dd>Reads transcripts, finds common mistakes (like a failed tool call) and working strategies, produces updated memory you can apply or review.</dd><dt>What it means</dt><dd>Today&#x27;s docs: a dream writes a new output store and leaves the input untouched.</dd><dt>Action</dt><dd class="act">Review the first few dreams by comparing output and input stores.</dd></dl>
+</article><article class="slide">
+<header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=790s">13:10</a></header>
+<h3>The goal: tomorrow&#x27;s agents are better</h3>
+<dl><dt>What it shows</dt><dd>Continuous self-improvement where each day&#x27;s agents learn from the previous day.</dd><dt>What it means</dt><dd>The loop closes: work, dream, improve.</dd><dt>Action</dt><dd class="act">Track your chosen metric day over day once dreaming runs.</dd></dl>
+</article></div></section><section class="chap" id="ch6"><h2><span>Chapter 6 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=806s">13:26</a></span>Why dreaming matters</h2><div class="grid"><article class="slide key">
+<header><span class="no">27</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=806s">13:26</a><span class="badge">Key slide</span></header>
+<h3>Out of band</h3>
+<dl><dt>What it shows</dt><dd>Dreaming runs outside any one agent&#x27;s session: it sees many agents at once, has its own clear objective (memory quality), and adds no latency.</dd><dt>What it means</dt><dd>Separate the job of doing the task from the job of keeping memory good.</dd><dt>Action</dt><dd class="act">Don&#x27;t ask task agents to tidy memory; give that to a separate process.</dd></dl>
+</article><article class="slide">
+<header><span class="no">28</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=898s">14:58</a></header>
+<h3>Large-scale memory</h3>
+<dl><dt>What it shows</dt><dd>Memory at enterprise scale becomes a knowledge base, not just working notes, shared by hundreds or thousands of agents.</dd><dt>What it means</dt><dd>It must stay large, fresh and cheap to read.</dd><dt>Action</dt><dd class="act">Plan your store layout as a knowledge base, by topic, not by session.</dd></dl>
+</article><article class="slide">
+<header><span class="no">29</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=948s">15:48</a></header>
+<h3>Spend compute to curate</h3>
+<dl><dt>What it shows</dt><dd>Two comparisons: test-time thinking (more tokens, better answers) and a search index (build once, query cheaply many times).</dd><dt>What it means</dt><dd>Paying up front to organise memory spreads the cost across every agent that reads it later.</dd><dt>Action</dt><dd class="act">Budget dream tokens as an investment; cost grows with the number and length of sessions.</dd></dl>
+</article></div></section><section class="chap" id="ch7"><h2><span>Chapter 7 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1017s">16:57</a></span>Memory and dreaming in practice</h2><div class="grid"><article class="slide key">
+<header><span class="no">30</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1018s">16:58</a><span class="badge">Key slide</span></header>
+<h3>A frontier memory system</h3>
+<dl><dt>What it shows</dt><dd>Left: memory, read and written in real time during tasks. Right: dreaming, which verifies, organises and backfills memory between sessions.</dd><dt>What it means</dt><dd>Dreaming is the bridge from working notes to a lasting knowledge base.</dd><dt>Action</dt><dd class="act">Use both: memory for live learning, dreaming for consolidation.</dd></dl>
+</article><article class="slide">
+<header><span class="no">31</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1069s">17:49</a></header>
+<h3>Demo: an on-call agent system</h3>
+<dl><dt>What it shows</dt><dd>An SRE orchestrator reacting to alerts, spinning up triage agents and sometimes a PR agent.</dd><dt>What it means</dt><dd>A realistic many-agent workflow where repeat work is common.</dd><dt>Action</dt><dd class="act">Pick one similar workflow of yours as a pilot.</dd></dl>
+</article><article class="slide">
+<header><span class="no">32</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1088s">18:08</a></header>
+<h3>Demo: three memory stores</h3>
+<dl><dt>What it shows</dt><dd>Org-wide knowledge (read-only runbooks, SLOs, owners), an SRE store (read-write) and a codebase store.</dd><dt>What it means</dt><dd>A concrete example of the permission split.</dd><dt>Action</dt><dd class="act">Copy this three-store layout as a starting template.</dd></dl>
+</article><article class="slide">
+<header><span class="no">33</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1129s">18:49</a></header>
+<h3>Demo: the first agent investigates</h3>
+<dl><dt>What it shows</dt><dd>A P1 alert from a dispatch service; the agent checks CPU, traffic and recent deploys, then writes its findings.</dd><dt>What it means</dt><dd>Every investigation leaves a note.</dd><dt>Action</dt><dd class="act">Prompt your agents to record findings and dead ends, not just results.</dd></dl>
+</article><article class="slide">
+<header><span class="no">34</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1153s">19:13</a></header>
+<h3>Demo: the second agent skips ahead</h3>
+<dl><dt>What it shows</dt><dd>The same alert fires again; a new agent reads the note and short-circuits the repeat work.</dd><dt>What it means</dt><dd>Immediate savings in tokens and a smarter next step.</dd><dt>Action</dt><dd class="act">Measure how often repeat alerts reuse earlier notes.</dd></dl>
+</article><article class="slide">
+<header><span class="no">35</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1186s">19:46</a></header>
+<h3>Demo: version history in practice</h3>
+<dl><dt>What it shows</dt><dd>Each change shows the agent, time and the precondition hash.</dd><dt>What it means</dt><dd>This is what makes memory acceptable in production.</dd><dt>Action</dt><dd class="act">Check the history view whenever an agent behaves unexpectedly.</dd></dl>
+</article></div></section><section class="chap" id="ch8"><h2><span>Chapter 8 · <a href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1226s">20:26</a></span>Consolidating and using memory</h2><div class="grid"><article class="slide">
+<header><span class="no">36</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1247s">20:47</a></header>
+<h3>Demo: starting a dream</h3>
+<dl><dt>What it shows</dt><dd>In the Claude Console&#x27;s dreaming tab, a dream over the last 7 days of sessions that touched the SRE store.</dd><dt>What it means</dt><dd>Point a dream at one store and the sessions that used it.</dd><dt>Action</dt><dd class="act">Run your first dream over a small batch of sessions.</dd></dl>
+</article><article class="slide">
+<header><span class="no">37</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1268s">21:08</a></header>
+<h3>Demo: the dream at work</h3>
+<dl><dt>What it shows</dt><dd>The dream runs as a session you can watch, with subagents reading transcripts to find learnings.</dd><dt>What it means</dt><dd>You can see exactly what it reads and why.</dd><dt>Action</dt><dd class="act">Watch one dream end to end before trusting it unattended.</dd></dl>
+</article><article class="slide key">
+<header><span class="no">38</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1301s">21:41</a><span class="badge">Key slide</span></header>
+<h3>Demo: the dream&#x27;s output</h3>
+<dl><dt>What it shows</dt><dd>A new note that alerts fire 60 seconds after an upstream CPU spike (likely bad retry logic), 5 duplicates merged into 1, a stale entry removed, and verification notes on confirmed memories.</dd><dt>What it means</dt><dd>Dreaming finds what no single agent could see, and keeps memory clean and trustworthy.</dd><dt>Action</dt><dd class="act">When reviewing a dream, check for these four kinds of change.</dd></dl>
+</article><article class="slide">
+<header><span class="no">39</span><a class="t" href="https://www.youtube.com/watch?v=RtywqDFBYnQ&t=1389s">23:09</a></header>
+<h3>Closing: agents that run for days</h3>
+<dl><dt>What it shows</dt><dd>Agents will soon run for many hours or days, and memory is what makes that possible.</dd><dt>What it means</dt><dd>Start building memory into agents now.</dd><dt>Action</dt><dd class="act">Set up memory on one production agent this month, then add dreaming.</dd></dl>
+</article></div></section>
+</div>
+<div class="wrap end">
+<div class="cols">
+<section id="checklist"><h2>Checklist</h2><div class="prog" id="prog">0 of 12 done</div><div class="bar"><i id="bar"></i></div><ul class="chk"><li><label><input type="checkbox" id="c0"><span>List what each agent should learn: task, environment, other agents</span></label></li><li><label><input type="checkbox" id="c1"><span>Create a memory store and attach it to a session</span></label></li><li><label><input type="checkbox" id="c2"><span>Let the agent organise memory as many small files</span></label></li><li><label><input type="checkbox" id="c3"><span>Make org-wide knowledge read-only; give write access only where needed</span></label></li><li><label><input type="checkbox" id="c4"><span>Use the content-hash precondition in your own API writes</span></label></li><li><label><input type="checkbox" id="c5"><span>Review version history, and know how to roll back and redact</span></label></li><li><label><input type="checkbox" id="c6"><span>Set up a scan of memory for personal or secret data</span></label></li><li><label><input type="checkbox" id="c7"><span>Write down your storage, structure and process layers</span></label></li><li><label><input type="checkbox" id="c8"><span>Request dreaming research-preview access</span></label></li><li><label><input type="checkbox" id="c9"><span>Run a first dream over a small batch of sessions and review the output</span></label></li><li><label><input type="checkbox" id="c10"><span>Schedule dreams (nightly or when agents finish)</span></label></li><li><label><input type="checkbox" id="c11"><span>Measure one metric before and after: repeat errors, tokens per task</span></label></li></ul><p class="cap">Ticks are saved in this browser only.</p></section>
+<div>
+<section id="numbers"><h2>Headline numbers</h2><div class="nums"><div class="num"><b>97%</b><span>fewer first-pass errors at Rakuten, per Anthropic&#x27;s blog (captions say 90%), with 27% lower cost and 34% lower latency</span></div><div class="num"><b>~6x</b><span>task completion for Harvey on one legal benchmark with dreaming</span></div><div class="num"><b>8</b><span>memory stores per session, 100 kB per memory, 10,000 memories per store (docs)</span></div><div class="num"><b>1 to 100</b><span>sessions per dream; a dream runs minutes to a few hours (docs)</span></div><div class="num"><b>60 s</b><span>hidden retry pattern the demo dream found across agents</span></div><div class="num"><b>5 → 1</b><span>duplicate memory entries merged in the demo</span></div></div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav"><li><b>Comments are off:</b> the video has no viewer comments, so there are no audience caveats this time.</li><li><b>Vendor talk:</b> Anthropic presenting its own product; Rakuten and Harvey results are customer-reported.</li><li><b>Rakuten figure:</b> captions say 90%; Anthropic&#x27;s memory blog says 97%. I couldn&#x27;t play the audio to check.</li><li><b>Dream output has changed:</b> the demo applies a diff; current docs say a dream writes a new store that you attach, leaving the input untouched.</li><li><b>Preview limits:</b> dreaming needs an access request, isn&#x27;t eligible for Zero Data Retention or HIPAA, and is billed at normal token rates.</li><li><b>Prompt injection:</b> agents that read untrusted content and write shared memory can pass bad notes to every later agent.</li><li><b>Dated model:</b> the talk cites Opus 4.7 as the latest; newer models have shipped since.</li></ul></section>
+</div>
+</div>
+</div>
+<footer class="wrap">Sources: the YouTube transcript; claude.com session page; Anthropic's memory launch and Managed Agents blog posts; the Memory and Dreams docs on platform.claude.com. Captions corrected: Mahes → Mahesh, Rockutin → Rakuten, S sur → SRE, GP → grep, cloud → Claude.</footer>
+<script>{
+const K="mem-dream-guide-checks";let s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}
+const boxes=[...document.querySelectorAll("ul.chk input")];
+const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};
+boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});
+upd();
+}</script>
+</body></html>

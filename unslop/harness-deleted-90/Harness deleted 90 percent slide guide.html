@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I deleted 90% of my harness: slide-by-slide guide</title>
+<meta name="claude:search" content="A slide-by-slide study guide to Philipp Schmid&#x27;s AI Engineer talk on cutting an agent harness down to a single bash tool. Each slide has its timestamp, what it shows, what it means and an action step, grouped into chapters with key slides highlighted, then a tickable checklist, headline numbers and caveats.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+.seen{background:var(--teal);color:#fff;font-size:13px;padding:1px 8px}
+.meta b{color:var(--ink)}
+</style></head>
+<body>
+<div class="wrap top">
+<p class="kick">AI Engineer Code Summit 2026 (presented by Google DeepMind) · Philipp Schmid, Google DeepMind · posted Dec 7, 2026 · 15:59</p>
+<h1>Give the model a computer, not a toolbox: one bash tool beat a harness full of tools.</h1>
+<p class="lede">A slide-by-slide guide to the talk "I deleted 90% of my harness (And It Got Better)": 23 slides in 9 chapters, each with what it shows, what it means and one action. Key slides are highlighted, and slides whose title I read off the screen are marked "Seen". A checklist, headline numbers and caveats are at the end.</p>
+<p class="meta"><a href="https://www.youtube.com/watch?v=AnUH-wLTizU">Watch the video</a></p>
+<div class="hero">
+<div class="box mem"><h4>The 2025 harness</h4><p>Ten to twenty purpose-built tools, a long system prompt full of rules, and separate tools for planning, memory and subagents.</p><div class="flow"><span>read tool</span><span>→ edit tool</span><span>→ test tool</span><span>→ about 10 turns</span></div></div>
+<div class="box dream"><h4>The lean harness</h4><p>One bash tool in a clean subshell, with files for plans, notes and subagent output. Strong models chain several commands per call.</p><div class="flow"><span>one bash call</span><span>→ grep, edit, test chained</span><span>→ about 2 turns</span><span>→ fewer tokens</span></div></div>
+</div>
+<div class="layers">
+<div><b>Bash</b>Files, processes, search and edits, with an async option for long jobs</div>
+<div><b>Files</b>Plans, memory and subagent results live on disk, not in special tools</div>
+<div><b>Code executor</b>Next step: typed MCP calls through code, with keys kept outside the sandbox</div>
+</div>
+<p class="cap">The lean stack as described at 4:08 and 14:04. My own diagram, not a copy of a slide.</p>
+</div>
+<nav class="scroll"><a href="#ch1">1. Introduction</a><a href="#ch2">2. How models learn agentic work</a><a href="#ch3">3. Rebuilding the harness around Bash</a><a href="#ch4">4. Shorter system prompts</a><a href="#ch5">5. Comparing harness accuracy and cost</a><a href="#ch6">6. Demos: structured tools versus Bash</a><a href="#ch7">7. Why stronger models chain more commands</a><a href="#ch8">8. Measuring token efficiency</a><a href="#ch9">9. Code Mode, MCP and what comes next</a><a href="#checklist">Checklist</a><a href="#numbers">Numbers</a><a href="#caveats">Caveats</a></nav>
+<div class="wrap">
+<div class="note"><b>How this was built.</b> YouTube&#x27;s player wouldn&#x27;t play this video in my browser, but the full transcript, the chapter list and the comments loaded. Slides marked Seen (6 of 23) had their titles read from the chapter thumbnails; the rest are reconstructed from the transcript, so their boundaries and titles are my best reading. I couldn&#x27;t find the talk&#x27;s official ai.engineer page through search, so names were checked against the transcript, the slide thumbnails and an independent write-up of the talk. All text is my own summary.</div>
+<section class="chap" id="ch1"><h2><span>Chapter 1 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=0s">0:00</a></span>Introduction</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=0s">0:00</a> <span class="badge">Key slide</span></header>
+<h3>Title: I deleted 90% of my harness (and it got better)</h3>
+<dl><dt>What it shows</dt><dd>The talk title and the speaker, Philipp Schmid from Google DeepMind.</dd><dt>What it means</dt><dd>The claim is that a smaller harness did better once the model got stronger, not that harnesses are useless.</dd><dt>Action</dt><dd class="act">Before reading on, write down how many tools and prompt rules your own agent has today.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=14s">0:14</a></header>
+<h3>Six months of shipping</h3>
+<dl><dt>What it shows</dt><dd>A recap of what Google DeepMind has released since Google I/O in May.</dd><dt>What it means</dt><dd>Models change every few weeks, so choices made in a harness go out of date quickly.</dd><dt>Action</dt><dd class="act">Note which model your agent runs on and when you last re-tested the harness around it.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=40s">0:40</a></header>
+<h3>This week&#x27;s launches</h3>
+<dl><dt>What it shows</dt><dd>Gemini 4 Carbon, released the day before in Antigravity, the Gemini app and AI Studio for Google AI Ultra, and ranked first on the Cursor bench and the Perplexity benchmark.</dd><dt>What it means</dt><dd>Carbon is the model the rest of the talk measures against.</dd><dt>Action</dt><dd class="act">If you use Gemini, check whether Carbon is available on your plan.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=62s">1:02</a></header>
+<h3>The Gemini Decision One API</h3>
+<dl><dt>What it shows</dt><dd>A new API launched an hour before the talk: multimodal input, up to 1,000 questions per request, 150 to 250 ms latency and $0.10 per million tokens.</dd><dt>What it means</dt><dd>A cheap, fast option for large batches of simple judgements.</dd><dt>Action</dt><dd class="act">If you run high-volume yes or no checks, price them against this API.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Chapter 2 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=95s">1:35</a></span>How models learn agentic work</h2><div class="grid">
+<article class="slide">
+<header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=95s">1:35</a></header>
+<h3>How post-training works</h3>
+<dl><dt>What it shows</dt><dd>Five parts: a task, the model, its tools, a compute environment and a verifier that rewards only the final result.</dd><dt>What it means</dt><dd>The model is rewarded for getting the answer, not for using your tools the way you designed them.</dd><dt>Action</dt><dd class="act">Ask which tools your model most likely practised on in training: usually a shell and files.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=125s">2:05</a> <span class="badge">Key slide</span></header>
+<h3>Two paths to the same fix</h3>
+<dl><dt>What it shows</dt><dd>Path A uses dedicated file tools and takes about 10 turns. Path B writes one bash script and takes about 2 turns, with about a tenth of the tokens.</dd><dt>What it means</dt><dd>When both paths succeed, training favours the cheaper one, so models get good at bash.</dd><dt>Action</dt><dd class="act">Count the turns per task in your own logs and look for tasks that take many small tool calls.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Chapter 3 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=172s">2:52</a></span>Rebuilding the harness around Bash</h2><div class="grid">
+<article class="slide">
+<header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=172s">2:52</a></header>
+<h3>Rebuild every six months</h3>
+<dl><dt>What it shows</dt><dd>The speaker rebuilds his harness roughly twice a year.</dd><dt>What it means</dt><dd>Treat the harness as something you will throw away, not a long-term asset.</dd><dt>Action</dt><dd class="act">Put a date in your calendar for the next harness review.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=186s">3:06</a></header>
+<h3>The 2025 harness</h3>
+<dl><dt>What it shows</dt><dd>Ten to twenty tools plus many rules in the prompt, after a history that went from workflows and RAG, to agents with many tools, to coding agents.</dd><dt>What it means</dt><dd>Most of that structure was added to make up for weaker models.</dd><dt>Action</dt><dd class="act">List each tool and prompt rule in your harness next to the problem it was added to fix.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=248s">4:08</a> <span class="badge">Key slide</span></header>
+<h3>One tool: bash</h3>
+<dl><dt>What it shows</dt><dd>A single tool that runs a command in a clean subshell, with a command field, a description field and an async option that returns a file handle after a set time so long jobs run in the background.</dd><dt>What it means</dt><dd>One general tool replaces most special ones, and logs stream to files the agent can read.</dd><dt>Action</dt><dd class="act">Build a bash-only copy of one of your agents and run it on a few real tasks.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=290s">4:50</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Subagents, background work, memory: bash and files</h3>
+<dl><dt>What it shows</dt><dd>The agent starts subagents by calling itself as a command-line program, and keeps plans and memory in files instead of dedicated tools.</dd><dt>What it means</dt><dd>Fewer moving parts and nothing the model has to learn specially.</dd><dt>Action</dt><dd class="act">Swap one memory or planning tool for a plain notes file and compare results.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Chapter 4 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=342s">5:42</a></span>Shorter system prompts</h2><div class="grid">
+<article class="slide">
+<header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=342s">5:42</a> <span class="seen">Seen</span></header>
+<h3>How much of the harness helps, and how much is in the way?</h3>
+<dl><dt>What it shows</dt><dd>A chart where each dot is about 100 tokens of system prompt.</dd><dt>What it means</dt><dd>Long prompts cost tokens on every turn and can steer a strong model the wrong way.</dd><dt>Action</dt><dd class="act">Remove prompt rules one at a time and rerun your evaluation after each cut.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Chapter 5 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=378s">6:18</a></span>Comparing harness accuracy and cost</h2><div class="grid">
+<article class="slide">
+<header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=386s">6:26</a></header>
+<h3>Carbon on a software-engineering task</h3>
+<dl><dt>What it shows</dt><dd>The tool-heavy version used more tokens, more turns and more time than the bash version on the same task.</dd><dt>What it means</dt><dd>The overhead shows up even when both versions solve the task.</dd><dt>Action</dt><dd class="act">Record time and tokens, not only pass or fail, when you compare setups.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=437s">7:17</a></header>
+<h3>The evaluation set-up</h3>
+<dl><dt>What it shows</dt><dd>About 350 tasks across coding, knowledge work and terminal use, run on Gemini 4 Argon with four harnesses: bash only, bash plus an image viewer, and two with structured file tools.</dd><dt>What it means</dt><dd>A fair test: same model and tasks, only the harness changes.</dd><dt>Action</dt><dd class="act">Write down your own small task set so you can repeat this kind of comparison.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=480s">8:00</a> <span class="badge">Key slide</span></header>
+<h3>Same accuracy, lower cost</h3>
+<dl><dt>What it shows</dt><dd>Scores were roughly the same across all four, from one run per task. Bash had fewer tokens and a higher cache hit rate, and bash plus image viewing was almost twice as cheap.</dd><dt>What it means</dt><dd>If accuracy is equal, the cheaper harness wins.</dd><dt>Action</dt><dd class="act">Measure cost per solved task as well as accuracy.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Chapter 6 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=551s">9:11</a></span>Demos: structured tools versus Bash</h2><div class="grid">
+<article class="slide">
+<header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=555s">9:15</a> <span class="seen">Seen</span></header>
+<h3>Demo: same harness, same prompt. Change the model and the tools.</h3>
+<dl><dt>What it shows</dt><dd>The Pi harness running Gemini 3.5 Flash and Gemini 4 Carbon, each with default tools and with bash only.</dd><dt>What it means</dt><dd>A two-by-two test that separates the effect of the model from the effect of the tools.</dd><dt>Action</dt><dd class="act">Run your own two-by-two: your current model and a newer one, each with your tools and with bash.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=610s">10:10</a></header>
+<h3>Watching the four runs</h3>
+<dl><dt>What it shows</dt><dd>The runs side by side, showing how many calls each one makes to reach the same result.</dd><dt>What it means</dt><dd>Differences are easy to see in the traces, not just in the scores.</dd><dt>Action</dt><dd class="act">Save traces from your runs so you can compare them call by call.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Chapter 7 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=671s">11:11</a></span>Why stronger models chain more commands</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=674s">11:14</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>How bash pays off with 4 Carbon</h3>
+<dl><dt>What it shows</dt><dd>Carbon with bash only used 1.4 to 3.0 times fewer tokens; Flash only 0.95 to 1.7 times. Carbon chained 2.2 to 3.7 commands per bash call, Flash 1.3 to 1.8.</dd><dt>What it means</dt><dd>The gain depends on the model: stronger models get more out of a lean harness.</dd><dt>Action</dt><dd class="act">Test a lean harness separately for each model you use, not once for all.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=730s">12:10</a></header>
+<h3>What Carbon does differently</h3>
+<dl><dt>What it shows</dt><dd>Carbon searches with ripgrep and makes its edit with one inline Python command; Flash runs one command at a time.</dd><dt>What it means</dt><dd>Chaining commands is what saves the turns and tokens.</dd><dt>Action</dt><dd class="act">Check whether your model chains commands; if it doesn&#x27;t, keep some structured tools for now.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch8"><h2><span>Chapter 8 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=790s">13:10</a></span>Measuring token efficiency</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=790s">13:10</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Models will keep eating the harness. 2027 is about tokens per solved task</h3>
+<dl><dt>What it shows</dt><dd>34% fewer tokens per task came from the better model alone (Argon to Carbon, same bash harness), and the heaviest harness used 39% more tokens than the leanest.</dd><dt>What it means</dt><dd>Both a better model and a leaner harness cut cost, and they add up.</dd><dt>Action</dt><dd class="act">Make tokens per solved task your headline metric and re-run the comparison in six months.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch9"><h2><span>Chapter 9 · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=838s">13:58</a></span>Code Mode, MCP and what comes next</h2><div class="grid">
+<article class="slide">
+<header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=844s">14:04</a> <span class="seen">Seen</span></header>
+<h3>What comes after bash? One tool that runs code</h3>
+<dl><dt>What it shows</dt><dd>Code mode: the model writes TypeScript or Python. Bash handles files and processes, a code executor handles the rest, and MCP comes back as typed calls.</dd><dt>What it means</dt><dd>The next step is still one general tool, but in a real programming language.</dd><dt>Action</dt><dd class="act">Try wrapping one MCP server as code the model can call instead of as separate tools.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=870s">14:30</a></header>
+<h3>Security sits at the proxy</h3>
+<dl><dt>What it shows</dt><dd>API keys stay on the host and never enter the sandbox, and the TypeScript layer can be audited.</dd><dt>What it means</dt><dd>A lean harness still needs a firm boundary for secrets.</dd><dt>Action</dt><dd class="act">Check that no secrets are visible inside your agent&#x27;s sandbox.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=893s">14:53</a> <span class="badge">Key slide</span></header>
+<h3>Build to delete your code before the model does</h3>
+<dl><dt>What it shows</dt><dd>Closing lines: give your model a computer, not a toolbox, and try removing the whole harness each time a new model arrives.</dd><dt>What it means</dt><dd>Plan for your harness code to become unnecessary.</dd><dt>Action</dt><dd class="act">With your next model upgrade, test a run with the harness stripped back to bash.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=AnUH-wLTizU&t=918s">15:18</a></header>
+<h3>Free credits</h3>
+<dl><dt>What it shows</dt><dd>A QR code offering free credits.</dd><dt>What it means</dt><dd>An offer from the speaker&#x27;s team, not part of the argument.</dd><dt>Action</dt><dd class="act">Optional: scan it if you want to try the models yourself.</dd></dl>
+</article>
+</div></section>
+</div>
+<div class="wrap end">
+<div class="cols">
+<section id="checklist"><h2>Checklist</h2><div class="prog" id="prog">0 of 11 done</div><div class="bar"><i id="bar"></i></div><ul class="chk"><li><label><input type="checkbox" id="c0"><span>Count the tools and prompt rules in your current harness</span></label></li><li><label><input type="checkbox" id="c1"><span>Note which model you use and when the harness was last re-tested</span></label></li><li><label><input type="checkbox" id="c2"><span>Pull turns and tokens per task from your logs</span></label></li><li><label><input type="checkbox" id="c3"><span>Build a bash-only copy of one agent</span></label></li><li><label><input type="checkbox" id="c4"><span>Replace one memory or planning tool with a notes file</span></label></li><li><label><input type="checkbox" id="c5"><span>Cut prompt rules one at a time and rerun evals</span></label></li><li><label><input type="checkbox" id="c6"><span>Measure cost per solved task, not only accuracy</span></label></li><li><label><input type="checkbox" id="c7"><span>Run a two-by-two: two models, your tools versus bash</span></label></li><li><label><input type="checkbox" id="c8"><span>Keep structured tools where a model doesn&#x27;t chain commands</span></label></li><li><label><input type="checkbox" id="c9"><span>Check that no secrets are visible inside the sandbox</span></label></li><li><label><input type="checkbox" id="c10"><span>Book a harness review six months from now</span></label></li></ul><p class="cap">Ticks are saved in this browser only.</p></section>
+<div>
+<section id="numbers"><h2>Headline numbers</h2><div class="nums"><div class="num"><b>~10x</b><span>more tokens for the many-tool path than the one-script path on the same fix</span></div><div class="num"><b>~350</b><span>tasks in the speaker&#x27;s own evaluation, across coding, knowledge work and terminal use</span></div><div class="num"><b>~2x</b><span>cheaper per task for bash plus image viewing, at about the same accuracy</span></div><div class="num"><b>up to 3x</b><span>fewer tokens for Carbon with bash only</span></div><div class="num"><b>2.2 to 3.7</b><span>commands chained per bash call by Carbon, against 1.3 to 1.8 for Flash</span></div><div class="num"><b>34% / 39%</b><span>fewer tokens from the better model; extra tokens used by the heaviest harness over the leanest</span></div></div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav"><li><b>One run per task:</b> the speaker said each task ran once, so small differences may be noise; a commenter joked &quot;I ran it once&quot;.</li><li><b>Vendor talk:</b> Google DeepMind measuring its own models on a private task set that viewers can&#x27;t check.</li><li><b>&quot;One tool&quot; is a whole computer:</b> the most liked comment points out that bash gives the model the entire operating system, which is a lot more than one tool.</li><li><b>Safety:</b> commenters note that a bash-only agent moves the hard problem to sandboxing and permissions.</li><li><b>Structured tools still help:</b> one commenter argues dedicated tools give clearer permissions, structured errors and bounded reads; the Flash results support keeping them for weaker models.</li><li><b>Slides partly checked:</b> the player was unavailable, so only 6 slide titles were read from thumbnails; numbers come from the transcript.</li></ul></section>
+</div>
+</div>
+</div>
+<footer class="wrap">Sources: the YouTube transcript, chapter list, slide thumbnails and comments; an independent write-up of the talk on sean-weldon.com. Captions corrected: carbon → Carbon, argan → Argon, EI studio → AI Studio, anti-gravity → Antigravity, perlexity → Perplexity, cut → cat, crap → grep, rip trap → ripgrep, PI harness → Pi, flesh → Flash, batch tool → bash tool. The Decision API name is spelled as heard and in that write-up.</footer>
+<script>{
+const K="harness90-guide-checks";let s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}
+const boxes=[...document.querySelectorAll("ul.chk input")];
+const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};
+boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});
+upd();
+}</script>
+</body></html>

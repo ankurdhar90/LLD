@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecting Agent Memory: slide-by-slide guide</title>
+<meta name="claude:search" content="A slide-by-slide study guide to Richmond Alake&#x27;s AI Engineer World&#x27;s Fair talk on agent memory: memory management, forgetting, persona, toolbox, conversation and workflow memory, MongoDB as a memory store and the Memorizz library. Each slide has its timestamp, what it shows, what it means and an action step, then a tickable checklist, headline numbers and caveats.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+.seen{background:var(--teal);color:#fff;font-size:13px;padding:1px 8px}
+.meta b{color:var(--ink)}
+</style></head>
+<body>
+<div class="wrap top">
+<p class="kick">AI Engineer World&#x27;s Fair 2025, San Francisco · Richmond Alake, MongoDB · posted Jun 27, 2025 · 17:36</p>
+<h1>Memory turns stateless chatbots into agents that are reliable, believable and capable.</h1>
+<p class="lede">A slide-by-slide guide to the talk "Architecting Agent Memory: Principles, Patterns, and Best Practices": 26 slides in 8 chapters, each with what it shows, what it means and one action. Key slides are highlighted, and slides whose title I read off the screen are marked "Seen". A checklist, headline numbers and caveats are at the end.</p>
+<p class="meta"><a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs">Watch the video</a> · <a href="https://ai.engineer/talks/W2HVdB4Jbjs-architecting-agent-memory-principles-patterns-best">Official talk page</a></p>
+<div class="hero">
+<div class="box mem"><h4>Stateless today</h4><p>Each call starts fresh. Teams make up for it with longer and longer prompts, and the agent never builds a relationship with the user.</p><div class="flow"><span>prompt</span><span>→ model</span><span>→ answer</span><span>→ forgotten</span></div></div>
+<div class="box dream"><h4>Stateful with memory</h4><p>The agent stores what happens, pulls back only what is relevant, and lets old or unused memories fade.</p><div class="flow"><span>store</span><span>→ retrieve what&#x27;s relevant</span><span>→ act</span><span>→ update or forget</span></div></div>
+</div>
+<div class="layers">
+<div><b>Who</b>Persona memory for the agent, entity memory for people and things</div>
+<div><b>How</b>Toolbox memory for tools, workflow memory for steps that worked or failed</div>
+<div><b>What happened</b>Conversation, episodic and long-term memory</div>
+</div>
+<p class="cap">The memory types from 9:37 to 13:04, grouped my way. My own diagram, not a copy of a slide.</p>
+</div>
+<nav class="scroll"><a href="#ch1">1. Introduction to AI memory</a><a href="#ch2">2. Evolution of agentic systems</a><a href="#ch3">3. Defining AI agents and memory</a><a href="#ch4">4. Implementing memory management</a><a href="#ch5">5. MongoDB as a memory provider</a><a href="#ch6">6. Types of agent memory</a><a href="#ch7">7. Voyage AI integration</a><a href="#ch8">8. Future of AI and neuroscience</a><a href="#checklist">Checklist</a><a href="#numbers">Numbers</a><a href="#caveats">Caveats</a></nav>
+<div class="wrap">
+<div class="note"><b>How this was built.</b> YouTube&#x27;s player wouldn&#x27;t play this video in my browser, but the full transcript, the chapter list and the comments loaded. Slides marked Seen (5 of 26) had their text read from the chapter thumbnails; the rest are reconstructed from the transcript, so their boundaries and titles are my best reading. Names were checked against the talk&#x27;s official ai.engineer page and its corrected transcript. All text is my own summary.</div>
+<section class="chap" id="ch1"><h2><span>Chapter 1 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=0s">0:00</a></span>Introduction to AI memory</h2><div class="grid">
+<article class="slide">
+<header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=15s">0:15</a></header>
+<h3>The promise</h3>
+<dl><dt>What it shows</dt><dd>In 10 to 15 minutes, ideas that will stay useful for the next six months for building agents that are believable, capable and reliable.</dd><dt>What it means</dt><dd>Those three words are the goal the whole talk returns to.</dd><dt>Action</dt><dd class="act">Write down which of the three your agent is weakest at.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=52s">0:52</a></header>
+<h3>What the talk covers</h3>
+<dl><dt>What it shows</dt><dd>Making stateless apps stateful, needing less prompt engineering by keeping state, and agents that build relationships with customers, all through memory.</dd><dt>What it means</dt><dd>Memory is offered as the fix for several problems at once.</dd><dt>Action</dt><dd class="act">List what your agent forgets between sessions that it shouldn&#x27;t.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Chapter 2 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=84s">1:24</a></span>Evolution of agentic systems</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=84s">1:24</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Form factor evolution</h3>
+<dl><dt>What it shows</dt><dd>LLM-powered chatbots (knowledge inside the model), RAG chatbots (outside knowledge added to the prompt), AI agents (tools, reasoning and planning), then agentic systems (many tools, agents and parts).</dd><dt>What it means</dt><dd>Each step added a new source of information; memory is the next.</dd><dt>Action</dt><dd class="act">Place your product on this line.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=127s">2:07</a></header>
+<h3>Agency is a spectrum</h3>
+<dl><dt>What it shows</dt><dd>Like Waymo&#x27;s levels of self-driving: a minimal agent is a model running in a loop, and a level-four agent has tools and little or no prompting.</dd><dt>What it means</dt><dd>There is no sharp line between a chatbot and an agent.</dd><dt>Action</dt><dd class="act">Decide which level you actually need rather than aiming for the top.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Chapter 3 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=176s">2:56</a></span>Defining AI agents and memory</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=176s">2:56</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>What is an AI agent?</h3>
+<dl><dt>What it shows</dt><dd>A computational entity aware of its environment, with perception through input, action through tool use, and thinking through foundation models, backed by short-term and long-term memory.</dd><dt>What it means</dt><dd>Memory is part of the definition, not an add-on.</dd><dt>Action</dt><dd class="act">Check that your design names where short-term and long-term memory live.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=195s">3:15</a></header>
+<h3>Why memory matters</h3>
+<dl><dt>What it shows</dt><dd>Agents are meant to be reflective, interactive, proactive, reactive and autonomous, and most of that depends on memory.</dd><dt>What it means</dt><dd>Many agent weaknesses are memory problems.</dd><dt>Action</dt><dd class="act">Pick one weakness of your agent and ask whether memory would fix it.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=227s">3:47</a></header>
+<h3>Forms of memory</h3>
+<dl><dt>What it shows</dt><dd>Short-term and long-term, plus conversation, entity, knowledge, data store, cache and working memory.</dd><dt>What it means</dt><dd>&quot;Memory&quot; covers many different stores.</dd><dt>Action</dt><dd class="act">Name the memory types your agent already has, even if informal.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=248s">4:08</a></header>
+<h3>Architects of intelligence</h3>
+<dl><dt>What it shows</dt><dd>The aim of AI is to match or pass human intelligence, and recall is a big part of what makes people seem intelligent.</dd><dt>What it means</dt><dd>The speaker&#x27;s case that agents need memory to get smarter.</dd><dt>Action</dt><dd class="act">No action; this is the argument for the rest of the talk.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=293s">4:53</a></header>
+<h3>How human memory is organised</h3>
+<dl><dt>What it shows</dt><dd>Short-term, long-term, working, semantic, episodic and procedural memory; skills like a backflip are stored in the cerebellum.</dd><dt>What it means</dt><dd>Human memory types are a useful model for agent memory.</dd><dt>Action</dt><dd class="act">Match each human memory type to a store your agent could have.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Chapter 4 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=352s">5:52</a></span>Implementing memory management</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=356s">5:56</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>What is agent memory?</h3>
+<dl><dt>What it shows</dt><dd>A persistent architecture that lets agents gather knowledge, keep track of context and change behaviour based on past interactions and experience. Memory makes agents reliable, believable and capable.</dd><dt>What it means</dt><dd>The working definition the rest of the talk builds on.</dd><dt>Action</dt><dd class="act">Write your own one-line definition for your product.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=385s">6:25</a></header>
+<h3>Memory management</h3>
+<dl><dt>What it shows</dt><dd>Organising what goes into the context window; a big window is for the relevant memories, arranged well, not for stuffing in all your data.</dd><dt>What it means</dt><dd>More context isn&#x27;t better; better context is.</dd><dt>Action</dt><dd class="act">Look at a typical prompt from your agent and cut what isn&#x27;t needed.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=418s">6:58</a> <span class="badge">Key slide</span></header>
+<h3>Six parts of memory management</h3>
+<dl><dt>What it shows</dt><dd>Generation, storage, retrieval, integration, updating and deletion; but people don&#x27;t truly delete memories, so agents need forgetting instead.</dd><dt>What it means</dt><dd>Plan for fading and down-ranking memories, not only adding them.</dd><dt>Action</dt><dd class="act">Add a way to lower the weight of old or unused memories.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Chapter 5 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=453s">7:33</a></span>MongoDB as a memory provider</h2><div class="grid">
+<article class="slide">
+<header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=453s">7:33</a> <span class="seen">Seen</span></header>
+<h3>RAG, end to end</h3>
+<dl><dt>What it shows</dt><dd>A detailed diagram: data prepared, chunked and embedded, stored in MongoDB Atlas with vector, text, geospatial and graph search, then results re-ranked before reaching the model.</dd><dt>What it means</dt><dd>Retrieval is more than vector search.</dd><dt>Action</dt><dd class="act">Check whether your retrieval combines keyword and vector search.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=485s">8:05</a></header>
+<h3>Agentic RAG</h3>
+<dl><dt>What it shows</dt><dd>Retrieval becomes a tool the agent chooses when to call.</dd><dt>What it means</dt><dd>The agent decides when it needs to look something up.</dd><dt>Action</dt><dd class="act">Try exposing your search as a tool instead of always running it.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=516s">8:36</a></header>
+<h3>A memory provider for agents</h3>
+<dl><dt>What it shows</dt><dd>The pitch: MongoDB as the store that turns data into memory for agents.</dd><dt>What it means</dt><dd>This part is about the speaker&#x27;s company&#x27;s product.</dd><dt>Action</dt><dd class="act">Compare it with the database you already use before switching.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=551s">9:11</a></header>
+<h3>The Memorizz library</h3>
+<dl><dt>What it shows</dt><dd>An open-source library from the speaker, described as experimental and educational, with design patterns for each memory type.</dd><dt>What it means</dt><dd>A way to study the patterns in working code.</dd><dt>Action</dt><dd class="act">Read Memorizz&#x27;s examples to see how each memory type is stored.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Chapter 6 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=577s">9:37</a></span>Types of agent memory</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=577s">9:37</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Persona memory</h3>
+<dl><dt>What it shows</dt><dd>Stores the agent&#x27;s identity: personality, role, expertise and style, as a record with name, role, goals, background and an embedding, so the agent stays consistent across sessions.</dd><dt>What it means</dt><dd>Persona helps the agent feel like the same assistant each time.</dd><dt>Action</dt><dd class="act">Write a short persona record for your agent and load it at start.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=634s">10:34</a> <span class="badge">Key slide</span></header>
+<h3>Toolbox memory</h3>
+<dl><dt>What it shows</dt><dd>OpenAI&#x27;s guidance is to keep only about 10 to 20 tool definitions in context. Store all tool schemas in the database and fetch the relevant ones just before each model call.</dd><dt>What it means</dt><dd>Tools can scale past what fits in the prompt.</dd><dt>Action</dt><dd class="act">If your agent has many tools, try retrieving only the relevant ones per request.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=693s">11:33</a></header>
+<h3>Conversation memory</h3>
+<dl><dt>What it shows</dt><dd>Stores the back-and-forth with timestamps, a conversation ID and signals such as recall count and recency, which feed the forgetting mechanism.</dd><dt>What it means</dt><dd>Simple signals can decide what to keep.</dd><dt>Action</dt><dd class="act">Add timestamps and a recall count to your stored messages.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=732s">12:12</a></header>
+<h3>Workflow memory</h3>
+<dl><dt>What it shows</dt><dd>When a multi-step run fails, store the failure as experience and pull it into the next run so the model avoids that path.</dd><dt>What it means</dt><dd>Failures become lessons, not just errors.</dd><dt>Action</dt><dd class="act">Log failed steps with their cause and feed them into the next attempt.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=767s">12:47</a></header>
+<h3>More memory types</h3>
+<dl><dt>What it shows</dt><dd>Episodic memory, long-term memory, an agent registry that stores each agent&#x27;s tools and persona, and entity memory.</dd><dt>What it means</dt><dd>A full system has several stores working together.</dd><dt>Action</dt><dd class="act">Pick the one or two extra types that matter most for your use.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Chapter 7 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=799s">13:19</a></span>Voyage AI integration</h2><div class="grid">
+<article class="slide">
+<header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=806s">13:26</a></header>
+<h3>No single way to solve memory</h3>
+<dl><dt>What it shows</dt><dd>Tools such as MemGPT, Mem0 and Zep exist, but there is no one approach; teams need a store they can build their own memory system on.</dd><dt>What it means</dt><dd>Expect to design memory for your case.</dd><dt>Action</dt><dd class="act">Try one existing memory tool before building your own.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=838s">13:58</a></header>
+<h3>Voyage AI</h3>
+<dl><dt>What it shows</dt><dd>MongoDB bought Voyage AI earlier that year for its embedding models (text and multimodal) and re-rankers, and planned to build them into Atlas so developers don&#x27;t write their own chunking.</dd><dt>What it means</dt><dd>Better embeddings and re-ranking reduce wrong answers.</dd><dt>Action</dt><dd class="act">Measure your retrieval quality before and after adding a re-ranker.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch8"><h2><span>Chapter 8 · <a href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=902s">15:02</a></span>Future of AI and neuroscience</h2><div class="grid">
+<article class="slide">
+<header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=902s">15:02</a></header>
+<h3>The memory provider for agentic systems</h3>
+<dl><dt>What it shows</dt><dd>The closing brand slide, plus a story about buying MongoDB shares as a student.</dd><dt>What it means</dt><dd>The vendor message, stated plainly.</dd><dt>Action</dt><dd class="act">No action.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=941s">15:41</a></header>
+<h3>Hubel and Wiesel</h3>
+<dl><dt>What it shows</dt><dd>Their work on how the visual cortex builds up edges, contours and shapes inspired convolutional neural networks.</dd><dt>What it means</dt><dd>Neuroscience has guided AI before and may again for memory.</dd><dt>Action</dt><dd class="act">Read about how human memory forgets; it may suggest designs for yours.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=W2HVdB4Jbjs&t=987s">16:27</a> <span class="badge">Key slide</span></header>
+<h3>Learning from nature</h3>
+<dl><dt>What it shows</dt><dd>Nature is the better architect of intelligence. The speaker met neuroscientists with Tengyu Ma (MongoDB&#x27;s chief AI scientist and Voyage AI&#x27;s founder) and Charles Packer (co-author of MemGPT, of Letta). Close: try Memorizz.</dd><dt>What it means</dt><dd>Memory design may borrow more from brain science.</dd><dt>Action</dt><dd class="act">Pick one idea from human memory, such as forgetting, to try in your agent.</dd></dl>
+</article>
+</div></section>
+</div>
+<div class="wrap end">
+<div class="cols">
+<section id="checklist"><h2>Checklist</h2><div class="prog" id="prog">0 of 12 done</div><div class="bar"><i id="bar"></i></div><ul class="chk"><li><label><input type="checkbox" id="c0"><span>Name which of reliable, believable and capable your agent lacks most</span></label></li><li><label><input type="checkbox" id="c1"><span>List what your agent forgets between sessions</span></label></li><li><label><input type="checkbox" id="c2"><span>Write a one-line definition of memory for your product</span></label></li><li><label><input type="checkbox" id="c3"><span>Cut unneeded material from a typical prompt</span></label></li><li><label><input type="checkbox" id="c4"><span>Add a forgetting rule that lowers old or unused memories</span></label></li><li><label><input type="checkbox" id="c5"><span>Combine keyword and vector search in retrieval</span></label></li><li><label><input type="checkbox" id="c6"><span>Expose retrieval as a tool the agent chooses to call</span></label></li><li><label><input type="checkbox" id="c7"><span>Write a persona record and load it at start</span></label></li><li><label><input type="checkbox" id="c8"><span>Retrieve only the relevant tools per request if you have many</span></label></li><li><label><input type="checkbox" id="c9"><span>Store failed workflow steps and feed them into the next run</span></label></li><li><label><input type="checkbox" id="c10"><span>Add timestamps and a recall count to stored messages</span></label></li><li><label><input type="checkbox" id="c11"><span>Try one existing memory tool before building your own</span></label></li></ul><p class="cap">Ticks are saved in this browser only.</p></section>
+<div>
+<section id="numbers"><h2>Headline numbers</h2><div class="nums"><div class="num"><b>10 to 20</b><span>tool definitions OpenAI suggests keeping in context; heard as &quot;10 to 21&quot;</span></div><div class="num"><b>6</b><span>parts of memory management: generation, storage, retrieval, integration, updating, deletion</span></div><div class="num"><b>4</b><span>stages from chatbots to RAG to agents to agentic systems</span></div><div class="num"><b>8+</b><span>memory types covered: persona, toolbox, conversation, workflow, episodic, long-term, registry, entity</span></div><div class="num"><b>256</b><span>numbers per embedding in the persona and toolbox examples (official page)</span></div><div class="num"><b>1981</b><span>Nobel Prize year for Hubel and Wiesel; the speaker said the late 90s</span></div></div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav"><li><b>Vendor pitch:</b> the most liked critical comment says it feels like an advert for MongoDB, while praising the speaker&#x27;s energy.</li><li><b>Forgetting needs more:</b> a commenter says forgetting deserves more attention than storage and retrieval once memory grows past a demo.</li><li><b>Toolbox left abstract:</b> viewers asked how the agent picks tools from the database; the talk doesn&#x27;t show the full flow.</li><li><b>Product detail:</b> a commenter notes the Voyage AI slide at 14:26 says little about how it will work.</li><li><b>Cost:</b> memory work needs model calls of its own and can become a large share of what an agent does.</li><li><b>Dated:</b> this talk is from June 2025; the Voyage AI plans were future at the time and the tools mentioned have moved on.</li><li><b>Slides partly checked:</b> the player was unavailable; 5 slide titles were read from thumbnails, the rest from the transcript.</li></ul></section>
+</div>
+</div>
+</div>
+<footer class="wrap">Sources: the YouTube transcript, chapter list, slide thumbnails and comments; the talk&#x27;s official page on ai.engineer, found through search. Captions corrected: Whimo → Waymo, Memoriz → Memorizz, MEGPT → MemGPT, ME Zero → Mem0, Hob and Wiso → Hubel and Wiesel, Tenu → Tengyu Ma, Charles Parker → Charles Packer, your letter → Letta, genetic spectrum → agentic spectrum.</footer>
+<script>{
+const K="agent-memory-guide-checks";let s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}
+const boxes=[...document.querySelectorAll("ul.chk input")];
+const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};
+boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});
+upd();
+}</script>
+</body></html>

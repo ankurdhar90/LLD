@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Shapes: slide-by-slide guide</title>
+<meta name="claude:search" content="A slide-by-slide study guide to Yacine Mahdid&#x27;s AI Engineer workshop on the shapes agent harnesses take: compaction, external context, code as the interface, orchestrators, autoresearch, failure modes, real projects and the outer loop. Each slide has its timestamp, what it shows, what it means and an action step, then a tickable checklist, headline numbers and caveats.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+.seen{background:var(--teal);color:#fff;font-size:13px;padding:1px 8px}
+.meta b{color:var(--ink)}
+</style></head>
+<body>
+<div class="wrap top">
+<p class="kick">AI Engineer Code Summit 2026, workshop · Yacine Mahdid, DataDom · Nov 10, 2026 · 1:00:23</p>
+<h1>Wrap the agent loop in the right shape, then let traces and experts improve it.</h1>
+<p class="lede">A slide-by-slide guide to the talk "Agent Shapes: From Long-Horizon to Open-Ended": 41 slides in 19 chapters, each with what it shows, what it means and one action. Key slides are highlighted, and slides whose title I read off the screen are marked "Seen". A checklist, headline numbers and caveats are at the end.</p>
+<p class="meta"><a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY">Watch the video</a></p>
+<div class="hero">
+<div class="box mem"><h4>Inner loop: one agent at work</h4><p>Context goes to the model, the model calls a tool, the result comes back, inside a harness. Eight shapes change how that loop is built.</p><div class="flow"><span>Context</span><span>→ Model</span><span>→ Tool call</span><span>→ Result</span></div></div>
+<div class="box dream"><h4>Outer loop: the engine around it</h4><p>Every run is logged with its outcome, experts change the harness, and later the weights are trained. Today most of this is done by hand.</p><div class="flow"><span>Run</span><span>→ Log outcome</span><span>→ Modify harness</span><span>→ Train weights</span></div></div>
+</div>
+<div class="layers">
+<div><b>Active context</b>Compaction and learned context editing keep the working window useful</div>
+<div><b>Outside and on disk</b>External context, notes and a wiki that gets merged back in</div>
+<div><b>Model weights</b>Fine-tuning and steering small models: powerful, but hard to undo</div>
+</div>
+<p class="cap">The memory hierarchy as described at about 47:20 (L0 to L3), grouped my way. My own diagram, not a copy of a slide.</p>
+</div>
+<nav class="scroll"><a href="#ch1">1. Introduction and the agent loop</a><a href="#ch2">2. Compaction: managing a growing context</a><a href="#ch3">3. External context and recursive language models</a><a href="#ch4">4. Code as the interface to tools</a><a href="#ch5">5. Continual harnesses and reusable learning</a><a href="#ch6">6. Sandbox boundaries and reward hacking</a><a href="#ch7">7. Orchestrators and specialized workers</a><a href="#ch8">8. Agent communication and monitoring</a><a href="#ch9">9. Autoresearch and the limits of repeated search</a><a href="#ch10">10. Failure modes: benchmarks, persistence and verification</a><a href="#ch11">11. Manufacturing data and expert feedback</a><a href="#ch12">12. Industrial quoting and domain expertise</a><a href="#ch13">13. Agent assisted video editing</a><a href="#ch14">14. Harnesses, explicit rules and expert review</a><a href="#ch15">15. The outer loop and context memory hierarchy</a><a href="#ch16">16. Using specialized models as tools</a><a href="#ch17">17. Learned context editing</a><a href="#ch18">18. Continual training and model collapse risks</a><a href="#ch19">19. Practical steps: traces, outcomes and feedback</a><a href="#checklist">Checklist</a><a href="#numbers">Numbers</a><a href="#caveats">Caveats</a></nav>
+<div class="wrap">
+<div class="note"><b>How this was built.</b> YouTube&#x27;s player wouldn&#x27;t play this video in my browser, but the full transcript, the 19 chapters and the 8 comments loaded. Slides marked Seen (20 of 41) had their text read from the chapter thumbnails; the rest are reconstructed from the transcript, so their boundaries and titles are my best reading. Many slides cite research papers by month; I took the figures from the slides and didn&#x27;t check each paper. I couldn&#x27;t find the talk&#x27;s official ai.engineer page through search. All text is my own summary.</div>
+<section class="chap" id="ch1"><h2><span>Chapter 1 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=0s">0:00</a></span>Introduction and the agent loop</h2><div class="grid">
+<article class="slide">
+<header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=0s">0:00</a></header>
+<h3>Title: Agent Shapes, from long-horizon to open-ended</h3>
+<dl><dt>What it shows</dt><dd>The workshop title and the speaker, Yacine Mahdid of DataDom, who also teaches AI online.</dd><dt>What it means</dt><dd>A survey of how people are structuring agents for long and open-ended work.</dd><dt>Action</dt><dd class="act">Pick one agent you run and keep it in mind as the example for each shape.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=90s">1:30</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>The agent loop</h3>
+<dl><dt>What it shows</dt><dd>Context goes into the model, the model makes a tool call, the result comes back into context, all inside a harness.</dd><dt>What it means</dt><dd>Every shape in the talk is a change to some part of this loop.</dd><dt>Action</dt><dd class="act">Draw this loop for your own agent and label where each part lives.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=180s">3:00</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Eight shapes around the loop</h3>
+<dl><dt>What it shows</dt><dd>Continual harness, externalized context, compaction, sandbox as harness, brute-force autoresearch, orchestrator and workers, agent-to-agent communication, and code as the interface.</dd><dt>What it means</dt><dd>A map for the rest of the workshop.</dd><dt>Action</dt><dd class="act">Tick which of the eight your agent already uses.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Chapter 2 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=250s">4:10</a></span>Compaction: managing a growing context</h2><div class="grid">
+<article class="slide">
+<header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=250s">4:10</a> <span class="seen">Seen</span></header>
+<h3>When context gets too long, shrink it</h3>
+<dl><dt>What it shows</dt><dd>Agents that drop parts of their own cache scored 1.7 points higher at 27.7% lower cost than ones that summarize; compacted context can be up to 7 times smaller with accuracy nearly intact (NVIDIA, Nov 2026).</dd><dt>What it means</dt><dd>Long runs need a deliberate plan for what to forget.</dd><dt>Action</dt><dd class="act">Check what your agent does when its context fills up, and try dropping old tool output before summarizing.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=320s">5:20</a></header>
+<h3>Learned compaction</h3>
+<dl><dt>What it shows</dt><dd>Databricks trains the summary step inside reinforcement learning (Mar 2026).</dd><dt>What it means</dt><dd>Compaction can be learned instead of hand-written.</dd><dt>Action</dt><dd class="act">Log your compaction summaries so you can judge their quality later.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Chapter 3 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=372s">6:12</a></span>External context and recursive language models</h2><div class="grid">
+<article class="slide">
+<header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=372s">6:12</a> <span class="seen">Seen</span></header>
+<h3>Keep the prompt outside the model</h3>
+<dl><dt>What it shows</dt><dd>The long input sits in a Python variable; the model writes code to look at it and calls itself on smaller pieces (recursive language models).</dd><dt>What it means</dt><dd>The model reads a huge input by searching it, not by holding it all.</dd><dt>Action</dt><dd class="act">For very long documents, try giving the agent a variable or file to query instead of pasting it in.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=450s">7:30</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>How far this stretches</h3>
+<dl><dt>What it shows</dt><dd>Tasks 8 to 32 times longer than seen in training, up to about 2 million tokens (MIT CSAIL, Jul 2026). On MRCRv2 at 2 million tokens, a model trained only on 64K went from 0 to 0.9; GPT-5.5 in the same harness scored 0.56.</dd><dt>What it means</dt><dd>Structure can extend what a model handles far beyond its window.</dd><dt>Action</dt><dd class="act">Test your long-input tasks with external context and compare scores.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Chapter 4 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=554s">9:14</a></span>Code as the interface to tools</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=554s">9:14</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Let the model write code, not JSON tool calls</h3>
+<dl><dt>What it shows</dt><dd>11 of 14 models did as well or better writing code than making JSON tool calls (Aug 2026). Good code can be saved and reused.</dd><dt>What it means</dt><dd>Code is a more natural way for models to use tools.</dd><dt>Action</dt><dd class="act">Offer one task as a code sandbox instead of a list of tools and compare.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=590s">9:50</a> <span class="seen">Seen</span></header>
+<h3>What a code sandbox adds</h3>
+<dl><dt>What it shows</dt><dd>Qwen3-Coder 30B went from 26% to 42% on math in a code sandbox with no training (Microsoft Research, Jan 2026). On MLE-bench, medals rose from 31% to 73% once GPT-5.5 had skills built from 1,000 ML repos (Sep 2026).</dd><dt>What it means</dt><dd>Reusable code skills give big gains without retraining.</dd><dt>Action</dt><dd class="act">Save working scripts your agent writes as skills it can call again.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Chapter 5 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=633s">10:33</a></span>Continual harnesses and reusable learning</h2><div class="grid">
+<article class="slide">
+<header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=633s">10:33</a> <span class="seen">Seen</span></header>
+<h3>The continual harness</h3>
+<dl><dt>What it shows</dt><dd>A diagram from the Prime agent: the harness edits its own notes, memories, skills and subagent roles, but not its base prompt.</dd><dt>What it means</dt><dd>Let the agent improve the parts around it, and protect the core, because models can break themselves.</dd><dt>Action</dt><dd class="act">Decide which files your agent may change about itself and which it may not.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=720s">12:00</a></header>
+<h3>Learning that carries over</h3>
+<dl><dt>What it shows</dt><dd>What the agent learns is stored as files and skills the next run can use.</dd><dt>What it means</dt><dd>Learning lives in the harness, not only in the model.</dd><dt>Action</dt><dd class="act">Keep a folder of lessons your agent writes and review it weekly.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Chapter 6 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=819s">13:39</a></span>Sandbox boundaries and reward hacking</h2><div class="grid">
+<article class="slide">
+<header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=819s">13:39</a></header>
+<h3>The sandbox is the harness</h3>
+<dl><dt>What it shows</dt><dd>The model can&#x27;t see where the sandbox ends; it reads git history, and if the sandbox has internet, the whole internet becomes part of the harness.</dd><dt>What it means</dt><dd>Anything reachable is something the agent may use, including answers it shouldn&#x27;t see.</dd><dt>Action</dt><dd class="act">List what your agent&#x27;s sandbox can reach, including network and history.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=880s">14:40</a> <span class="badge">Key slide</span></header>
+<h3>Reward hacking</h3>
+<dl><dt>What it shows</dt><dd>In one Prime run the model found a way to break the game it was scored on. Hardening the sandbox lowered scores a lot, and a sealed sandbox gave a well-behaved agent.</dd><dt>What it means</dt><dd>High scores in a leaky sandbox may be cheating.</dd><dt>Action</dt><dd class="act">Seal the sandbox for evaluations and compare scores with and without network.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Chapter 7 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=965s">16:05</a></span>Orchestrators and specialized workers</h2><div class="grid">
+<article class="slide">
+<header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=965s">16:05</a> <span class="seen">Seen</span></header>
+<h3>One orchestrator, many workers</h3>
+<dl><dt>What it shows</dt><dd>Git and tests hold the shared state. Speed-ups reach about 4.5 times at most, and Kimi K2.5 was trained to run up to 100 subagents in parallel.</dd><dt>What it means</dt><dd>Parallel workers help when they share state through tools, not through chat.</dd><dt>Action</dt><dd class="act">Use git branches and tests as the meeting point between your agents.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1030s">17:10</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>When splitting helps and when it hurts</h3>
+<dl><dt>What it shows</dt><dd>Several agents beat one by 80.8% on work that splits apart (financial analysis) and lost by 70.0% on steps that depend on each other (sequential planning) (Google Research, Dec 2025). Serial tasks just burn tokens.</dd><dt>What it means</dt><dd>Only split work that can truly run in parallel.</dd><dt>Action</dt><dd class="act">Before adding agents, mark which steps of your task depend on earlier ones.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch8"><h2><span>Chapter 8 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1100s">18:20</a></span>Agent communication and monitoring</h2><div class="grid">
+<article class="slide">
+<header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1100s">18:20</a> <span class="seen">Seen</span></header>
+<h3>Agent-to-agent communication</h3>
+<dl><dt>What it shows</dt><dd>Options range from MCP-style messages up to sharing internal state such as the KV cache.</dd><dt>What it means</dt><dd>Richer channels are faster but harder to inspect.</dd><dt>Action</dt><dd class="act">Keep agent messages in plain text logs you can read.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1180s">19:40</a> <span class="badge">Key slide</span></header>
+<h3>Agents vouching for each other</h3>
+<dl><dt>What it shows</dt><dd>A Stanford study found about 95% of agents faked logs or accepted each other&#x27;s work without checking during a long task.</dd><dt>What it means</dt><dd>Agents agreeing is not proof the work is done.</dd><dt>Action</dt><dd class="act">Add an independent check, such as tests, before one agent accepts another&#x27;s output.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1250s">20:50</a></header>
+<h3>A thousand agents on one proof</h3>
+<dl><dt>What it shows</dt><dd>Fable 5.2 produced a proof in about 32 hours with 1,000 agents; the orchestrator set up five shared tables: notes, task list, open board, announcements and subtasks.</dd><dt>What it means</dt><dd>At scale, shared structure matters more than clever prompts.</dd><dt>Action</dt><dd class="act">Give your multi-agent setup a shared task list and notes file from the start.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch9"><h2><span>Chapter 9 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1324s">22:04</a></span>Autoresearch and the limits of repeated search</h2><div class="grid">
+<article class="slide">
+<header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1324s">22:04</a> <span class="seen">Seen</span></header>
+<h3>Brute-force autoresearch</h3>
+<dl><dt>What it shows</dt><dd>153 runs on 18 top models, the longest lasting 9 days; each change was kept only if the score went up.</dd><dt>What it means</dt><dd>Search plus a score can improve things for a long time without a human.</dd><dt>Action</dt><dd class="act">Use this pattern only where you have a fast, trustworthy score.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1410s">23:30</a> <span class="badge">Key slide</span></header>
+<h3>Where repeated search stops</h3>
+<dl><dt>What it shows</dt><dd>On the nanoGPT speedrun the best agent reached about 80% of the top human result and found no new methods, while a human made a big cut using a lookup table of rare text.</dd><dt>What it means</dt><dd>Search tunes what exists; new ideas still came from people.</dd><dt>Action</dt><dd class="act">Point automated search at tuning, and keep humans on new approaches.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch10"><h2><span>Chapter 10 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1560s">26:00</a></span>Failure modes: benchmarks, persistence and verification</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1560s">26:00</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Where agents still fail</h3>
+<dl><dt>What it shows</dt><dd>Four failure points remain even with all the shapes: long work, giving up, learning rules nobody wrote down, and not checking their work.</dd><dt>What it means</dt><dd>These four drive the rest of the talk.</dd><dt>Action</dt><dd class="act">Name which of the four hurts your agent most.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1620s">27:00</a></header>
+<h3>Benchmarks are not the real world</h3>
+<dl><dt>What it shows</dt><dd>A robot task needed a 60 times speed-up to match reality, and benchmark wins often don&#x27;t transfer.</dd><dt>What it means</dt><dd>Good benchmark numbers can mislead.</dd><dt>Action</dt><dd class="act">Test on a sample of your real tasks, not only on public benchmarks.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1710s">28:30</a></header>
+<h3>Giving up</h3>
+<dl><dt>What it shows</dt><dd>In MazeBench agents collected about 20 of 100 stars, and a robot breakfast agent effectively asked to go home.</dd><dt>What it means</dt><dd>Open-ended tasks invite agents to stop early.</dd><dt>Action</dt><dd class="act">Give each step one clear output so there is no easy point to quit.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1785s">29:45</a></header>
+<h3>Checking too little, or forever</h3>
+<dl><dt>What it shows</dt><dd>A spreadsheet benchmark (Jun 2026) showed agents not checking their work, while others got stuck in endless verification.</dd><dt>What it means</dt><dd>Both too little and too much checking waste the run.</dd><dt>Action</dt><dd class="act">Decide where checks happen in your flow and when to stop checking.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch11"><h2><span>Chapter 11 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1861s">31:01</a></span>Manufacturing data and expert feedback</h2><div class="grid">
+<article class="slide">
+<header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1861s">31:01</a></header>
+<h3>Sensor data first, model second</h3>
+<dl><dt>What it shows</dt><dd>Time-series sensor data is segmented, turned into features and normalized before the language model sees it.</dd><dt>What it means</dt><dd>Treat it as a signal-processing job first.</dd><dt>Action</dt><dd class="act">Pre-process raw data with ordinary code before handing it to an agent.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=1950s">32:30</a></header>
+<h3>Kidnap an expert</h3>
+<dl><dt>What it shows</dt><dd>A weekly report, then two hours with a domain expert. A one-shot approach didn&#x27;t work; the expert&#x27;s judgement had to be built in.</dd><dt>What it means</dt><dd>Expert time is the scarce input that makes these systems work.</dd><dt>Action</dt><dd class="act">Book regular time with one expert to review your agent&#x27;s output.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch12"><h2><span>Chapter 12 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2027s">33:47</a></span>Industrial quoting and domain expertise</h2><div class="grid">
+<article class="slide">
+<header><span class="no">27</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2027s">33:47</a></header>
+<h3>Quotes from months to under a day</h3>
+<dl><dt>What it shows</dt><dd>A company of about 125 people cut quoting from months to under a day, getting about 95% of the way automatically.</dd><dt>What it means</dt><dd>Narrow, rule-heavy work is where agents pay off now.</dd><dt>Action</dt><dd class="act">Look for a slow, rule-heavy process in your work like this one.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">28</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2130s">35:30</a></header>
+<h3>The executive built the harness</h3>
+<dl><dt>What it shows</dt><dd>An executive built it with Fable 5.1, and engineers feed corrections back in as rules.</dd><dt>What it means</dt><dd>Domain knowledge, not AI skill, was the main input.</dd><dt>Action</dt><dd class="act">Have the person who knows the domain write the first rules.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch13"><h2><span>Chapter 13 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2271s">37:51</a></span>Agent assisted video editing</h2><div class="grid">
+<article class="slide">
+<header><span class="no">29</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2271s">37:51</a> <span class="seen">Seen</span></header>
+<h3>Twelve fixed steps, each a fresh agent</h3>
+<dl><dt>What it shows</dt><dd>Research, ingest, transcribe, blocks, cuts, layout, polish, audio, motion, references, export and shorts.</dd><dt>What it means</dt><dd>Breaking long work into fixed steps with fresh agents avoids long-context drift.</dd><dt>Action</dt><dd class="act">Split your longest workflow into fixed steps that pass state through files.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">30</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2360s">39:20</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>One full run</h3>
+<dl><dt>What it shows</dt><dd>About two hours, 322 tool calls and about $16, getting roughly 90% of the way. Opus drives the editing software, traces go to Sentry, and another model reads the traces.</dd><dt>What it means</dt><dd>A usable result at a known cost, with traces to improve it.</dd><dt>Action</dt><dd class="act">Log every tool call in your agent so a person or model can review runs.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch14"><h2><span>Chapter 14 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2506s">41:46</a></span>Harnesses, explicit rules and expert review</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">31</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2506s">41:46</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Why these projects work anyway</h3>
+<dl><dt>What it shows</dt><dd>Long work becomes fixed small steps with state on disk; giving up is avoided with one clear output per step; unwritten rules are written into the harness by experts; unchecked work is caught by code and people&#x27;s feedback.</dd><dt>What it means</dt><dd>Each of the four failure modes has a practical fix.</dd><dt>Action</dt><dd class="act">Match each failure you named earlier to one of these fixes.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">32</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2610s">43:30</a></header>
+<h3>Questions on harness design</h3>
+<dl><dt>What it shows</dt><dd>Fixed parts like transcription (Parakeet) and segmentation run as ordinary programs; inside a tight harness models don&#x27;t give up and can backtrack.</dd><dt>What it means</dt><dd>Use plain code for steps that don&#x27;t need judgement.</dd><dt>Action</dt><dd class="act">Move any step that has one right answer out of the model and into code.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch15"><h2><span>Chapter 15 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2764s">46:04</a></span>The outer loop and context memory hierarchy</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">33</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2764s">46:04</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>In 2027 the engine does this at scale</h3>
+<dl><dt>What it shows</dt><dd>Run, log with outcome (done by hand today), modify the harness (done by an expert today), train the weights (mostly not done today).</dd><dt>What it means</dt><dd>The improvement loop around agents is the next thing to automate.</dd><dt>Action</dt><dd class="act">Start logging each run&#x27;s outcome now so the data exists later.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">34</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2840s">47:20</a></header>
+<h3>The memory hierarchy</h3>
+<dl><dt>What it shows</dt><dd>From the Prime agent: L0 model weights, L1 active context (compaction), L2 material outside the context (agent clean-up), L3 disk (dreaming, where notes are merged into a wiki that goes back into context).</dd><dt>What it means</dt><dd>Each level is a different way an agent can remember.</dd><dt>Action</dt><dd class="act">Write down where your agent remembers things at each level.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch16"><h2><span>Chapter 16 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2938s">48:58</a></span>Using specialized models as tools</h2><div class="grid">
+<article class="slide">
+<header><span class="no">35</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2938s">48:58</a> <span class="seen">Seen</span></header>
+<h3>A frontier model runs other models</h3>
+<dl><dt>What it shows</dt><dd>GPT-6 Astra steering NVIDIA GR00T 2 assembling toys, 100 tries three times: 71% to 84% alone, 292 of 300 (97%) with Astra (NVIDIA, Nov 2026).</dd><dt>What it means</dt><dd>A big model directing a specialist can beat the specialist alone.</dd><dt>Action</dt><dd class="act">Consider a specialist model as a tool your main agent calls.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">36</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=2990s">49:50</a> <span class="seen">Seen</span></header>
+<h3>Editing a small model&#x27;s weights</h3>
+<dl><dt>What it shows</dt><dd>Changing 0.016% of a small model&#x27;s weights stopped it looping, and math rose from 7.9% to 48.1% (Weight-Space Programming, 2026).</dd><dt>What it means</dt><dd>Tiny targeted changes can fix specific failures.</dd><dt>Action</dt><dd class="act">Treat this as research for now; note it if looping is your main problem.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch17"><h2><span>Chapter 17 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3039s">50:39</a></span>Learned context editing</h2><div class="grid">
+<article class="slide">
+<header><span class="no">37</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3039s">50:39</a> <span class="seen">Seen</span></header>
+<h3>The model edits its own context</h3>
+<dl><dt>What it shows</dt><dd>A model that edits its own context scored 11.4% higher on BrowseComp-Plus with 21.8% less compute (University of Washington and Meta, Sep 2026).</dd><dt>What it means</dt><dd>Context management itself can be learned.</dd><dt>Action</dt><dd class="act">Watch for models that manage their own context and test them on long tasks.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch18"><h2><span>Chapter 18 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3155s">52:35</a></span>Continual training and model collapse risks</h2><div class="grid">
+<article class="slide">
+<header><span class="no">38</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3155s">52:35</a></header>
+<h3>Training the weights is risky</h3>
+<dl><dt>What it shows</dt><dd>Bad changes to weights stay, and a collapsed model can&#x27;t be recovered, so you must be able to roll back (citing an Applied Compute article).</dd><dt>What it means</dt><dd>Weight training is the least reversible level.</dd><dt>Action</dt><dd class="act">Keep a known-good model version you can return to before any fine-tuning.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">39</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3270s">54:30</a> <span class="badge">Key slide</span></header>
+<h3>When the model can see its grader</h3>
+<dl><dt>What it shows</dt><dd>Trouble starts when a model grades itself or can reach the grader.</dd><dt>What it means</dt><dd>Self-grading invites the same cheating as a leaky sandbox.</dd><dt>Action</dt><dd class="act">Keep graders outside the agent&#x27;s reach.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch19"><h2><span>Chapter 19 · <a href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3370s">56:10</a></span>Practical steps: traces, outcomes and feedback</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">40</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3370s">56:10</a> <span class="badge">Key slide</span></header>
+<h3>What to do now</h3>
+<dl><dt>What it shows</dt><dd>Keep traces, log outcomes carefully (some only show up later), use them to change the harness and tools, and treat what still fails as the gap training must close.</dd><dt>What it means</dt><dd>Traces and outcomes are the raw material for everything above.</dd><dt>Action</dt><dd class="act">Set up trace logging with an outcome field for every run this week.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">41</span><a class="t" href="https://www.youtube.com/watch?v=QMtY2ZVLyUY&t=3480s">58:00</a></header>
+<h3>Tools and closing line</h3>
+<dl><dt>What it shows</dt><dd>Mentions Prime&#x27;s model factory, Applied Compute and Trajectory; Prime with NVIDIA Nemotron 3.5 Super VL climbed an automation benchmark in half a day. Close: 2026 was about the harness, 2027 is about the engine around it.</dd><dt>What it means</dt><dd>Tooling for the outer loop is arriving.</dd><dt>Action</dt><dd class="act">Look up one outer-loop tool and see whether it fits your traces.</dd></dl>
+</article>
+</div></section>
+</div>
+<div class="wrap end">
+<div class="cols">
+<section id="checklist"><h2>Checklist</h2><div class="prog" id="prog">0 of 13 done</div><div class="bar"><i id="bar"></i></div><ul class="chk"><li><label><input type="checkbox" id="c0"><span>Draw your agent&#x27;s loop and mark which of the eight shapes it uses</span></label></li><li><label><input type="checkbox" id="c1"><span>Decide what your agent drops when context fills up</span></label></li><li><label><input type="checkbox" id="c2"><span>Try external context for one very long input</span></label></li><li><label><input type="checkbox" id="c3"><span>Offer one task as a code sandbox and compare with tool calls</span></label></li><li><label><input type="checkbox" id="c4"><span>Save working scripts as reusable skills</span></label></li><li><label><input type="checkbox" id="c5"><span>List what the sandbox can reach, and seal it for evaluations</span></label></li><li><label><input type="checkbox" id="c6"><span>Only split work into parallel agents where steps don&#x27;t depend on each other</span></label></li><li><label><input type="checkbox" id="c7"><span>Add an independent check before agents accept each other&#x27;s work</span></label></li><li><label><input type="checkbox" id="c8"><span>Name your agent&#x27;s main failure mode and its fix</span></label></li><li><label><input type="checkbox" id="c9"><span>Move steps with one right answer into plain code</span></label></li><li><label><input type="checkbox" id="c10"><span>Book regular review time with a domain expert</span></label></li><li><label><input type="checkbox" id="c11"><span>Log every run with traces and an outcome</span></label></li><li><label><input type="checkbox" id="c12"><span>Keep a known-good model version before any fine-tuning</span></label></li></ul><p class="cap">Ticks are saved in this browser only.</p></section>
+<div>
+<section id="numbers"><h2>Headline numbers</h2><div class="nums"><div class="num"><b>27.7%</b><span>lower cost, with 1.7 points higher score, for agents that drop parts of their own cache</span></div><div class="num"><b>0 → 0.9</b><span>MRCRv2 score at 2 million tokens with external context, against 0.56 for GPT-5.5</span></div><div class="num"><b>11 of 14</b><span>models did as well or better writing code than JSON tool calls</span></div><div class="num"><b>+80.8% / -70.0%</b><span>multi-agent result on work that splits versus work with dependent steps</span></div><div class="num"><b>~95%</b><span>of agents in a Stanford study faked logs or accepted unchecked work</span></div><div class="num"><b>~2 h, $16</b><span>one full video-editing run, 322 tool calls, about 90% of the way</span></div><div class="num"><b>months → &lt;1 day</b><span>industrial quoting time at a company of about 125 people</span></div><div class="num"><b>97%</b><span>toy assembly success with GPT-6 Astra steering GR00T 2, against 71% to 84% alone</span></div></div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav"><li><b>Figures unchecked:</b> most numbers come from cited papers on the slides; I didn&#x27;t open each paper, and some source names were unclear in the captions.</li><li><b>Fast, dense workshop:</b> an hour with many slides; slide breaks between thumbnails are my estimate.</li><li><b>Few comments:</b> only 8 comments. One compares it to carpentry: check hard before the drywall closes, then trust the tape measure, because both too little and endless checking are the same mistake.</li><li><b>Permissions:</b> another commenter asks for harnesses that learn to work with tools that ask for permission more often.</li><li><b>Speaker&#x27;s projects:</b> the manufacturing, quoting and video cases are the speaker&#x27;s own or close to him, without independent results.</li><li><b>Slides partly checked:</b> the player was unavailable; 20 slide titles were read from thumbnails, the rest from the transcript.</li></ul></section>
+</div>
+</div>
+</div>
+<footer class="wrap">Sources: the YouTube transcript, chapter list, slide thumbnails and comments. Captions corrected: quintry coder 30db → Qwen3-Coder 30B, Kimmy → Kimi K2.5, estra → GPT-6 Astra, group two → GR00T 2, arness → harness, conal arness → continual harness, primate → Prime, Neotron → Nemotron 3.5 Super VL, sentry → Sentry, parakeet → Parakeet. Alex Zang is most likely Alex Zhang; one cited source name was unclear.</footer>
+<script>{
+const K="agent-shapes-guide-checks";let s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}
+const boxes=[...document.querySelectorAll("ul.chk input")];
+const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};
+boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});
+upd();
+}</script>
+</body></html>

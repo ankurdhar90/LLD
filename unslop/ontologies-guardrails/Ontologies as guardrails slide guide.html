@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontologies as Guardrails for Agents: slide-by-slide guide</title>
+<meta name="claude:search" content="A slide-by-slide study guide to Frank Coyle&#x27;s AI Engineer talk on using ontologies, knowledge graphs and checks such as Pydantic, SHACL, SPARQL and SWRL as guardrails around agent tool loops, including Claude Code hooks. Each slide has its timestamp, what it shows, what it means and an action step, then a tickable checklist, headline numbers and caveats.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+.seen{background:var(--teal);color:#fff;font-size:13px;padding:1px 8px}
+.meta b{color:var(--ink)}
+</style></head>
+<body>
+<div class="wrap top">
+<p class="kick">AI Engineer Code Summit 2026, San Francisco, &quot;Fighting Slop&quot; room · Frank Coyle, UC Berkeley · Nov 10, 2026 · 26:36</p>
+<h1>Probabilistic reasoning inside, logical guardrails outside: ontologies check what agents are about to do.</h1>
+<p class="lede">A slide-by-slide guide to the talk "Ontologies as Guardrails for Agents": 26 slides in 12 chapters, each with what it shows, what it means and one action. Key slides are highlighted, and slides whose title I read off the screen are marked "Seen". A checklist, headline numbers and caveats are at the end.</p>
+<p class="meta"><a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Watch the video</a> · <a href="https://ai.engineer/talks/438fSpJ-FjE-ontologies-as-guardrails-agents">Official talk page</a></p>
+<div class="hero">
+<div class="box mem"><h4>Inside: the model guesses</h4><p>The language model chooses the next tool and its inputs by probability. The loop around it does whatever the model says, right or wrong.</p><div class="flow"><span>prompt</span><span>→ model reasons</span><span>→ picks a tool</span><span>→ code runs it</span></div></div>
+<div class="box dream"><h4>Outside: logic checks</h4><p>Hooks between the loop&#x27;s steps run checks built on shared definitions: is it well formed, the right shape, true, and allowed?</p><div class="flow"><span>hook fires</span><span>→ check shape</span><span>→ check facts</span><span>→ apply policy</span></div></div>
+</div>
+<div class="layers">
+<div><b>Shared words</b>Taxonomy and ontology: agreed terms, classes and how they relate</div>
+<div><b>Facts</b>Knowledge graph: what is true about your customers, orders and products</div>
+<div><b>Guardrails</b>Constraints and rules: SHACL shapes, SPARQL queries, SWRL and policy</div>
+</div>
+<p class="cap">The information ladder shown at about 15:00, simplified. My own diagram, not a copy of the slide.</p>
+</div>
+<nav class="scroll"><a href="#ch1">1. Introduction</a><a href="#ch2">2. Agentic AI meets ontologies</a><a href="#ch3">3. Why language models need guardrails</a><a href="#ch4">4. Loops and computability</a><a href="#ch5">5. Inside an agent tool loop</a><a href="#ch6">6. Where guardrails fit</a><a href="#ch7">7. Claude Code hooks</a><a href="#ch8">8. Defining terms before building an ontology</a><a href="#ch9">9. Reusing existing ontologies</a><a href="#ch10">10. OntoExplorer</a><a href="#ch11">11. RDFS and OWL reasoning</a><a href="#ch12">12. Validation, policy and provenance</a><a href="#checklist">Checklist</a><a href="#numbers">Numbers</a><a href="#caveats">Caveats</a></nav>
+<div class="wrap">
+<div class="note"><b>How this was built.</b> YouTube&#x27;s player wouldn&#x27;t play this video in my browser, but the full transcript, the chapter list and the comments loaded. Slides marked Seen (9 of 26) had their text read from the chapter thumbnails; the rest are reconstructed from the transcript, so their boundaries and titles are my best reading. The title, speaker and event were checked on the speaker&#x27;s ai.engineer page. All text is my own summary.</div>
+<section class="chap" id="ch1"><h2><span>Chapter 1 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=0s">0:00</a></span>Introduction</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=0s">0:00</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>From shared language to enforceable contracts</h3>
+<dl><dt>What it shows</dt><dd>Title slide: Ontologies as Guardrails for Agents, with the line &quot;Probabilistic reasoning inside. Logical guardrails outside.&quot;</dd><dt>What it means</dt><dd>The talk&#x27;s whole argument in one line.</dd><dt>Action</dt><dd class="act">Keep that line in mind as the test for each slide that follows.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=30s">0:30</a></header>
+<h3>The 1983 West Coast Computer Faire</h3>
+<dl><dt>What it shows</dt><dd>A memory of early microprocessors such as the Intel 8080 and MOS 6502, and Wozniak and Jobs showing the Apple II.</dd><dt>What it means</dt><dd>The speaker sees the same excitement today with language models.</dd><dt>Action</dt><dd class="act">No action; this sets the scene.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Chapter 2 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=105s">1:45</a></span>Agentic AI meets ontologies</h2><div class="grid">
+<article class="slide">
+<header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=105s">1:45</a></header>
+<h3>Two family trees</h3>
+<dl><dt>What it shows</dt><dd>Agentic AI traces back to McCarthy and Minsky&#x27;s Society of Mind; ontologies to Aristotle, Quine and Gruber&#x27;s &quot;a formal specification of a shared conceptualization&quot;.</dd><dt>What it means</dt><dd>Two old ideas are meeting again.</dd><dt>Action</dt><dd class="act">Read Gruber&#x27;s definition and ask what your team&#x27;s shared concepts are.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=165s">2:45</a> <span class="badge">Key slide</span></header>
+<h3>Neurosymbolic AI</h3>
+<dl><dt>What it shows</dt><dd>Probabilistic reasoning on the inside, logical constraints on the outside.</dd><dt>What it means</dt><dd>Use the model for judgement and logic for the rules it must not break.</dd><dt>Action</dt><dd class="act">Split your agent&#x27;s job into parts that need judgement and parts that need hard rules.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Chapter 3 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=203s">3:23</a></span>Why language models need guardrails</h2><div class="grid">
+<article class="slide">
+<header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=203s">3:23</a> <span class="seen">Seen</span></header>
+<h3>Why do we need knowledge? Aren&#x27;t LLMs super-intelligent?</h3>
+<dl><dt>What it shows</dt><dd>Language models don&#x27;t store facts like a database; meaning lives in embeddings of about 4,096 numbers.</dd><dt>What it means</dt><dd>A model can sound right and still be wrong about your data.</dd><dt>Action</dt><dd class="act">Never let the model be the only source of truth for facts your business depends on.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=280s">4:40</a> <span class="seen">Seen</span></header>
+<h3>LLMs are just brains in a box</h3>
+<dl><dt>What it shows</dt><dd>Tokens go in and tokens come out; hallucinations are part of how a probabilistic system works, not a bug to be fixed.</dd><dt>What it means</dt><dd>You need checks around the model, not trust in it.</dd><dt>Action</dt><dd class="act">List the facts your agent states that you never check.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Chapter 4 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=341s">5:41</a></span>Loops and computability</h2><div class="grid">
+<article class="slide">
+<header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=341s">5:41</a> <span class="seen">Seen</span></header>
+<h3>I can LOOP!</h3>
+<dl><dt>What it shows</dt><dd>Böhm and Jacopini showed that sequence, choice and loops are enough to compute anything; giving a model control of a loop gives it that power.</dd><dt>What it means</dt><dd>A looping agent can do a lot, including a lot of damage.</dd><dt>Action</dt><dd class="act">Find every loop in your agent and what stops it.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=400s">6:40</a></header>
+<h3>Loops are the job now</h3>
+<dl><dt>What it shows</dt><dd>Boris Cherny&#x27;s line &quot;my job is to write loops&quot;, and Peter Steinberger&#x27;s OpenClaw loops that prompt other agents.</dd><dt>What it means</dt><dd>Building agents is now largely building loops.</dd><dt>Action</dt><dd class="act">Note who writes and reviews the loops in your team.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Chapter 5 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=447s">7:27</a></span>Inside an agent tool loop</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=447s">7:27</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>The loop behind the scenes</h3>
+<dl><dt>What it shows</dt><dd>Python code sends the prompt and the available tools; the model picks tool B with its inputs; the code runs it and feeds the result back; the model writes the answer. Footer: &quot;Agents will blindly do what the LLM says, wrong or right.&quot;</dd><dt>What it means</dt><dd>The code obeys the model without question, and that is where ontologies can help.</dd><dt>Action</dt><dd class="act">Trace one real request through your agent&#x27;s loop step by step.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Chapter 6 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=549s">9:09</a></span>Where guardrails fit</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=549s">9:09</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>The agent loop is a data flow</h3>
+<dl><dt>What it shows</dt><dd>Gather, reason, act, observe, update, drawn left to right like a data-flow diagram from the 1960s, with guardrails between the steps.</dd><dt>What it means</dt><dd>Each arrow is a place to check what passes through.</dd><dt>Action</dt><dd class="act">Mark the arrow in your loop where one check would prevent the most harm.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=620s">10:20</a></header>
+<h3>The while loop in code</h3>
+<dl><dt>What it shows</dt><dd>The loop stops when the model is done, out of tokens, or asks for a tool; before a tool runs, check the input&#x27;s shape, and after, check what the output means, using tools such as SPARQL and SHACL.</dd><dt>What it means</dt><dd>Two checks per tool call: one before, one after.</dd><dt>Action</dt><dd class="act">Add a shape check before your riskiest tool call.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Chapter 7 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=691s">11:31</a></span>Claude Code hooks</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=691s">11:31</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Hooks are guardrail opportunities</h3>
+<dl><dt>What it shows</dt><dd>A table of the events where Claude Code can run your hook code, grouped by session, prompt and turn, tool calls, subagents and tasks, context and memory, models, environment and user interaction. Highlighted are the key points: screen the prompt, gate the call, approve it, check the result, guard the exit.</dd><dt>What it means</dt><dd>You can add guardrails without changing the agent&#x27;s own code.</dd><dt>Action</dt><dd class="act">Write one hook that checks the input of your most dangerous tool before it runs.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=760s">12:40</a></header>
+<h3>Hooks change over time</h3>
+<dl><dt>What it shows</dt><dd>Anthropic adds and changes hook events, and other tools offer similar features.</dd><dt>What it means</dt><dd>Check the current documentation before you rely on a hook name.</dd><dt>Action</dt><dd class="act">Look up the current hook list for the agent tool you use.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch8"><h2><span>Chapter 8 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=807s">13:27</a></span>Defining terms before building an ontology</h2><div class="grid">
+<article class="slide">
+<header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=807s">13:27</a></header>
+<h3>What is the nature of being?</h3>
+<dl><dt>What it shows</dt><dd>The question &quot;Is a hot dog a sandwich?&quot; and a story about a Chicago barbecue where the buns were forgotten.</dd><dt>What it means</dt><dd>People disagree about simple words, and agents inherit that confusion.</dd><dt>Action</dt><dd class="act">Pick five key terms in your domain and write one agreed definition for each.</dd></dl>
+</article>
+<article class="slide key">
+<header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=900s">15:00</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>The information hierarchy</h3>
+<dl><dt>What it shows</dt><dd>A ladder: taxonomy (agreed vocabulary), ontology (classes and relationships that allow reasoning), knowledge graph (facts), and guardrails at the top (rules and constraints).</dd><dt>What it means</dt><dd>Guardrails only work if the steps below them exist.</dd><dt>Action</dt><dd class="act">Find which rung of the ladder your team is on today.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch9"><h2><span>Chapter 9 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=981s">16:21</a></span>Reusing existing ontologies</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=981s">16:21</a> <span class="badge">Key slide</span></header>
+<h3>Don&#x27;t start from scratch</h3>
+<dl><dt>What it shows</dt><dd>Reuse established vocabularies: Schema.org for orders and customers, FOAF for people and social links, SKOS for concepts.</dd><dt>What it means</dt><dd>Borrowed terms save time and are already understood by models.</dd><dt>Action</dt><dd class="act">Check Schema.org for the main things your agent deals with.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1050s">17:30</a></header>
+<h3>Pick and roll</h3>
+<dl><dt>What it shows</dt><dd>Build top-down from experts or bottom-up from customers&#x27; own words. Expert systems faded because they didn&#x27;t scale, but here the expertise is your organisation&#x27;s own. Pick established terms, then roll toward your goal.</dd><dt>What it means</dt><dd>Mix borrowed terms with your own where needed.</dd><dt>Action</dt><dd class="act">Start a short glossary that maps your own terms to standard ones.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch10"><h2><span>Chapter 10 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1113s">18:33</a></span>OntoExplorer</h2><div class="grid">
+<article class="slide">
+<header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1113s">18:33</a></header>
+<h3>OntoExplorer</h3>
+<dl><dt>What it shows</dt><dd>The speaker&#x27;s tool on codesupreme.ai, named after Coltrane&#x27;s A Love Supreme: describe your domain and it lists matching existing ontologies, such as FOAF with 12 related terms, and SKOS.</dd><dt>What it means</dt><dd>A quick way to find what to reuse.</dd><dt>Action</dt><dd class="act">Describe your domain in a paragraph and see which existing ontologies fit.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1180s">19:40</a></header>
+<h3>PROV-O for provenance</h3>
+<dl><dt>What it shows</dt><dd>Entities, the activities that produce them, and the agents (human or computer) responsible.</dd><dt>What it means</dt><dd>Recording who or what produced each fact is a guardrail in itself.</dd><dt>Action</dt><dd class="act">Record which agent and which step produced each important output.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch11"><h2><span>Chapter 11 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1228s">20:28</a></span>RDFS and OWL reasoning</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1228s">20:28</a> <span class="badge">Key slide</span> <span class="seen">Seen</span></header>
+<h3>Ontology step 1: identify hierarchies</h3>
+<dl><dt>What it shows</dt><dd>Using subclass links: an elite customer and a guest customer are kinds of customer, and a customer is a kind of FOAF person, so every elite customer is a person. More examples: product splits into physical and digital, and an order can be a return order.</dd><dt>What it means</dt><dd>A borrowed class can sit at the top of your own hierarchy.</dd><dt>Action</dt><dd class="act">Sketch the class hierarchy for your two or three most important things.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1290s">21:30</a></header>
+<h3>Domain and range</h3>
+<dl><dt>What it shows</dt><dd>Saying that &quot;orders&quot; links a customer to a product lets a reasoner add new facts automatically.</dd><dt>What it means</dt><dd>The rules create knowledge you didn&#x27;t have to write down.</dd><dt>Action</dt><dd class="act">Write down the main relationships in your domain and what they connect.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1350s">22:30</a></header>
+<h3>OWL properties</h3>
+<dl><dt>What it shows</dt><dd>Transitive (Denver is in Colorado, which is in the USA), inverse (orders and ordered by: Anna orders a mug), functional, and sameAs to merge two names for one thing.</dd><dt>What it means</dt><dd>These let the system catch contradictions and fill gaps.</dd><dt>Action</dt><dd class="act">Find one place where two names in your data mean the same thing.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1410s">23:30</a></header>
+<h3>Relationships as things</h3>
+<dl><dt>What it shows</dt><dd>In a knowledge graph a relationship can have its own properties, such as who created it, when and from what source.</dd><dt>What it means</dt><dd>That gives you provenance for every link.</dd><dt>Action</dt><dd class="act">Add a source and date to the facts your agent relies on.</dd></dl>
+</article>
+</div></section>
+<section class="chap" id="ch12"><h2><span>Chapter 12 · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1456s">24:16</a></span>Validation, policy and provenance</h2><div class="grid">
+<article class="slide key">
+<header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1456s">24:16</a> <span class="badge">Key slide</span></header>
+<h3>Four kinds of check</h3>
+<dl><dt>What it shows</dt><dd>Pydantic asks whether the data is well formed (for example a refund field that must match a pattern); SHACL checks shape (minimum and maximum counts); SPARQL checks whether a claim is true; SWRL applies rules and policy.</dd><dt>What it means</dt><dd>Each check catches a different kind of mistake.</dd><dt>Action</dt><dd class="act">Start with Pydantic on one tool input, then add one SHACL shape.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1510s">25:10</a></header>
+<h3>Policy and governance</h3>
+<dl><dt>What it shows</dt><dd>ODRL for usage policy and PROV-O for provenance.</dd><dt>What it means</dt><dd>Rules about what is allowed can also be written as data.</dd><dt>Action</dt><dd class="act">Write one policy rule for your agent in plain language first.</dd></dl>
+</article>
+<article class="slide">
+<header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=438fSpJ-FjE&t=1550s">25:50</a></header>
+<h3>Nothing is a mistake</h3>
+<dl><dt>What it shows</dt><dd>Closing quote, &quot;There&#x27;s no win and no fail, there&#x27;s only make&quot; (Sister Corita Kent, made known by John Cage), and a reminder: when you see a hot dog, think ontology.</dd><dt>What it means</dt><dd>Start small and experiment.</dd><dt>Action</dt><dd class="act">Pick one rule for your riskiest action and build it this week.</dd></dl>
+</article>
+</div></section>
+</div>
+<div class="wrap end">
+<div class="cols">
+<section id="checklist"><h2>Checklist</h2><div class="prog" id="prog">0 of 11 done</div><div class="bar"><i id="bar"></i></div><ul class="chk"><li><label><input type="checkbox" id="c0"><span>Agree definitions for your five most important terms</span></label></li><li><label><input type="checkbox" id="c1"><span>Map your terms to Schema.org, FOAF or SKOS where they fit</span></label></li><li><label><input type="checkbox" id="c2"><span>Draw the class hierarchy for your key entities</span></label></li><li><label><input type="checkbox" id="c3"><span>Trace one request through your agent&#x27;s tool loop</span></label></li><li><label><input type="checkbox" id="c4"><span>Mark the step where one check would prevent the most harm</span></label></li><li><label><input type="checkbox" id="c5"><span>Add a Pydantic check on your riskiest tool input</span></label></li><li><label><input type="checkbox" id="c6"><span>Add one SHACL shape for a key record</span></label></li><li><label><input type="checkbox" id="c7"><span>Write one SPARQL query that checks a claim the agent makes</span></label></li><li><label><input type="checkbox" id="c8"><span>Set up a hook that runs before your most dangerous tool</span></label></li><li><label><input type="checkbox" id="c9"><span>Record which agent and step produced each important output</span></label></li><li><label><input type="checkbox" id="c10"><span>Check the current hook list before relying on a hook name</span></label></li></ul><p class="cap">Ticks are saved in this browser only.</p></section>
+<div>
+<section id="numbers"><h2>Headline numbers</h2><div class="nums"><div class="num"><b>1983</b><span>the computer fair the speaker compares today&#x27;s excitement to</span></div><div class="num"><b>~4,096</b><span>numbers in the embedding a model uses for meaning, not a stored fact</span></div><div class="num"><b>5</b><span>steps in the agent data flow: gather, reason, act, observe, update</span></div><div class="num"><b>5</b><span>key hook points: screen the prompt, gate the call, approve it, check the result, guard the exit</span></div><div class="num"><b>4</b><span>kinds of check: Pydantic, SHACL, SPARQL, SWRL</span></div><div class="num"><b>3</b><span>vocabularies worth reusing first: Schema.org, FOAF, SKOS</span></div></div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav"><li><b>Light on code:</b> a top comment asks for practical examples of wiring ontologies to a model; the talk shows ideas and diagrams more than working code.</li><li><b>Start with one rule:</b> a commenter doing this with Claude Code hooks and open-source tools (pydantic, pyshacl, OPA) suggests one rule for the riskiest action first.</li><li><b>Agree terms first:</b> another notes that without agreed terms the ontology just encodes the disagreement; domain-driven design&#x27;s shared language is a good starting point.</li><li><b>Hooks move:</b> hook names and events change between versions; check current docs.</li><li><b>Own tool:</b> OntoExplorer is the speaker&#x27;s own product.</li><li><b>Small print:</b> hook names on the hooks slide were read from a small thumbnail, so I summarised the groups rather than listing every name.</li></ul></section>
+</div>
+</div>
+</div>
+<footer class="wrap">Sources: the YouTube transcript, chapter list, slide thumbnails and comments; the talk&#x27;s page on ai.engineer, found through the speaker&#x27;s page. Captions corrected: Wazniaak → Wozniak, Guber → Gruber, Beam and Jacobini → Böhm and Jacopini, bars churny → Boris Cherny, open claw → OpenClaw, sparkle → SPARQL, shackle → SHACL, Pyantic → Pydantic, Swirl → SWRL, FO → FOAF, scos → SKOS, providence → provenance, Provo O → PROV-O, code supreme AI → codesupreme.ai, Col Train → Coltrane, Karita Kent → Corita Kent, Motorola 6502 → MOS 6502.</footer>
+<script>{
+const K="onto-guardrails-guide-checks";let s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}
+const boxes=[...document.querySelectorAll("ul.chk input")];
+const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};
+boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});
+upd();
+}</script>
+</body></html>
