@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pstack skills guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mute:light-dark(#5a5a56,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#ecece8);--acc:#ffe600;--accink:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 12px}
+h2{font-size:clamp(22px,3vw,30px);font-weight:500;border-top:3px solid var(--line);padding-top:14px;margin:44px 0 14px}
+h3{font-size:18px;font-weight:700;margin:26px 0 8px}
+.meta{color:var(--mute);font-size:14px}
+a{color:inherit}
+code{background:var(--plane);padding:1px 5px;font-size:.92em;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--plane)}
+th{border-bottom:2px solid var(--line);font-size:14px}
+tr.key td:first-child{background:var(--acc);color:var(--accink)}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0}
+dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--plane)}
+dt{font-weight:700;padding-right:14px}
+.install{background:var(--plane);padding:16px 20px}
+.install p{margin:6px 0}
+ol.week li{margin:6px 0}
+@media(max-width:640px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}table{font-size:14px}}
+</style>
+</head>
+<body><div class="wrap">
+<p class="meta">Source: <a href="https://github.com/cursor/plugins/tree/main/pstack/skills">cursor/plugins · pstack/skills</a> · 60 skills, read 13 Dec 2026 · descriptions are summaries, not the skill text</p>
+<h1>pstack skills, mapped to the "All Code Is Slop" action plan</h1>
+<p>pstack is Lauren Tan's open-source plugin of the skills behind the talk. Start with <code>/correct</code>: it turns the mistakes agents keep repeating into checks that fail, which is the talk's central idea.</p>
+<p class="meta">Companion pages: <a href="All Code Is Slop action plan.html">action plan</a>, <a href="All Code Is Slop slide guide.html">slide guide</a></p>
+
+<div class="install">
+<p><b>Cursor:</b> <code>/add-plugin pstack</code>, then <code>/setup-pstack</code> to choose models, then start a new chat and use <code>/poteto-mode &lt;task&gt;</code>.</p>
+<p><b>Claude Code:</b> <code>/plugin marketplace add cursor/plugins</code>, then <code>/plugin install pstack@cursor-plugins</code>. Commands take a <code>pstack:</code> prefix, such as <code>/pstack:poteto-mode</code>. Some workflow skills rely on Cursor subagents and modes, so not everything behaves the same outside Cursor.</p>
+<p><b>Separate plugin:</b> <code>/deslop</code>, <code>control-cli</code> and <code>control-ui</code> are in <b>cursor-team-kit</b>.</p>
+</div>
+
+<h2>Action step → skill to use</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Action step from the talk</th><th>pstack skill(s)</th></tr></thead>
+<tbody>
+<tr class="key"><td>1. Turn every correction into a code check</td><td><code>/correct</code>, principle-encode-lessons-in-structure</td></tr>
+<tr><td>2. Clean the codebase first</td><td>principle-subtract-before-you-add, principle-migrate-callers-then-delete-legacy-apis, principle-laziness-protocol</td></tr>
+<tr><td>3. Ban nuanced footguns</td><td><code>/correct</code> (architecture, then types, lint, test, docs last)</td></tr>
+<tr><td>4. Architecture via folders and import bans</td><td>principle-boundary-discipline, <code>/architect</code></td></tr>
+<tr class="key"><td>5. Ban most comments</td><td><code>/no-comments</code></td></tr>
+<tr><td>6. Lint errors that name the fix</td><td><code>/correct</code>, principle-fix-root-causes</td></tr>
+<tr class="key"><td>Replace agents.md prose with checks</td><td><code>/no-prose</code></td></tr>
+<tr class="key"><td>7. Runtime verification</td><td><code>/create-verification-skill</code>, principle-prove-it-works</td></tr>
+<tr><td>8. Feature map</td><td><code>/maintain-verification-skill</code></td></tr>
+<tr><td>9. Reusable CLIs inside skills</td><td>principle-build-the-lever, <code>/create-verification-skill</code></td></tr>
+<tr><td>10. Formal verification</td><td><code>/create-formal-verification-skill</code>, <code>/maintain-formal-verification-skill</code></td></tr>
+<tr><td>12. State machine visuals</td><td><code>/statechart</code> (checks TLA+ or Lean 4 work and draws it as Mermaid)</td></tr>
+<tr><td>Review evidence instead of diffs</td><td><code>/show-me-your-work</code>, <code>/interrogate</code>, <code>/blast-radius</code></td></tr>
+<tr><td>13. Automate the outer loop last</td><td><code>/swarm</code>, <code>/arena</code>, <code>/figure-it-out</code></td></tr>
+</tbody></table></div>
+
+<h2>All 60 skills by group</h2>
+
+<h3>Entry points and setup</h3>
+<dl>
+<dt>poteto-mode</dt><dd>Her working style: routes a task to the right playbook and verifies the result.</dd>
+<dt>poteto-help</dt><dd>Helps pick the right skill, playbook or principle.</dd>
+<dt>setup-pstack</dt><dd>Sets which models each role uses and their reasoning budget.</dd>
+<dt>automate-me</dt><dd>Turns your own preferences into a personal "-mode" skill.</dd>
+</dl>
+
+<h3>Codebase hygiene (the talk's core)</h3>
+<dl>
+<dt>correct</dt><dd>Finds mistakes agents repeat and makes each impossible, proving each check fails on a real past mistake.</dd>
+<dt>no-comments</dt><dd>Runs a comment-audit agent, fixes findings, and offers to encode claimed constraints as checks.</dd>
+<dt>no-prose</dt><dd>Audits agent-facing prose, moves enforceable rules into code, types, lints and tests, and prunes the rest.</dd>
+<dt>typescript-best-practices</dt><dd>TypeScript conventions for any .ts or .tsx work.</dd>
+</dl>
+
+<h3>Verification</h3>
+<dl>
+<dt>create-verification-skill</dt><dd>Generates a project skill that drives your app like a user (UI, CLI or service).</dd>
+<dt>maintain-verification-skill</dt><dd>Periodic pass that keeps that skill and the feature map accurate.</dd>
+<dt>create-formal-verification-skill</dt><dd>Generates a skill that formally verifies the riskiest code: races, retries, invariants.</dd>
+<dt>maintain-formal-verification-skill</dt><dd>Updates models and proofs after code changes, and says whether each failure is drift or a real bug.</dd>
+<dt>statechart</dt><dd>Checks TLA+ or Lean 4 work and draws it as Mermaid diagrams, with plain-English bug paths and proof gaps.</dd>
+<dt>benchmark-checklist</dt><dd>Vets a performance measurement before you report or act on it.</dd>
+<dt>blast-radius</dt><dd>Finds what a change could break outside the diff, and proves the key safety fact by running code.</dd>
+<dt>tdd</dt><dd>Failing test first, but only when a cheap test target exists or you ask for it.</dd>
+</dl>
+
+<h3>Design and review</h3>
+<dl>
+<dt>architect</dt><dd>Sketches types, signatures and modules before code.</dd>
+<dt>arena</dt><dd>Runs several candidates in parallel, picks a base and grafts in the best parts of the rest.</dd>
+<dt>interrogate</dt><dd>Adversarial multi-model review; only findings proven by a run survive.</dd>
+<dt>figure-it-out</dt><dd>Builds an auditable playbook for large or unattended work.</dd>
+<dt>swarm</dt><dd>Fans out parallel workers and returns one report.</dd>
+<dt>show-me-your-work</dt><dd>Keeps a decision log (what, why, evidence, result) for long or unattended runs.</dd>
+</dl>
+
+<h3>Understanding and explaining</h3>
+<dl>
+<dt>how</dt><dd>Explains how a subsystem works and where code should live.</dd>
+<dt>why</dt><dd>Cited rationale for design decisions, regressions and thresholds.</dd>
+<dt>teach</dt><dd>Combines how and why into one plain explanation.</dd>
+<dt>recall</dt><dd>Rebuilds your recent working context into a current-state brief.</dd>
+<dt>ketchup / ketchup-video</dt><dd>Catches you up on what changed and what's waiting on you; the video version adds subtitled slides.</dd>
+<dt>in-your-own-words</dt><dd>Restates your goals to check understanding.</dd>
+<dt>reframe</dt><dd>Gives you the expert vocabulary for what you're building.</dd>
+<dt>sharpen</dt><dd>Makes a task deeper rather than bigger, then rewrites the prompt.</dd>
+</dl>
+
+<h3>Writing</h3>
+<dl>
+<dt>unslop</dt><dd>Removes AI tells from writing.</dd>
+<dt>bro</dt><dd>Restates the last message in plain language.</dd>
+<dt>technical-writing</dt><dd>A layered standard for docs, RFCs, READMEs, PR descriptions and commits.</dd>
+</dl>
+
+<h3>Self-improvement</h3>
+<dl>
+<dt>reflect</dt><dd>Mines the conversation for lessons and turns each into an edit to an existing skill.</dd>
+</dl>
+
+<h3>Grok Bot specific</h3>
+<dl>
+<dt>make-bot-ui</dt><dd>Building a custom UI that wakes a Grok Bot over a webhook. Probably not relevant outside her team.</dd>
+</dl>
+
+<h3>Principles (26, applied automatically in the right situations)</h3>
+<dl>
+<dt>attack-the-premise</dt><dd>When several fixes sharing one assumption fail, test the assumption itself.</dd>
+<dt>boundary-discipline</dt><dd>Validate at system edges; keep internal logic pure and trusted.</dd>
+<dt>build-the-lever</dt><dd>Build a tool (codemod, script, skill) instead of working by hand.</dd>
+<dt>encode-lessons-in-structure</dt><dd>A repeated instruction becomes a lint, check or script.</dd>
+<dt>exhaust-the-design-space</dt><dd>For novel decisions, prototype two or three options side by side.</dd>
+<dt>experience-first</dt><dd>Favour user delight and fewer, polished features.</dd>
+<dt>explain-the-number</dt><dd>Understand what limits a measurement before trusting it.</dd>
+<dt>fix-root-causes</dt><dd>Fix where things first went wrong; use guards only for legitimate states.</dd>
+<dt>foundational-thinking</dt><dd>Get core types and data structures right first.</dd>
+<dt>guard-the-context-window</dt><dd>Send bulk work to subagents and keep summaries in the main thread.</dd>
+<dt>laziness-protocol</dt><dd>Prefer deletion and the smallest change.</dd>
+<dt>make-operations-idempotent</dt><dd>Steps converge to the same end state after crashes or retries.</dd>
+<dt>migrate-callers-then-delete-legacy-apis</dt><dd>No long-lived compatibility layers.</dd>
+<dt>minimize-reader-load</dt><dd>Collapse needless layers and hidden state.</dd>
+<dt>model-the-domain</dt><dd>Model state explicitly when logic branches a lot.</dd>
+<dt>never-block-on-the-human</dt><dd>Don't ask permission for reversible work.</dd>
+<dt>outcome-oriented-execution</dt><dd>In migrations, aim at the target rather than smooth intermediate states.</dd>
+<dt>prove-it-works</dt><dd>Verify against the real artifact before calling it done.</dd>
+<dt>redesign-from-first-principles</dt><dd>Rethink the design when a new requirement arrives.</dd>
+<dt>separate-before-serializing-shared-state</dt><dd>Remove shared writers before adding locks.</dd>
+<dt>sequence-verifiable-units</dt><dd>Small steps that each end in a checkable state.</dd>
+<dt>subtract-before-you-add</dt><dd>Delete dead code first, then build.</dd>
+<dt>test-behavior-not-implementation</dt><dd>Tests assert what users can observe.</dd>
+<dt>type-system-discipline</dt><dd>Make illegal states unrepresentable; parse data at boundaries.</dd>
+</dl>
+
+<h2>Suggested first week with pstack</h2>
+<ol class="week">
+<li>Run <code>/setup-pstack</code>, then use <code>/poteto-mode</code> for normal tasks.</li>
+<li>Run <code>/correct</code> on your repo to turn repeated agent mistakes into checks.</li>
+<li>Run <code>/no-comments</code> and <code>/no-prose</code> to clear justifying comments and over-long rules files.</li>
+<li>Run <code>/create-verification-skill</code> so agents can drive your app and produce evidence.</li>
+<li>Use <code>/interrogate</code> or <code>/blast-radius</code> on any change you don't trust.</li>
+<li>End sessions with <code>/reflect</code> so the skills improve over time.</li>
+</ol>
+</div></body>
+</html>

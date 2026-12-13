@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Code Is Slop: action plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mute:light-dark(#5a5a56,#a8a8a2);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#ecece8);--acc:#ffe600;--accink:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 12px}
+h2{font-size:clamp(22px,3vw,30px);font-weight:500;border-top:3px solid var(--line);padding-top:14px;margin:44px 0 14px}
+.meta{color:var(--mute);font-size:14px}
+.mark{background:var(--acc);color:var(--accink);padding:0 .2em}
+a{color:inherit}
+code{background:var(--plane);padding:1px 5px;font-size:.92em}
+.pyr{display:grid;gap:4px;margin:10px 0}
+.pyr div{background:var(--plane);padding:10px 14px;margin:0 auto;text-align:center}
+.pyr div:first-child{background:var(--acc);color:var(--accink)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;border-top:1px solid var(--plane);padding:14px 0}
+.steps li::before{content:counter(s);font-size:26px;font-weight:700;line-height:1}
+.steps b{display:block}
+.steps small{color:var(--mute)}
+.order li{margin:6px 0}
+ul.cav li{margin:6px 0}
+</style>
+</head>
+<body><div class="wrap">
+<p class="meta">Lauren Tan (poteto), SpaceXSI · AI Engineer Code Summit 2026 · 17:31</p>
+<h1>All Code Is Slop (Except Mine): action plan</h1>
+<p>Don't trust agents blindly. Invest in the environment around them so you can trust what they produce. Claimed result on the Grok Bot team: <span class="mark">about 11,000 PRs in a month</span>, a revert rate near 0.5%, and app performance that held steady or improved.</p>
+<p class="meta"><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">Video</a> · <a href="https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine">Official talk page</a> · Companion pages: <a href="All Code Is Slop slide guide.html">slide guide</a>, <a href="pstack skills guide.html">pstack skills guide</a></p>
+
+<h2>Principle: the inverted pyramid</h2>
+<p>Spend most effort at the wide, cheap top. Reach the narrow, costly bottom least often.</p>
+<div class="pyr">
+  <div style="width:100%"><b>Codebase</b>: API design, architecture, refactoring (deterministic)</div>
+  <div style="width:86%"><b>Static analysis</b>: lint rules, types, compilers, tests (deterministic)</div>
+  <div style="width:72%"><b>Verification</b>: runtime and formal; checks the agent understood your intent</div>
+  <div style="width:58%"><b>Prose</b>: rules, skills, agents.md; needs judgment</div>
+  <div style="width:44%"><b>Human review</b>: most expensive</div>
+</div>
+
+<h2>Action steps</h2>
+<ol class="steps">
+<li><span><b>Turn every agent correction into a code change, not a prompt change.</b>Before adding a line to rules or agents.md, ask whether it can be a lint rule, type or API redesign. <small>~3:00, 9:10</small></span></li>
+<li><span><b>Clean the codebase first.</b>Agents copy whatever patterns exist, including workarounds and deprecated code. In the talk's example, a timer workaround spread to 183 timers in the Cursor app. <small>~4:30</small></span></li>
+<li><span><b>Ban nuanced footguns in product code.</b>Example: React <code>useEffect</code> is banned outside a few framework APIs. <small>~5:30</small></span></li>
+<li><span><b>Encode architecture in directory structure and import bans.</b>Example: separate renderer and main top-level folders, with cross-imports blocked by a dependency-graph analyzer and lint. <small>~6:10</small></span></li>
+<li><span><b>Ban most code comments (about 99%).</b>They go stale, can't be enforced, and agents use them to justify shortcuts. <small>~7:00–8:50</small></span></li>
+<li><span><b>Write lint rules whose error messages tell the agent to fix the root cause</b>, not patch around it. <small>~9:00</small></span></li>
+<li><span><b>Give agents runtime verification.</b>Let them run the app and use debugging tools such as the Chrome DevTools Protocol. Shift your review to evidence: videos, screenshots, diagrams. <small>~9:40</small></span></li>
+<li><span><b>Create a feature map.</b>A site map of app features from the user's point of view, so you and agents share vocabulary. <small>~10:20</small></span></li>
+<li><span><b>Wrap drivers in reusable custom CLIs inside skills.</b>Saves tokens and can be tested. <small>~10:40</small></span></li>
+<li><span><b>Layer in formal verification and property-based testing, experimentally.</b>TLA+ for model-checking cross-device notification flows, Lean for proving a virtualization algorithm, Bombadil for UI property tests. One more layer, not a silver bullet. <small>~10:50–11:50</small></span></li>
+<li><span><b>Spend most tokens on verification.</b>She cites about 70% from Cindy Sridharan's experience and says hers is similar. <small>~12:00</small></span></li>
+<li><span><b>Visualize state machines</b> from the user's point of view with the statechart skill in her <a href="https://github.com/cursor/plugins/tree/main/pstack">pstack plugin</a>, and review them alongside videos and screenshots. <small>~13:00</small></span></li>
+<li><span><b>Only then automate the outer loop.</b>Automating a sloppy inner loop only produces more slop. Example: each release triggers a cloud agent project that fuzzes the app like a real user, opens fix PRs and auto-merges them. <small>~15:10–16:50</small></span></li>
+</ol>
+
+<h2>Suggested order to start</h2>
+<ol class="order">
+<li>Pick your top three repeated agent mistakes and turn each into a lint rule with a helpful error message.</li>
+<li>Add import-boundary rules that match your architecture.</li>
+<li>Give agents a way to run and screenshot the app, and write a feature map.</li>
+<li>Remove stale comments and anti-patterns.</li>
+<li>Add property-based or formal checks for your riskiest flows.</li>
+<li>Add automated review, fuzz and fix loops last.</li>
+</ol>
+
+<h2>Caveats worth weighing</h2>
+<ul class="cav">
+<li>PR count is a weak metric on its own; many viewers compared it to counting lines of code.</li>
+<li>A top comment says part of the velocity comes from agents reviewing code, filing issues and fixing them in more PRs (~16:30), which can create endless nitpick churn.</li>
+<li>Open question raised repeatedly: how do humans keep a mental model of the system at this volume?</li>
+<li>The speaker says it took her about six months to reach this setup.</li>
+</ul>
+
+<h2>Name corrections from the auto-captions</h2>
+<p>"Graphbot" is <b>Grok Bot</b>. Dune, Bombadil, TLA+, Lean and pstack are spelled as above.</p>
+</div></body>
+</html>
