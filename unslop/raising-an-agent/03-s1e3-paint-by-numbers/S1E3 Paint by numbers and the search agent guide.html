@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E3 Paint by numbers and the search agent: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 3: AI as first drafter, the paint-by-numbers way to guide agents, shared threads as a record of intent, feedback loops, and a code search subagent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E3 · Quinn Slack and Thorsten Ball · March 28, 2025 · 36:47</p>
+<h1>You draw the lines, the agent fills them in. And search becomes an agent too.</h1>
+<p class="lede">Two weeks on, AI writes most of their code. They answer the &#x27;you won&#x27;t understand your code&#x27; worry, explain why sharing agent threads matters, and show a search subagent that answers codebase questions like a senior engineer.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=N04FM1e3sbY">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-3">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../02-s1e2-no-token-limits/S1E2%20The%20magic%20of%20no%20token%20limits%20guide.html">← Previous</a> · <a href="../04-s1e4-is-code-still-valuable/S1E4%20Is%20code%20still%20valuable%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Quinn now has AI write around 85% of their code as a first draft, and Thorsten describes their method as &#x27;paint by numbers&#x27;: the human decides the outline of a change (which files, which abstraction) and the agent fills it in. They argue the real comparison is never &#x27;one line by hand&#x27; but the whole ticket, branch, CI and review cycle, which an agent can run asynchronously. Shared threads let a team see how code came to be, a better record of intent than commit messages. The second half is about code search. Thorsten built, in one day, a search agent that loops over keyword search, globbing and directory listing and returns a report. It runs as a subagent with its own context window, so the main agent&#x27;s context stays clean. Their conclusion: curated, well-shaped tools beat huge tool lists.</p></div>
+<div class="ideas">
+<div><b>Paint by numbers</b>You define the shape of the change; the agent fills it in. Watch that it stays inside the lines.</div>
+<div><b>Count the whole cycle</b>Even a one-line fix means ticket, branch, CI, commit and review. Agents can do all of it.</div>
+<div><b>Threads record intent</b>Sharing the conversation shows why code exists and how teammates break problems down.</div>
+<div><b>Context is sacred</b>Use subagents for research so dead ends and noisy files stay out of the main agent&#x27;s context.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 2 said humans still bring architecture. This episode turns that into a method (paint by numbers) and introduces the first subagent, the search agent. Subagents return in Episode 6 and the Oracle in Episode 7.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>First drafter</dt><dd>The agent writes the first version; you review and adjust.</dd>
+<dt>Thread sharing</dt><dd>Saving an agent conversation on a server so teammates can open it by link.</dd>
+<dt>Subagent</dt><dd>An agent the main agent calls like a tool; it works in its own context and returns only a summary.</dd>
+<dt>Context window</dt><dd>Everything the model can see at once. Irrelevant content in it can mislead the model.</dd>
+<dt>Memory file</dt><dd>A file of project notes (like test commands) the agent reads at the start; later called AGENTS.md.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. AI as first drafter</a>
+<a href="#ch2">2. The paint-by-numbers method</a>
+<a href="#ch3">3. Threads as a record of intent</a>
+<a href="#ch4">4. Making feedback loops reliable</a>
+<a href="#ch5">5. Code search becomes an agent</a>
+<a href="#ch6">6. Why a subagent</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=44s">≈0:44</a></span>AI as first drafter</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=44s">≈0:44</a></header>
+<h3>The ghost of a senior engineer</h3><dl><dt>What they say</dt><dd>Thorsten says every executive would pay for a button that summons a senior engineer to answer any question about the code.</dd><dt>What it means</dt><dd>This is the promise behind codebase-understanding agents, revisited at the end of the episode.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=110s">≈1:50</a></header>
+<h3>Vibe coders versus traditionalists</h3><dl><dt>What they say</dt><dd>Sceptics say if you didn&#x27;t write the code you can&#x27;t understand or debug it.</dd><dt>What it means</dt><dd>The episode is a reply to that worry.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=176s">≈2:56</a><span class=badge>Key point</span></header>
+<h3>From 40% to 85% AI-written</h3><dl><dt>What they say</dt><dd>Quinn, who has coded since age eight, now has AI write about 85% of their code as a first draft. Quinn likens it to a favourite sport disappearing.</dd><dt>What it means</dt><dd>Even experts who love coding are changing how they work, and it feels strange.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=220s">≈3:40</a></header>
+<h3>You can still read the draft</h3><dl><dt>What they say</dt><dd>For auth-sensitive server code Quinn reads the draft closely. Quinn warns against being the person who rewrites every draft out of habit.</dd><dt>What it means</dt><dd>Review effort should match risk, not ego.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=264s">≈4:24</a></span>The paint-by-numbers method</h2><div class="grid">
+<article class="slide key"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=264s">≈4:24</a><span class=badge>Key point</span></header>
+<h3>Draw the lines first</h3><dl><dt>What they say</dt><dd>Thorsten has become &#x27;super lazy&#x27; and asks the agent even for five-line edits. Thorsten decides the outline (one component, one file) and watches that the agent stays within it.</dd><dt>What it means</dt><dd>Your job shifts from typing to framing: what context, what architecture, what boundaries.</dd>
+<dt>Try this</dt><dd class="act">Before prompting, write two lines: which files change and what the new piece should look like.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=375s">≈6:15</a></header>
+<h3>When it is faster to do it yourself</h3><dl><dt>What they say</dt><dd>The agent helps most in unfamiliar territory (for Thorsten, TypeScript and Svelte). Huge legacy files or &#x27;don&#x27;t touch this yet&#x27; context can be faster by hand.</dd><dt>What it means</dt><dd>Use the agent where lookup and boilerplate dominate.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=441s">≈7:21</a><span class=badge>Key point</span></header>
+<h3>It is never just one line</h3><dl><dt>What they say</dt><dd>Quinn lists the real steps: take the ticket, branch, rebuild, change, test, wait for CI, write the commit and PR, wait for review. An agent can do all of that asynchronously.</dd><dt>What it means</dt><dd>Compare the agent with the whole workflow, not the keystrokes.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=551s">≈9:11</a></header>
+<h3>Augment, don&#x27;t replace</h3><dl><dt>What they say</dt><dd>Thorsten had the agent turn six CLI-output blocks in a blog post into a coloured terminal component. Watching it, Thorsten thought about the abstraction instead of the keystrokes.</dd><dt>What it means</dt><dd>Agents let you take longer strides and focus on design.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=640s">≈10:40</a></span>Threads as a record of intent</h2><div class="grid">
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=640s">≈10:40</a><span class=badge>Key point</span></header>
+<h3>Connected mode and shared threads</h3><dl><dt>What they say</dt><dd>The prototype gained a server: in connected mode, conversations and tool calls are stored and can be shared by URL.</dd><dt>What it means</dt><dd>Teammates can see how a change came about and learn how others prompt and split problems.</dd>
+<dt>Try this</dt><dd class="act">Share one of your good agent threads with a teammate and ask them to share one back.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=750s">≈12:30</a></header>
+<h3>Prompts attached to commits</h3><dl><dt>What they say</dt><dd>Quinn suggests linking prompts to commits and PRs, so if a requirement changes you can trace which generated code came from it.</dd><dt>What it means</dt><dd>The conversation may become a better history than commit messages.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=860s">≈14:20</a></header>
+<h3>Work in progress in the open</h3><dl><dt>What they say</dt><dd>They recall CVS and SVN days and argue that visible work-in-progress helps people discover each other&#x27;s work.</dd><dt>What it means</dt><dd>Transparency compounds when agents produce more change.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=926s">≈15:26</a></header>
+<h3>80% AI code, and it isn&#x27;t slop</h3><dl><dt>What they say</dt><dd>Thorsten says about 80% of their recent code is AI-written, they make about 30 commits a day, and it is working, maintainable code.</dd><dt>What it means</dt><dd>Speed doesn&#x27;t have to mean mess if you review well.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1015s">≈16:55</a></span>Making feedback loops reliable</h2><div class="grid">
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1015s">≈16:55</a></header>
+<h3>Where feedback breaks</h3><dl><dt>What they say</dt><dd>Their memory file lists test commands, yet agents still hit test runners that wait for a terminal, quoting problems in pnpm, and four-minute monorepo builds.</dd><dt>What it means</dt><dd>A feedback loop that sometimes fails is a loop the agent can&#x27;t trust.</dd>
+<dt>Try this</dt><dd class="act">Put exact, non-interactive build and test commands in your agent&#x27;s project notes.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1147s">≈19:07</a></header>
+<h3>Pick the fastest check automatically</h3><dl><dt>What they say</dt><dd>Quinn wants a mostly deterministic helper that chooses the right quick test for the changed files, for example only server tests after a server change.</dd><dt>What it means</dt><dd>Fast, targeted checks make agents both quicker and more accurate.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1235s">≈20:35</a></header>
+<h3>Way better than 80/20</h3><dl><dt>What they say</dt><dd>Quinn says loops must work on every change, not most. Browser testing and static analysis come next.</dd><dt>What it means</dt><dd>Reliability matters more than coverage of fancy checks.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1324s">≈22:04</a></header>
+<h3>Codebases will bend to agents</h3><dl><dt>What they say</dt><dd>Thorsten predicts repos will be reshaped for agents. Quinn notes only Google and Meta built great build systems for humans; agents create a new incentive.</dd><dt>What it means</dt><dd>Investing in fast, scriptable builds pays off twice now.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1434s">≈23:54</a></header>
+<h3>Letting the browser agent sign in</h3><dl><dt>What they say</dt><dd>Quinn moved test users into their own database so a Puppeteer MCP server could log into the dev app and check the UI.</dd><dt>What it means</dt><dd>Sometimes you change your system so the agent can test it.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1500s">≈25:00</a></span>Code search becomes an agent</h2><div class="grid">
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1500s">≈25:00</a></header>
+<h3>Sourcegraph was never about the search box</h3><dl><dt>What they say</dt><dd>Thorsten says customers pay to understand their codebase, not for a search box.</dd><dt>What it means</dt><dd>If agents can answer questions, the shape of &#x27;code search&#x27; changes.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1589s">≈26:29</a><span class=badge>Key point</span></header>
+<h3>A search agent built in a day</h3><dl><dt>What they say</dt><dd>Asked how authentication works when proxying to Anthropic, the agent loops over keyword search, file globbing and directory listing, then writes a report.</dd><dt>What it means</dt><dd>An agent loop over simple tools gives good answers without a fancy index.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1721s">≈28:41</a></header>
+<h3>No embeddings required</h3><dl><dt>What they say</dt><dd>Quinn notes Sourcegraph&#x27;s first version had no index; deterministic search takes about 200 ms; the agent shows its sources.</dd><dt>What it means</dt><dd>Plain, fast, grounded search plus an agent is enough for many questions.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1853s">≈30:53</a></header>
+<h3>Keep showing the work</h3><dl><dt>What they say</dt><dd>Some users find the visible steps noisy, but they will keep showing them so people don&#x27;t treat it as magic. Thorsten likes it like Linux boot logs.</dd><dt>What it means</dt><dd>Visible reasoning builds the right level of trust.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1942s">≈32:22</a></span>Why a subagent</h2><div class="grid">
+<article class="slide key"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=1942s">≈32:22</a><span class=badge>Key point</span></header>
+<h3>Context windows are sacred</h3><dl><dt>What they say</dt><dd>Thorsten explains why search runs as a subagent: old migration files or irrelevant snippets in context can steer the model wrong, like &#x27;don&#x27;t think of an elephant&#x27;.</dd><dt>What it means</dt><dd>Keep the main agent&#x27;s context focused; let helpers absorb the noise.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=2030s">≈33:50</a></header>
+<h3>A researcher with its own context</h3><dl><dt>What they say</dt><dd>The subagent searches in its own window, returns only its answer and can be re-run if it goes off track.</dd><dt>What it means</dt><dd>Subagents are how you scale research without polluting the main task.</dd>
+<dt>Try this</dt><dd class="act">For a big codebase question, ask the agent to investigate in a separate helper and return a short summary.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=N04FM1e3sbY&t=2118s">≈35:18</a></header>
+<h3>Curated tools beat huge tool lists</h3><dl><dt>What they say</dt><dd>GitHub&#x27;s MCP server exposes about 20 tools; some frameworks offer thousands. They prefer a few well-shaped tools at the right level.</dd><dt>What it means</dt><dd>Fewer, better tools lead to better tool choices.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Treat agent output as a first draft and review by risk</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Outline files and boundaries before prompting</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Compare agent time to the whole ticket-to-merge cycle</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Share a useful agent thread with your team</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Put exact non-interactive test commands in project notes</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Make the fastest relevant check easy to run</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Use a research subagent for big codebase questions</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Trim your agent&#x27;s tools to a curated set</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~85%</b><span>of Quinn&#x27;s code now first-drafted by AI</span></div>
+<div class="num"><b>~30</b><span>commits a day from the two of them</span></div>
+<div class="num"><b>~200 ms</b><span>for a deterministic code search</span></div>
+<div class="num"><b>~20</b><span>tools in GitHub&#x27;s MCP server, as an example of tool sprawl</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded March 2025; the &#x27;memory file&#x27; idea later became AGENTS.md in Amp.</li>
+<li>Percentages of AI-written code are the hosts&#x27; own estimates.</li>
+<li>The search agent shown was an internal prototype at Sourcegraph.</li>
+<li>Hosts are building the product they discuss.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Outline built from Amp&#x27;s transcript; I read the first half in full and the rest in a detailed outline. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-03-s1e3-paint-by-numbers";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E6 Claude 4, subagents and background agents: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 6: Quinn Slack and Thorsten Ball on switching Amp to Claude Sonnet 4, dropping the waitlist, why model selectors look dated, the task tool and subagents with their own context windows, Anthropic&#x27;s environment-feedback approach, background agents that use CI, and hot tips like clickable citations, storybook pages and seed data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E6 · Quinn Slack and Thorsten Ball · May 29, 2025 · 35:05</p>
+<h1>A stronger model takes bigger tasks, and starts handing work to helpers of its own.</h1>
+<p class="lede">Thorsten in Germany and Quinn in San Francisco catch up after Claude Sonnet 4 arrived and Amp opened to everyone. They cover what the new model changed, why subagents keep the main thread clean, how they plan background agents you start from your phone, and a handful of practical tips.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=HVihMH5j8KQ">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-6">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../05-s1e5-five-weeks-of-agents/S1E5%20Five%20weeks%20of%20agentic%20coding%20guide.html">← Previous</a> · <a href="../07-s1e7-context-subagents-oracle/S1E7%20Agentic%20coding%20101%2C%20context%20and%20the%20Oracle%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Amp dropped its waitlist about three weeks before this recording, with no serious bugs, and users describe it as simple and focused. Quinn argues there is room for a radical product: unlimited tokens, no model selector, aim to be the best. They tried Gemini 2.5 Pro and held off, and warn that first impressions of new models are easy to be swayed by. Claude Sonnet 4 shipped on a Thursday and Amp switched the next day after weeks of testing. It handles whole features across server, client, tests and shared code, so Thorsten has raised the size of tasks Thorsten gives it, while still preferring short threads. The big new behaviour is that Claude 4 happily uses the task tool to spawn subagents: in one case it split edits to 36 blog posts across four helper agents. Each subagent has its own context window, so failures and noise stay out of the parent. They compare labs: Anthropic&#x27;s models react to the environment step by step, while others lean toward generating a whole app in one go. For background agents, Quinn&#x27;s bet is to lean on CI for feedback rather than trying to clone a full local dev setup in the cloud. They end with tips: summaries with clickable file citations, a storybook page plus Playwright screenshots, and having the agent create seed data with psql.</p></div>
+<div class="ideas">
+<div><b>Drop the model picker</b>One well-tuned best model beats offering weaker ones; tune for the model&#x27;s habits instead of supporting all.</div>
+<div><b>Subagents protect context</b>A helper agent gets its own context window, does a messy job and returns only the result.</div>
+<div><b>Environment feedback</b>Good agents act, look at what happened, and adjust, rather than generating everything in one shot.</div>
+<div><b>Background agents lean on CI</b>Run remote agents against your existing CI checks instead of rebuilding your laptop in the cloud.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 3 introduced the search subagent; here Claude 4 makes subagents (the task tool) a normal part of work, and Episode 7 builds on this with the Oracle subagent. The remote &#x27;start it from the soccer game&#x27; idea from Episode 5 becomes a concrete plan for background agents, which grows into Season 2&#x27;s Orbs and remote-controlled parallel agents.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Claude Sonnet 4</dt><dd>Anthropic&#x27;s model released in May 2025, which Amp switched to the day after launch.</dd>
+<dt>Task tool</dt><dd>A tool that lets the main agent start a subagent with its own instructions and context.</dd>
+<dt>Subagent</dt><dd>A helper agent that works in a separate context window and reports back a summary.</dd>
+<dt>Context window</dt><dd>How much text the model can take in at once; they cite about 168k input and 32k output tokens for Claude.</dd>
+<dt>Background agent</dt><dd>An agent that runs remotely while you do something else, and reports when it is done.</dd>
+<dt>CI</dt><dd>Continuous integration: automatic builds and tests that run on a server when you push code.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Different labs, different agents</a>
+<a href="#ch2">2. Opening up and staying opinionated</a>
+<a href="#ch3">3. Claude Sonnet 4 arrives</a>
+<a href="#ch4">4. Subagents and the context window</a>
+<a href="#ch5">5. Why Anthropic&#x27;s path is different</a>
+<a href="#ch6">6. Background agents</a>
+<a href="#ch7">7. Hot tips</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=21s">≈0:21</a></span>Different labs, different agents</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=21s">≈0:21</a></header>
+<h3>Anthropic builds for fixing, not just generating</h3><dl><dt>What they say</dt><dd>Thorsten says labs have different philosophies; Anthropic seems closest to a practical coding agent that explores and fixes problems. Quinn notes long tool-calling threads are also good business, since they use more inference.</dd><dt>What it means</dt><dd>A model trained to look around and react fits real codebases better than one trained to produce a finished app at once.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=84s">≈1:24</a></header>
+<h3>Moving guardrails into code</h3><dl><dt>What they say</dt><dd>After letting Sonnet 4 work for days, Thorsten wrote a lot of code by hand to move rules and invariants into the code itself.</dd><dt>What it means</dt><dd>Rules that live in types and checks guide an agent better than reminders in a prompt.</dd>
+<dt>Try this</dt><dd class="act">Turn one &#x27;always remember to...&#x27; instruction into a type, assertion or test that fails loudly.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=147s">≈2:27</a></header>
+<h3>Feedback from everywhere</h3><dl><dt>What they say</dt><dd>Quinn has been absorbed by user feedback from Discord, X and email, and wants to clean up the ad hoc REST API between client and server and work on background agents.</dd><dt>What it means</dt><dd>Opening up the product brought a flood of real-world signal.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=210s">≈3:30</a></span>Opening up and staying opinionated</h2><div class="grid">
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=210s">≈3:30</a></header>
+<h3>The waitlist came down</h3><dl><dt>What they say</dt><dd>Amp removed its waitlist about three weeks earlier, decided almost overnight. It caused no serious bugs, and users call it simple and focused on quality.</dd><dt>What it means</dt><dd>A small, focused product can open up without breaking.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=315s">≈5:15</a><span class=badge>Key point</span></header>
+<h3>Room for a radical product</h3><dl><dt>What they say</dt><dd>Quinn argues for unlimited tokens, no model selector and simply aiming to be the best. Thorsten says model pickers and modes now look dated: why offer a weaker &#x27;mini&#x27; model at all?</dd><dt>What it means</dt><dd>Choosing for the user removes a decision most people cannot make well.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=399s">≈6:39</a></header>
+<h3>Beware the vibes</h3><dl><dt>What they say</dt><dd>Amp evaluated Gemini 2.5 Pro and decided not to switch for now. Quinn warns first impressions of a new model are easy to be swayed by, and competitors have bigger teams.</dd><dt>What it means</dt><dd>Test a new model on real tasks before trusting the buzz.</dd>
+<dt>Try this</dt><dd class="act">Keep a small set of your own real tasks and rerun them when a new model comes out.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=463s">≈7:43</a></span>Claude Sonnet 4 arrives</h2><div class="grid">
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=463s">≈7:43</a></header>
+<h3>Switching the day after launch</h3><dl><dt>What they say</dt><dd>Sonnet 4 came out on a Thursday; Amp switched on Friday after weeks of earlier testing.</dd><dt>What it means</dt><dd>Being ready to switch fast depends on testing before launch day.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=505s">≈8:25</a><span class=badge>Key point</span></header>
+<h3>Whole features end to end</h3><dl><dt>What they say</dt><dd>Quinn says Sonnet 4 builds full features across the Amp repo&#x27;s server, client, tests and shared library without major complaints so far.</dd><dt>What it means</dt><dd>A stronger model can take a bigger slice of work in one go.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=568s">≈9:28</a></header>
+<h3>Bigger tasks, still small threads</h3><dl><dt>What they say</dt><dd>Thorsten has raised the size of tasks Thorsten hands over, but still recommends short threads. Sonnet 4 built a progress UI for subagents (an array of messages and tool updates) but did not hook it into the front end, partly because of how Thorsten asked.</dd><dt>What it means</dt><dd>Even good models miss the last connection; check that new code is actually wired in.</dd>
+<dt>Try this</dt><dd class="act">After a feature is &#x27;done&#x27;, ask the agent to show where it is called from and to test it end to end.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=673s">≈11:13</a></span>Subagents and the context window</h2><div class="grid">
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=673s">≈11:13</a></header>
+<h3>Claude 4 loves the task tool</h3><dl><dt>What they say</dt><dd>Claude 4 is far more willing than earlier models to use the task tool. Users on Discord noticed it spawning helpers.</dd><dt>What it means</dt><dd>The model itself decides when to delegate work.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=715s">≈11:55</a></header>
+<h3>36 blog posts, four helpers</h3><dl><dt>What they say</dt><dd>Asked to remove a front-matter field from 36 blog posts, it spawned four agents to split the job. It used separate agents rather than one batch call, though it is keener on parallel tool calls than 3.7 was.</dd><dt>What it means</dt><dd>Repetitive work across many files is a natural fit for subagents.</dd>
+<dt>Try this</dt><dd class="act">Give the agent a repetitive multi-file change and let it split the work.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=820s">≈13:40</a><span class=badge>Key point</span></header>
+<h3>Why separate context matters</h3><dl><dt>What they say</dt><dd>Thorsten cites about 168k input and 32k output tokens for Claude. Each subagent gets its own context, so the parent stays lean even if a helper fails. Quinn adds that helpers finish faster and their failures do not confuse the main thread.</dd><dt>What it means</dt><dd>Context is a budget; spending it in helpers keeps the main agent sharp.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=947s">≈15:47</a></header>
+<h3>Go with the model&#x27;s grain</h3><dl><dt>What they say</dt><dd>Quinn says models are trained months ahead with specific tool-calling habits in mind. Those habits are deliberate, so tools should match each model rather than trying to support every model.</dd><dt>What it means</dt><dd>Design around what the model was trained to do, not against it.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1010s">≈16:50</a></span>Why Anthropic&#x27;s path is different</h2><div class="grid">
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1010s">≈16:50</a></header>
+<h3>Codex, Jules, Claude Code</h3><dl><dt>What they say</dt><dd>Thorsten compares OpenAI&#x27;s Codex CLI and background agent, Google&#x27;s Jules, Claude Code and Opus 4. Anthropic&#x27;s models react to the environment, for example checking running processes to diagnose a failing Nginx restart.</dd><dt>What it means</dt><dd>An agent that inspects the system before acting behaves like a careful engineer.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1157s">≈19:17</a></header>
+<h3>Harder to train, more useful</h3><dl><dt>What they say</dt><dd>Thorsten guesses that training step-by-step, environment-driven behaviour with reinforcement learning is much harder than training one-shot app generation. Quinn likens labs&#x27; bets to guessing the next flu strain.</dd><dt>What it means</dt><dd>Labs make long bets on behaviour months in advance, and not all bet the same way.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1305s">≈21:45</a></span>Background agents</h2><div class="grid">
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1305s">≈21:45</a></header>
+<h3>Agents from your phone</h3><dl><dt>What they say</dt><dd>Quinn wants to start agents from their phone, for example at their kid&#x27;s soccer game. They agree the real use case is kicking off 10 to 15 minute runs remotely.</dd><dt>What it means</dt><dd>Background agents let work continue while you are away from your desk.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1410s">≈23:30</a></header>
+<h3>Cloud dev environments are hard</h3><dl><dt>What they say</dt><dd>Quinn says Devin was an early VM approach and that cloud IDEs are hard to get right; Quinn thinks only Meta and Google truly succeeded, citing limits of GitHub Codespaces and VS Code on the web.</dd><dt>What it means</dt><dd>Copying a laptop setup into the cloud is a known hard problem.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1473s">≈24:33</a><span class=badge>Key point</span></header>
+<h3>Use CI as the feedback loop</h3><dl><dt>What they say</dt><dd>Their bet: background agents rely on CI for feedback and focus on problems CI handles well. Codex needs forms and environment variables to set up; Amp&#x27;s plan skips building a full environment and accepts some latency. Quinn calls cloning local setups a false promise because configs drift, and suggests safe tools like go fmt.</dd><dt>What it means</dt><dd>Your CI already knows how to build and test your code; let the remote agent use it.</dd>
+<dt>Try this</dt><dd class="act">Make sure your CI gives clear, fast pass or fail results an agent could read.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1768s">≈29:28</a></span>Hot tips</h2><div class="grid">
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1768s">≈29:28</a></header>
+<h3>Emojis and clickable citations</h3><dl><dt>What they say</dt><dd>Sonnet 4 likes emojis in summaries and prompting them out did not work well, so they accept it. Camden found summaries can carry citations, so files and symbols become clickable links.</dd><dt>What it means</dt><dd>Summaries that point to exact files are much easier to review.</dd>
+<dt>Try this</dt><dd class="act">Ask the agent to cite file paths and symbols in its final summary.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1894s">≈31:34</a></header>
+<h3>Let the agent see the UI</h3><dl><dt>What they say</dt><dd>They use a storybook page of UI components, Playwright MCP for screenshots, and a local-only login bypass so the agent can browse the app.</dd><dt>What it means</dt><dd>A safe way for the agent to log in and look at pages closes the UI feedback loop.</dd>
+<dt>Try this</dt><dd class="act">Add a development-only way for the agent to view your app&#x27;s pages, and never ship it to production.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=HVihMH5j8KQ&t=1978s">≈32:58</a></header>
+<h3>Seed data with psql</h3><dl><dt>What they say</dt><dd>Thorsten has the agent create seed data through psql: it works out the schema and writes the SQL itself.</dd><dt>What it means</dt><dd>Agents are good at filling a local database with realistic test data.</dd>
+<dt>Try this</dt><dd class="act">Ask the agent to inspect your local database and add sample rows for a feature you are testing.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Move important rules into types, checks or tests</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Test new models on your own real tasks before switching</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Check that new features are actually wired in</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Let the agent split repetitive multi-file work into subagents</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Keep main threads short and push messy work to helpers</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Make CI results clear enough for an agent to read</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Ask for file and symbol citations in summaries</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Give the agent a safe, local-only way to view your UI</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Have the agent create local seed data</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~3 weeks</b><span>since Amp removed its waitlist</span></div>
+<div class="num"><b>1 day</b><span>between Sonnet 4&#x27;s release and Amp switching to it</span></div>
+<div class="num"><b>36</b><span>blog posts edited by four spawned subagents</span></div>
+<div class="num"><b>~168k / 32k</b><span>input and output tokens they cite for Claude&#x27;s context</span></div>
+<div class="num"><b>10–15 min</b><span>the agent runs they expect to start remotely</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in late May 2025 around the Claude Sonnet 4 launch; models and limits have changed since.</li>
+<li>Comparisons with Codex, Jules, Devin and Gemini are the hosts&#x27; impressions at the time.</li>
+<li>Background agents were a plan here, not a shipped feature.</li>
+<li>Hosts build and sell Amp.</li>
+<li>Context-window figures are as stated in the episode and were not checked.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Camden is given by first name only. Quinn is described in the episode as CEO of Sourcegraph (Amp later spun out). The storybook page is an internal component gallery on ampcode.com. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-06-s1e6-claude-4-and-subagents";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

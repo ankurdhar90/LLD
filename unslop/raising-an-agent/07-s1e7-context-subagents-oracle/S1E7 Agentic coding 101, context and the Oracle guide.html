@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E7 Agentic coding 101, context and the Oracle: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 7: Beyang Liu and Thorsten Ball on agentic coding basics versus chat assistants, writing a clear spec, live debugging demos, the context window as the key limit, context engineering, subagents for search and parallel edits, and the new Oracle subagent that brings OpenAI&#x27;s o3 into an Amp thread.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E7 · Beyang Liu and Thorsten Ball · July 22, 2025 · 53:55</p>
+<h1>The context window is the budget you manage. Subagents and the Oracle help you spend it well.</h1>
+<p class="lede">A teaching episode. Beyang Liu and Thorsten Ball walk through what is different about agents compared with chat assistants, show real debugging sessions, and then explain the single most important limit, the context window, and how subagents and the new Oracle work around it.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=p8a0PePNWlA">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-7">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../06-s1e6-claude-4-and-subagents/S1E6%20Claude%204%2C%20subagents%20and%20background%20agents%20guide.html">← Previous</a> · <a href="../08-s1e8-how-amp-tastes-models/S1E8%20How%20Amp%20tastes%20new%20models%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Beyang frames agentic coding as a skill you have to invest in, like learning a power tool. Thorsten describes an agent as a robot on tracks: it edits files, runs tests, corrects itself and loops until done. The interface still looks like chat, but tools change things outside the conversation, so habits from chat-era tools (tiny prompts, micromanaging) work against you. Agents are eager, so a vague request like &#x27;make the header more colourful&#x27; gets an unwanted gradient. Thorsten shows real fixes: a cursor-style bug found from a screenshot, an MCP startup bug found by adding debug logs, and an error buffer that keeps the last 50 lines. The middle of the episode explains the context window. Every turn resends the whole conversation; in their session 85K of 168K usable tokens were in use, and Beyang says quality drops once the window is about 60 to 70% full. So keep one task per thread, and use compaction or subagents. The search subagent explores files and returns only the answer, like an intern sent to the archive. Subagents can now also write files, for example a 41-match migration and parallel helpers speeding up slow tests. Finally they introduce the Oracle: a subagent backed by OpenAI&#x27;s o3 that can read files but not edit them, used for planning, review and hard debugging, while Claude Sonnet 4 stays the hands-on main agent.</p></div>
+<div class="ideas">
+<div><b>Agents are not chat</b>Give a clear spec and context up front, then let the agent work; don&#x27;t micromanage line by line.</div>
+<div><b>Context is the budget</b>Everything in the window shapes the output, and quality falls as it fills; one task per thread.</div>
+<div><b>Delegate to subagents</b>Self-contained jobs (search, repetitive edits) go to helpers that return only a summary.</div>
+<div><b>Mix models by role</b>A careful reasoning model (the Oracle) can review and plan while an eager tool-user does the work.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 3 introduced the search subagent and Episode 6 showed Claude 4 spawning helpers; this episode explains why they matter by teaching the context window. The Oracle&#x27;s mix of models leads straight into Episode 8 on how Amp evaluates models and &#x27;model alloys&#x27;, and the coordinator-agent idea grows into the factory of Episode 9.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Context window</dt><dd>Everything the model reads on a turn (system prompt, messages, tool calls, files). It has a hard size limit.</dd>
+<dt>Context engineering</dt><dd>Choosing what goes into the context window; the successor to &#x27;prompt engineering&#x27;.</dd>
+<dt>Compaction</dt><dd>Shrinking a long conversation into a summary so work can continue with a fresher window.</dd>
+<dt>Subagent</dt><dd>A helper agent with its own context window that gets a task and returns only the result.</dd>
+<dt>Oracle</dt><dd>Amp&#x27;s subagent that asks a stronger reasoning model (OpenAI&#x27;s o3 at the time) for review, planning or debugging; it can read but not edit files.</dd>
+<dt>Spec</dt><dd>A clear written description of what you want built, given to the agent before it starts.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. A new way of working</a>
+<a href="#ch2">2. Unlearning chat habits</a>
+<a href="#ch3">3. Saying what you want</a>
+<a href="#ch4">4. The context window</a>
+<a href="#ch5">5. Subagents</a>
+<a href="#ch6">6. The Oracle</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=32s">≈0:32</a></span>A new way of working</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=32s">≈0:32</a></header>
+<h3>One helper per slow test</h3><dl><dt>What they say</dt><dd>Thorsten opens with a subagent that spawned parallel workers, one per slow test, to speed up a test suite.</dd><dt>What it means</dt><dd>A preview of where the episode ends: agents handing work to other agents.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=97s">≈1:37</a><span class=badge>Key point</span></header>
+<h3>A skill to invest in</h3><dl><dt>What they say</dt><dd>Beyang says agentic coding is a skill that takes deliberate practice, like mastering a power tool. Thorsten notes a recent wave of posts on context engineering, and both say dev tooling hasn&#x27;t changed this much since language servers, Tree-sitter and formatters.</dd><dt>What it means</dt><dd>Expect a learning curve; old instincts from earlier tools won&#x27;t all carry over.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=291s">≈4:51</a></header>
+<h3>A robot on tracks</h3><dl><dt>What they say</dt><dd>Thorsten defines an agent: it edits files, corrects itself, runs tests and loops until it finishes, runs out of tokens or gets stuck. The interface is still chat, but tools change things outside the conversation, unlike older assistants such as Cody, Cursor&#x27;s chat or Windsurf.</dd><dt>What it means</dt><dd>The agent acts on your project, not just talks about it.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=485s">≈8:05</a></span>Unlearning chat habits</h2><div class="grid">
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=485s">≈8:05</a></header>
+<h3>Eager agents need clear asks</h3><dl><dt>What they say</dt><dd>Agents are eager, so prompts need more detail up front. &#x27;Make the header more colourful&#x27; got an unwanted blue gradient from Sonnet 4 and wasted tokens.</dd><dt>What it means</dt><dd>Vague requests make the agent guess, and it will guess boldly.</dd>
+<dt>Try this</dt><dd class="act">Before you send a task, add what done looks like and what not to touch.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=582s">≈9:42</a></header>
+<h3>A student versus a full-time engineer</h3><dl><dt>What they say</dt><dd>Beyang compares old tools to a programming student and agents to a full-time engineer: give a good spec, point to the context, then don&#x27;t micromanage. Thorsten contrasts a ghostly mentor on your shoulder with Jarvis, which acts on real systems.</dd><dt>What it means</dt><dd>Treat the agent like a capable colleague you brief well.</dd>
+<dt>Try this</dt><dd class="act">Write a short spec with the goal, relevant files and how to test, and hand it over in one message.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=744s">≈12:24</a></header>
+<h3>A bug fixed from a screenshot</h3><dl><dt>What they say</dt><dd>A Slack report showed inconsistent mouse cursors. The agent read the screenshot, used the search subagent, found the CSS class and fixed it.</dd><dt>What it means</dt><dd>Screenshots and bug reports are good input; the agent can find the code itself.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=905s">≈15:05</a></header>
+<h3>Let it add debug logs</h3><dl><dt>What they say</dt><dd>An MCP server failed at startup. The agent added debug logging, the logs showed environment variables were not being merged, and it fixed that.</dd><dt>What it means</dt><dd>Agents debug like people: add logging, read output, fix.</dd>
+<dt>Try this</dt><dd class="act">When a bug is unclear, ask the agent to add logging and run the code before it guesses a fix.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1099s">≈18:19</a></header>
+<h3>Last 50 lines of stderr</h3><dl><dt>What they say</dt><dd>To show MCP server errors, the agent added a buffer for standard error; Thorsten asked for only the last 50 lines and joked about off-by-one mistakes.</dd><dt>What it means</dt><dd>Small, precise requests in a working thread are fine; just state the exact rule.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1261s">≈21:01</a></span>Saying what you want</h2><div class="grid">
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1261s">≈21:01</a><span class=badge>Key point</span></header>
+<h3>Articulation is the skill</h3><dl><dt>What they say</dt><dd>Results depend on explaining what you want. Thorsten mentions a developer who writes code by hand because explaining is harder for them; Beyang compares it to picking good search keywords.</dd><dt>What it means</dt><dd>Clear writing is now a core programming skill.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1391s">≈23:11</a></header>
+<h3>Merging two build scripts</h3><dl><dt>What they say</dt><dd>Thorsten had the agent merge duplicate dev and prod Bun build scripts into one controlled by an environment variable, a chore Thorsten dislikes doing by hand in JSON.</dd><dt>What it means</dt><dd>Tedious config clean-ups are an easy, safe win for agents.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1488s">≈24:48</a></header>
+<h3>Don&#x27;t switch your brain off</h3><dl><dt>What they say</dt><dd>Big architectural changes fail when you stop thinking, and they are hard to review. Thorsten sometimes runs exploratory tasks with maybe a 5% chance of success just to learn what not to do.</dd><dt>What it means</dt><dd>Use agents to explore, but keep design decisions and review in your own hands.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1617s">≈26:57</a></span>The context window</h2><div class="grid">
+<article class="slide key"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1617s">≈26:57</a><span class=badge>Key point</span></header>
+<h3>Everything is resent every turn</h3><dl><dt>What they say</dt><dd>Thorsten explains LLMs as completion engines: each turn resends the whole conversation, including tool calls, file contents and the system prompt, so everything in it shapes the next answer.</dd><dt>What it means</dt><dd>Old, irrelevant material keeps influencing the agent until you start fresh.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1682s">≈28:02</a></header>
+<h3>85K of 168K</h3><dl><dt>What they say</dt><dd>Their session showed 85K of 168K usable tokens. Sonnet 4 has a 200K window with 32K kept for output. Beyang adds that quality drops once the window is about 60 to 70% full.</dd><dt>What it means</dt><dd>There is a hard limit, and a soft one before it where the model gets sloppier.</dd>
+<dt>Try this</dt><dd class="act">Watch the context meter in your agent and start a new thread well before it is full.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1811s">≈30:11</a></header>
+<h3>A clean cutting board per task</h3><dl><dt>What they say</dt><dd>Mixing a Svelte UI change with a database migration in one thread pollutes the results. Thorsten uses a cutting-board analogy (credited to Erica) for wiping clean between tasks. Beyang jokes that prompt engineering is dead, long live context engineering.</dd><dt>What it means</dt><dd>One task per thread keeps the agent focused.</dd>
+<dt>Try this</dt><dd class="act">Start a new thread for each unrelated task instead of continuing an old one.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=1941s">≈32:21</a></header>
+<h3>Ways to stretch the window</h3><dl><dt>What they say</dt><dd>Beyang lists compaction, summarisation (partly in Amp) and subagents as ways to stretch the window and keep focus.</dd><dt>What it means</dt><dd>You can manage context deliberately instead of just running out.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2005s">≈33:25</a></span>Subagents</h2><div class="grid">
+<article class="slide key"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2005s">≈33:25</a><span class=badge>Key point</span></header>
+<h3>The intern in the archive</h3><dl><dt>What they say</dt><dd>The search subagent explores with list, read and glob tools and gets only the main agent&#x27;s instruction; the main context sat at about 16%. Thorsten compares it to an intern who searches the office, archive and car, gets distracted by a car key, but brings back only the answer.</dd><dt>What it means</dt><dd>The main agent&#x27;s working memory stays clean while a helper does the messy digging.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2232s">≈37:12</a></header>
+<h3>Subagents that write</h3><dl><dt>What they say</dt><dd>Subagents can now edit files. In Erik&#x27;s migration, 41 matches were found and helpers updated files such as a GraphQL schema resolver, with the main agent acting as coordinator.</dd><dt>What it means</dt><dd>The main agent becomes a dispatcher; failed tool calls, the main source of noise, stay in the helpers.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2426s">≈40:26</a></header>
+<h3>Parallel tests and open questions</h3><dl><dt>What they say</dt><dd>Using Vitest performance tips, the main agent spawned one subagent per slow test, though some tests were wrongly flagged. Thorsten asks open questions: should you be able to message a running subagent, and how much of its context should you see?</dd><dt>What it means</dt><dd>Parallel helpers speed things up but are harder to steer once running.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2652s">≈44:12</a></header>
+<h3>When to delegate</h3><dl><dt>What they say</dt><dd>Delegate self-contained, simple tasks, since you can&#x27;t yet correct a subagent mid-run. Each helper is another inference call with its own system prompt, so a tiny edit doesn&#x27;t need one, but repetitive multi-file edits do; checking every tool has a Storybook story worked well.</dd><dt>What it means</dt><dd>Subagents have overhead; use them for chunks of work you could describe in one paragraph.</dd>
+<dt>Try this</dt><dd class="act">Ask the agent to use subagents for a repetitive change across many files, and do small edits directly.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2846s">≈47:26</a></span>The Oracle</h2><div class="grid">
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2846s">≈47:26</a></header>
+<h3>Two models, two strengths</h3><dl><dt>What they say</dt><dd>Sonnet 4 is Amp&#x27;s main model and much more eager to use tools than Gemini 2.5, but OpenAI&#x27;s o3 is better at finding bugs and deep analysis. Thorsten was tired of copying files into ChatGPT to get that.</dd><dt>What it means</dt><dd>No single model is best at everything.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=2976s">≈49:36</a></header>
+<h3>Fixing a signal handler</h3><dl><dt>What they say</dt><dd>In a demo, o3 as the Oracle reviewed an interrupt handler that overwrote the original one and suggested using prependListener; the main agent adopted and implemented it in the same conversation.</dd><dt>What it means</dt><dd>A second opinion from a stronger reasoner, inside the same thread, catches subtle bugs.</dd>
+<dt>Try this</dt><dd class="act">When stuck on a subtle bug or design question, ask the agent to consult the Oracle (or a reasoning model) before changing code.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=3073s">≈51:13</a><span class=badge>Key point</span></header>
+<h3>How the Oracle is built</h3><dl><dt>What they say</dt><dd>The Oracle is prompted for planning, review and debugging, can read files but not edit them or use the terminal, and gets a task, context and relevant files written by the main agent. For now the user asks for it, though ideally the agent calls it when unsure.</dd><dt>What it means</dt><dd>A read-only advisor can&#x27;t cause damage, only give advice.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=p8a0PePNWlA&t=3170s">≈52:50</a></header>
+<h3>Free to mix providers</h3><dl><dt>What they say</dt><dd>Beyang notes labs now train for different reasoning styles. Because Amp isn&#x27;t a model company, it can combine Gemini, Anthropic and OpenAI models. Thorsten floats a smart planner with a cheaper implementer but prefers the implementer as main agent for now.</dd><dt>What it means</dt><dd>Combining models by role is a product choice; more on this in the next episode.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Write a short spec before handing over a task</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>State what done looks like and what not to touch</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Ask the agent to add logs before guessing at a bug</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Start a new thread for each unrelated task</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Watch context usage and restart before it is 60-70% full</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Use subagents for search and repetitive multi-file edits</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Do tiny edits directly, without a subagent</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Ask a reasoning model (the Oracle) for review on subtle bugs</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Keep architectural decisions and review in your own hands</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>85K / 168K</b><span>tokens used out of usable context in Thorsten&#x27;s session</span></div>
+<div class="num"><b>200K</b><span>Sonnet 4&#x27;s context window, with 32K kept for output</span></div>
+<div class="num"><b>60–70%</b><span>window fullness after which quality drops, per Beyang</span></div>
+<div class="num"><b>~16%</b><span>main-agent context used while the search subagent worked</span></div>
+<div class="num"><b>41</b><span>matches fixed in Erik&#x27;s subagent-driven migration</span></div>
+<div class="num"><b>~5%</b><span>success chance Thorsten accepts for exploratory tasks</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in July 2025; the Oracle then used OpenAI&#x27;s o3 and the main agent Claude Sonnet 4, both since replaced.</li>
+<li>Context sizes and the 60-70% degradation point are the hosts&#x27; figures, not checked here.</li>
+<li>Hosts work on Amp, the product they demonstrate.</li>
+<li>Parts of the transcript were garbled by automatic captioning, so a few details may be off.</li>
+<li>Positions in the second half come from a separate outline and may be slightly off.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Hosts are Beyang Liu and Thorsten Ball (Quinn does not appear). Erik and Erica are given by first name only. &#x27;Prepend listener&#x27; is Node&#x27;s prependListener. The cursor bug was a joke about a cartoon-glove pointer in the transcript. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-07-s1e7-context-subagents-oracle";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

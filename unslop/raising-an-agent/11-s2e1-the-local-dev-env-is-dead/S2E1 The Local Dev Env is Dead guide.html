@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E1 The Local Dev Env is Dead: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 1, The Local Dev Env is Dead: Quinn Slack and Thorsten Ball on rebuilding Amp as Amp Neo, remote-controllable parallel agents, Orbs as isolated cloud environments per thread, rethinking code review and CI, setup scripts, and new pricing plans.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E1 · Quinn Slack and Thorsten Ball · July 17, 2026 · 48:31</p>
+<h1>Your laptop is no longer where the work happens. Agents run in their own machines, and you steer them from anywhere.</h1>
+<p class="lede">Season 2 opens after months of heads-down rebuilding. Amp is now built around agents that can run on any machine and be controlled from the web, a phone or the terminal, and around Orbs: a fresh, isolated cloud environment for every thread. Quinn and Thorsten argue that the local development environment has quietly stopped mattering.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=Kpg_D5MUWnE">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-01">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../10-s1e10-the-sidebar-is-dead/S1E10%20The%20sidebar%20is%20dead%20guide.html">← Previous</a> · <a href="../12-s2e2-orbs-and-jellyware/S2E2%20Orbs%20and%20Jellyware%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>In February Amp declared the sidebar coding agent dead. Since then it rebuilt itself as Amp Neo (released in May), with better compaction, remote control from web, phone and terminal, and a plugin API, removing older features like handoff and the thread map. Agents can now run anywhere, and with Orbs each thread gets its own lightweight cloud machine, cloned from the repo, snapshotted and shareable. That lets you run many agents in parallel, fix CI or explore overnight without juggling local checkouts. The hosts argue that most objections to cloud development (editor shortcuts, dotfiles, language servers) stop mattering when you send prompts and review results, and that review queues and slow CI become the real bottlenecks. Orbs bundle code, context and compute in one link, and teams make them work with small setup and resume scripts. They close with new pricing plans and a list of upcoming products.</p></div>
+<div class="ideas">
+<div><b>Manage agents one layer up</b>Stop working beside a single agent; start, steer and review many from anywhere.</div>
+<div><b>One clean machine per task</b>An Orb gives every thread its own isolated, reproducible environment, so agents don&#x27;t collide.</div>
+<div><b>Reason from first principles</b>Ask why local dev was ever needed; for most work the reasons no longer apply.</div>
+<div><b>Code, context and compute together</b>A single link that holds the code, the conversation and a machine to run it removes hand-offs.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Season 1 ended with Episode 10 killing the editor sidebar. This first Season 2 episode shows what replaced it: remote-controllable agents running locally or in Orbs. Episode 12 goes deeper on Orbs and exhaustive verification, and later episodes on cheap tokens and how the team works build on this setup.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Amp Neo</dt><dd>The rebuilt version of Amp, released in May 2026, designed around remote control and parallel agents.</dd>
+<dt>Orb</dt><dd>An isolated, lightweight cloud machine Amp creates for a thread, cloned from your repo and snapshotted.</dd>
+<dt>Compaction</dt><dd>Summarising older parts of a conversation so a long-running agent stays within its context window.</dd>
+<dt>Runner</dt><dd>An Amp agent started without the terminal UI (amp --no-tui), treated as disposable &#x27;cattle&#x27; rather than a cherished &#x27;pet&#x27;.</dd>
+<dt>Setup and resume scripts</dt><dd>Small bash scripts in .agents/ that prepare an Orb&#x27;s environment and restore it when work resumes.</dd>
+<dt>SLO</dt><dd>Service level objective: an agreed reliability target, such as uptime, that shapes how much risk a team accepts.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Back for Season 2</a>
+<a href="#ch2">2. Amp Neo</a>
+<a href="#ch3">3. Agents anywhere, in Orbs</a>
+<a href="#ch4">4. Working in Orbs day to day</a>
+<a href="#ch5">5. Cloud agents versus coding agents</a>
+<a href="#ch6">6. Rethinking review, CI and settings</a>
+<a href="#ch7">7. Making Orbs work for your team</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=29s">≈0:29</a></span>Back for Season 2</h2><div class="grid">
+<article class="slide key"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=29s">≈0:29</a><span class=badge>Key point</span></header>
+<h3>The local dev env is useless</h3><dl><dt>What they say</dt><dd>Thorsten opens by saying most developers underestimate how little the local development environment matters now, and that old objections to cloud IDEs, like shortcuts and dotfiles, no longer count.</dd><dt>What it means</dt><dd>This is the episode&#x27;s thesis.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=116s">≈1:56</a></header>
+<h3>Heads down and rebuilt</h3><dl><dt>What they say</dt><dd>Quinn welcomes listeners to Season 2: the team went heads-down, rebuilt Amp, and in February declared the old-style coding agent dead. Thorsten says the next step is managing agents from one layer up.</dd><dt>What it means</dt><dd>You become the manager of agents, not their pair partner.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=320s">≈5:20</a></span>Amp Neo</h2><div class="grid">
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=320s">≈5:20</a></header>
+<h3>What Neo brings</h3><dl><dt>What they say</dt><dd>Amp Neo, released in May, adds compaction, remote control from the web, a phone and the terminal UI, and a plugin API.</dd><dt>What it means</dt><dd>You can start an agent in one place and check on it from another.</dd>
+<dt>Try this</dt><dd class="act">Start a long agent task, then check on it from your phone instead of staying at your desk.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=436s">≈7:16</a></header>
+<h3>How it started</h3><dl><dt>What they say</dt><dd>Thorsten traces it to Lewis&#x27;s late-2025 post asking whether 200k tokens of context are enough, then the first Neo build in March; an internal Slack reaction was &#x27;never go back&#x27;.</dd><dt>What it means</dt><dd>Better compaction made long, self-managing runs practical.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=553s">≈9:13</a></header>
+<h3>Killing beloved features</h3><dl><dt>What they say</dt><dd>Quinn warns about clinging to features tied to the product&#x27;s reputation. Thorsten describes removing handoff and the thread map from the terminal UI as a hard cut, even for someone who loves deleting features.</dd><dt>What it means</dt><dd>Rebuilding means letting go of things people liked.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=669s">≈11:09</a></span>Agents anywhere, in Orbs</h2><div class="grid">
+<article class="slide key"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=669s">≈11:09</a><span class=badge>Key point</span></header>
+<h3>Run on any machine</h3><dl><dt>What they say</dt><dd>In the new architecture an agent can run on a Raspberry Pi, a dev box or an Orb, and be controlled from anywhere.</dd><dt>What it means</dt><dd>Where an agent runs and where you control it are now separate choices.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=785s">≈13:05</a></header>
+<h3>Parallel agents in isolated Orbs</h3><dl><dt>What they say</dt><dd>Quinn contrasts the early days of heavy token use with today&#x27;s many agents running in parallel in lightweight, isolated Orbs, and argues local dev is losing relevance.</dd><dt>What it means</dt><dd>Isolation is what makes running many agents at once safe.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=873s">≈14:33</a></header>
+<h3>Only credentials stay local</h3><dl><dt>What they say</dt><dd>Thorsten says the main work still done locally involves credentials, such as access to the production database.</dd><dt>What it means</dt><dd>Sensitive access is the main remaining reason to work on your own machine.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=960s">≈16:00</a><span class=badge>Key point</span></header>
+<h3>One Orb per thread</h3><dl><dt>What they say</dt><dd>After the new web interface came agents in Orbs, launched three weeks earlier. Each thread gets its own Orb, cloned from the repo and snapshotted, and a thread can be shared with its Orb attached.</dd><dt>What it means</dt><dd>A teammate can open your thread and the exact machine it ran on.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1077s">≈17:57</a></header>
+<h3>Goodbye to six checkouts</h3><dl><dt>What they say</dt><dd>Thorsten starts Orbs to fix CI and to run explorations overnight, replacing the six local checkouts Thorsten used to juggle.</dd><dt>What it means</dt><dd>Parallel work no longer means cluttering your laptop.</dd>
+<dt>Try this</dt><dd class="act">Next time you would clone a second copy of a repo, start a separate agent environment instead.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1164s">≈19:24</a></span>Working in Orbs day to day</h2><div class="grid">
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1164s">≈19:24</a></header>
+<h3>Exhaustive manual testing</h3><dl><dt>What they say</dt><dd>Quinn describes long explorations, like having an agent test every hover state across tmux and Ghostty, and recalls their old setup of five Amp checkouts.</dd><dt>What it means</dt><dd>Agents can do tedious testing no person would bother with.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1251s">≈20:51</a></header>
+<h3>A ticket is a prompt</h3><dl><dt>What they say</dt><dd>Thorsten credits fast model gains (GPT 5.3, 5.5, 5.6) and shows the Orb sync button. A bug report with a screenshot of a broken tooltip is simply handed to an agent as its prompt.</dd><dt>What it means</dt><dd>Bug reports can go straight to an agent without being rewritten.</dd>
+<dt>Try this</dt><dd class="act">Paste a bug report with its screenshot directly into an agent and see how far it gets.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1368s">≈22:48</a></header>
+<h3>Cattle, not pets</h3><dl><dt>What they say</dt><dd>They describe runners started with amp --no-tui as disposable cattle rather than pets, and a dev-server bug an agent reproduced and fixed without any special skill.</dd><dt>What it means</dt><dd>Treat agent runs as cheap and replaceable.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1484s">≈24:44</a></span>Cloud agents versus coding agents</h2><div class="grid">
+<article class="slide key"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1484s">≈24:44</a><span class=badge>Key point</span></header>
+<h3>More than a smarter Dependabot</h3><dl><dt>What they say</dt><dd>Quinn raises competitors like Devin, Codex and Claude in Slack. Thorsten says most treat cloud agents as a smarter Dependabot (the bot that opens dependency-update PRs), while Amp sees them as the next generation of coding agents.</dd><dt>What it means</dt><dd>Remote agents are meant for core work, not just chores.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1601s">≈26:41</a></header>
+<h3>A team decision now</h3><dl><dt>What they say</dt><dd>Quinn says choosing a coding agent is becoming a team-level decision: OpenAI&#x27;s team uses Codex and Anthropic&#x27;s uses Claude, whereas coding agents have been single-player tools until now.</dd><dt>What it means</dt><dd>Shared environments make the agent a team tool.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1746s">≈29:06</a></header>
+<h3>&#x27;Never&#x27; keeps breaking</h3><dl><dt>What they say</dt><dd>On objections, Quinn says &#x27;never&#x27; has been proven wrong before. Thorsten recalls an internal poll on hand-written code: Camden said under 90%, and Lewis said they work only in Orbs.</dd><dt>What it means</dt><dd>The team itself has largely moved off local machines.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1863s">≈31:03</a></header>
+<h3>Editor features stop mattering</h3><dl><dt>What they say</dt><dd>Thorsten compares old cloud IDEs to a claw machine, then argues shortcuts, tab completion and language servers don&#x27;t matter when you send prompts and review work.</dd><dt>What it means</dt><dd>The features that tied people to local editors are about typing, which you now do less of.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=1950s">≈32:30</a></header>
+<h3>Headless can still see</h3><dl><dt>What they say</dt><dd>Agents on headless machines can use Playwright, produce screenshots and videos, and run dev servers. Thorsten urges reasoning from first principles about why local dev was ever required.</dd><dt>What it means</dt><dd>An agent without a screen can still check how your app looks.</dd>
+<dt>Try this</dt><dd class="act">Write down the reasons your team works locally, and test which still hold.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2037s">≈33:57</a></span>Rethinking review, CI and settings</h2><div class="grid">
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2037s">≈33:57</a></header>
+<h3>Review is the bottleneck</h3><dl><dt>What they say</dt><dd>Quinn argues pull-request review is now the bottleneck, so pushing to main makes sense when fixing a bug is far cheaper than reviewing for it.</dd><dt>What it means</dt><dd>Where fixes are cheap, prevention by review may cost more than it saves.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2125s">≈35:25</a></header>
+<h3>Do you still need CI?</h3><dl><dt>What they say</dt><dd>Thorsten questions CI&#x27;s value when clean, standard Orbs can run tests immediately. Quinn adds that this depends on your reliability target (SLO) and how easily bugs can be fixed.</dd><dt>What it means</dt><dd>Process should match how costly mistakes really are.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2241s">≈37:21</a></header>
+<h3>Like the web beat native</h3><dl><dt>What they say</dt><dd>Thorsten compares the shift to the web&#x27;s distribution advantage over desktop software, asking whether a new company would choose a six-month release cycle or ship constantly with agents.</dd><dt>What it means</dt><dd>Fast-shipping teams will out-learn slow ones.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2328s">≈38:48</a></header>
+<h3>Code is the settings screen</h3><dl><dt>What they say</dt><dd>Quinn suggests settings screens matter less when customers can have agents change the code directly.</dd><dt>What it means</dt><dd>Customisation may move from options menus to code changes.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2416s">≈40:16</a></span>Making Orbs work for your team</h2><div class="grid">
+<article class="slide key"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2416s">≈40:16</a><span class=badge>Key point</span></header>
+<h3>Code, context and compute in one link</h3><dl><dt>What they say</dt><dd>Thorsten says Orbs are a first step: code, conversation and compute used to live in separate places, but an Orb link bundles all three and can run the change.</dd><dt>What it means</dt><dd>Everything needed to understand and test a change travels together.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2532s">≈42:12</a></header>
+<h3>Setup and resume scripts</h3><dl><dt>What they say</dt><dd>For customers with 15 services or VPNs, Orbs use .agents/setup and .agents/resume bash scripts; in a demo the agent wrote about fifty lines of bash itself.</dd><dt>What it means</dt><dd>A small script can make a complex system runnable in a fresh machine.</dd>
+<dt>Try this</dt><dd class="act">Ask an agent to write a setup script that gets your project running on a clean machine.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2649s">≈44:09</a></header>
+<h3>One standard target</h3><dl><dt>What they say</dt><dd>They discuss standard environments, one target instead of many laptops, and AGENTS.md docs. Quinn mentions agents seeding dev-server data and central dev tooling teams.</dd><dt>What it means</dt><dd>Standardising the environment helps agents and humans alike.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=Kpg_D5MUWnE&t=2765s">≈46:05</a></header>
+<h3>New plans and what&#x27;s coming</h3><dl><dt>What they say</dt><dd>Quinn says Amp can draw tokens from a ChatGPT subscription when using GPT 5.6, and describes Megawatt ($20 a month) and Gigawatt ($200 a month) plans with hours of Orb use. They tease automation, a portal, Slack, desktop, mobile and something called Puck.</dd><dt>What it means</dt><dd>Pricing now covers compute time for Orbs, not only model tokens.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Try steering a running agent from your phone or the web</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Run separate agent environments instead of extra local checkouts</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Hand a bug report with its screenshot straight to an agent</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Treat agent runs as disposable and restartable</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>List why your team works locally and test each reason</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Have the agent check UI with screenshots or Playwright</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Write setup and resume scripts so a fresh machine can run your project</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Ask whether review and CI steps still pay for themselves</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>May 2026</b><span>Amp Neo released</span></div>
+<div class="num"><b>3 weeks</b><span>since agents in Orbs launched, at recording</span></div>
+<div class="num"><b>6</b><span>local checkouts Thorsten no longer needs</span></div>
+<div class="num"><b>~50</b><span>lines of bash an agent wrote for an Orb setup demo</span></div>
+<div class="num"><b>$20 / $200</b><span>monthly prices of the Megawatt and Gigawatt plans</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded around July 2026; products, model versions (GPT 5.3 to 5.6) and pricing will keep changing.</li>
+<li>The hours of Orb use included in each plan were unclear in the transcript, so they are left out here.</li>
+<li>Hosts build and sell Amp and Orbs, and compare them favourably with competitors.</li>
+<li>Built from a detailed outline of Amp&#x27;s published transcript; positions in the episode are approximate and I could not check the poll numbers.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Lewis and Camden are given by first name only. &#x27;Puck&#x27; is spelled as in the transcript (the hosts debate its pronunciation). Orbs is capitalised as in Amp&#x27;s own episode description. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-11-s2e1-the-local-dev-env-is-dead";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E8 How Amp tastes new models: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 8: Beyang Liu and Camden on how Amp evaluates models, why tool calling decides which model drives the agent, open models Kimi K2 and Qwen3 Coder, the first days of GPT-5, vibe checks versus benchmarks, subagents and model alloys.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E8 · Beyang Liu with Camden (Amp core team) · August 21, 2025 · 53:15</p>
+<h1>A model is only as good as its tool calls, and you only find out by living with it.</h1>
+<p class="lede">Beyang sits down with Camden, the Amp engineer who tries every new model, on the day GPT-5 came out. They explain why Sonnet still drives Amp, why open models are close but not there yet, and why Camden trusts hands-on &#x27;vibe checks&#x27; more than benchmark scores.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=doTI08ukee0">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-8">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../07-s1e7-context-subagents-oracle/S1E7%20Agentic%20coding%20101%2C%20context%20and%20the%20Oracle%20guide.html">← Previous</a> · <a href="../09-s1e9-the-assistant-is-dead/S1E9%20The%20assistant%20is%20dead%2C%20long%20live%20the%20factory%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Amp mixes models from different labs, each for the job it does best: Claude Sonnet 4 drives the main agent, OpenAI&#x27;s o3 powers the Oracle (a second-opinion helper for planning and review), Gemini Flash writes summaries and Haiku writes thread titles. What decides the main driver is tool calling: picking the right tool, filling in its arguments correctly and recovering when something fails. Gemini Pro was tried and removed because its tool-call mistakes broke Amp&#x27;s self-correcting loop, and small errors compound over a long run. Open models Kimi K2 and Qwen3 Coder are the first to call tools well, but at about 80% reliability per step they fall apart on long tasks, so they may first find a home as fast search subagents. GPT-5 arrived the day of recording; dropped into a prompt written for Sonnet it looked awful (four-word answers), which shows that each model needs its own tuning. Camden judges models mostly by using them on a standard set of real tasks, with numbers only as a first filter.</p></div>
+<div class="ideas">
+<div><b>Tool calling decides the driver</b>The main agent&#x27;s model must pick tools well, fill arguments correctly and recover from errors, step after step.</div>
+<div><b>Small errors compound</b>98% success per step sounds great, but chained over a hundred tool calls it means many runs fail.</div>
+<div><b>Each model needs its own harness</b>Judging a new model with a prompt tuned for another model gives a false picture.</div>
+<div><b>Vibe checks first, numbers second</b>Using a model on real tasks shows how it feels; benchmarks are only a phone screen.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 7 introduced the Oracle, which pairs a second model with the main one. This episode zooms in on how Amp chooses and tunes those models, and why GPT-5 changed the picture. Episode 9 then shows how much Gemini 3 and Opus 4.5 shifted things again, and later episodes build agent modes on top of these lessons.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Main driver</dt><dd>The model that runs the main agent loop and calls the tools; in Amp at this time, Claude Sonnet 4.</dd>
+<dt>Oracle</dt><dd>An Amp subagent that asks a different, reasoning-heavy model (here o3) for a second opinion on plans or code.</dd>
+<dt>Open-weight model</dt><dd>A model whose weights are published so anyone can host it, such as Kimi K2 or Qwen3 Coder.</dd>
+<dt>Compounding error</dt><dd>When each step has a small chance of failure, the chance that a long chain of steps all succeed drops quickly.</dd>
+<dt>Model alloy</dt><dd>Using more than one model within one task, for example alternating or combining their outputs.</dd>
+<dt>Vibe check</dt><dd>A hands-on, qualitative test of how a model behaves on real work, rather than a single benchmark score.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Amp&#x27;s model lineup</a>
+<a href="#ch2">2. Tool calling is the real test</a>
+<a href="#ch3">3. Open models and the need for speed</a>
+<a href="#ch4">4. Why 80% is not enough</a>
+<a href="#ch5">5. GPT-5 and model alloys</a>
+<a href="#ch6">6. Speed, attention and the user</a>
+<a href="#ch7">7. Vibe checks versus benchmarks</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=95s">≈1:35</a></span>Amp&#x27;s model lineup</h2><div class="grid">
+<article class="slide key"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=95s">≈1:35</a><span class=badge>Key point</span></header>
+<h3>Best models from every lab</h3><dl><dt>What they say</dt><dd>Camden explains Amp&#x27;s approach: rather than betting on one provider, use the best model for each job, wherever it comes from.</dd><dt>What it means</dt><dd>A coding agent is a team of models, not a single model.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=159s">≈2:39</a></header>
+<h3>Who does what</h3><dl><dt>What they say</dt><dd>Sonnet 4 drives the main agent, o3 powers the Oracle for code review and planning, Gemini Flash writes summaries and Haiku generates thread titles.</dd><dt>What it means</dt><dd>Cheap, fast models handle small side jobs; the strongest tool-caller does the main work.</dd>
+<dt>Try this</dt><dd class="act">List the small side jobs in your own AI workflow (titles, summaries) and try a cheaper model for them.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=255s">≈4:15</a></header>
+<h3>Toggles come and go</h3><dl><dt>What they say</dt><dd>GPT-5 can be switched on as the main driver for testing, the first time Amp has offered more than one. A Gemini Pro toggle was offered briefly, then removed because it fell short of Sonnet.</dd><dt>What it means</dt><dd>Amp stays opinionated: options are experiments, not a permanent model menu.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=319s">≈5:19</a></span>Tool calling is the real test</h2><div class="grid">
+<article class="slide key"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=319s">≈5:19</a><span class=badge>Key point</span></header>
+<h3>Great at new projects, weak in old ones</h3><dl><dt>What they say</dt><dd>Sonnet excels at choosing tools, generating arguments and exploring an existing codebase. Gemini could one-shot a fresh project but struggled inside real, existing code.</dd><dt>What it means</dt><dd>Benchmarks on greenfield tasks can hide how a model does in the messy code most people work in.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=447s">≈7:27</a></header>
+<h3>When tool calls break the loop</h3><dl><dt>What they say</dt><dd>Gemini sometimes wrote Python to call tools, and badly escaped strings turned into errors the user could see. In a run of tens of loops, a user might come back to find nothing done.</dd><dt>What it means</dt><dd>Amp depends on a loop where the agent checks and fixes its own work; unreliable tool calls break that loop.</dd>
+<dt>Try this</dt><dd class="act">When testing a model, run a long multi-step task, not just one prompt, and count how often it stalls.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=543s">≈9:03</a></header>
+<h3>98% is not good enough</h3><dl><dt>What they say</dt><dd>Beyang mentions Geoffrey Huntley&#x27;s &#x27;Ralph Wiggum&#x27; style of leaving an agent running unattended, and points out that 98% accuracy per step decays fast over many chained calls.</dd><dt>What it means</dt><dd>Long autonomous runs need very high per-step reliability.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=702s">≈11:42</a></header>
+<h3>Overlapping tools on purpose</h3><dl><dt>What they say</dt><dd>After a failed edit, Sonnet may switch to sed, overwrite the file or write a small bash script, like a person switching editors. Amp&#x27;s tools started out neatly separate and later gained overlapping ones, which give the model backup routes.</dd><dt>What it means</dt><dd>A good driver recovers by itself, and redundant tools give it somewhere to go.</dd>
+<dt>Try this</dt><dd class="act">Give your agent at least two ways to do critical actions, such as editing a file and running a shell command.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=766s">≈12:46</a></span>Open models and the need for speed</h2><div class="grid">
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=766s">≈12:46</a></header>
+<h3>Every model gets a turn as driver</h3><dl><dt>What they say</dt><dd>Camden tries each new model as the main driver to learn its personality and quirks, even if it will end up elsewhere. Opus was tested but cost more than its gain and felt almost slower.</dd><dt>What it means</dt><dd>Putting a model in the hardest seat is the fastest way to learn what it is good at.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=862s">≈14:22</a><span class=badge>Key point</span></header>
+<h3>Open models learn to call tools</h3><dl><dt>What they say</dt><dd>Kimi K2 and Qwen3 Coder are among the first open models that handle tool calling well, which was the main barrier. Open models also let you pick between hosting providers.</dd><dt>What it means</dt><dd>Open models are becoming real options for agents, not just chat.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=990s">≈16:30</a></header>
+<h3>The dial-up era of agents</h3><dl><dt>What they say</dt><dd>Beyang calls this the &#x27;56k era&#x27; of agents. Groq and Cerebras build custom chips for fast serving; at around 2,000 tokens per second you could run ten attempts in parallel and throw away the failures.</dd><dt>What it means</dt><dd>Speed is a barely explored dimension; very fast, cheap attempts change the economics.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1054s">≈17:34</a></header>
+<h3>Fast models as search helpers</h3><dl><dt>What they say</dt><dd>A fast but less capable model could power a code search subagent that sifts files and hands only the relevant ones to the main model.</dd><dt>What it means</dt><dd>A model that is not good enough to drive can still be perfect for a narrow helper job.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1150s">≈19:10</a></span>Why 80% is not enough</h2><div class="grid">
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1150s">≈19:10</a></header>
+<h3>Four out of five</h3><dl><dt>What they say</dt><dd>Camden rates K2 and Qwen at about 80% of the way there: roughly four of five mini-tasks succeed. In a task that needs design, build and test, those gaps multiply.</dd><dt>What it means</dt><dd>Small per-step gaps become big failures on multi-step work.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1278s">≈21:18</a></header>
+<h3>Back to babysitting</h3><dl><dt>What they say</dt><dd>Beyang notes users split between human-in-the-loop AI editors and full agent mode. Even modest drops in quality pull agent users back into supervising every step.</dd><dt>What it means</dt><dd>A weaker model quietly turns an agent back into an assistant you must watch.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1373s">≈22:53</a></header>
+<h3>You become the feedback loop</h3><dl><dt>What they say</dt><dd>Without tests, type checks and linters, the human ends up catching mistakes. Beyang suggests there is a threshold, around 100 tool calls, where reliability flips decay into success.</dd><dt>What it means</dt><dd>Good automated checks let the agent handle the last 20% instead of you.</dd>
+<dt>Try this</dt><dd class="act">Make sure your project has fast tests, type checking and linting the agent can run on its own.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1501s">≈25:01</a></span>GPT-5 and model alloys</h2><div class="grid">
+<article class="slide key"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1501s">≈25:01</a><span class=badge>Key point</span></header>
+<h3>Judge a model in its own harness</h3><dl><dt>What they say</dt><dd>GPT-5 came out the day of recording and its tool calling raised the bar. Beyang warns that dropping a new model into a harness tuned for Sonnet gives a false picture.</dd><dt>What it means</dt><dd>Prompts, tools and settings must be tuned per model before you compare them.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1597s">≈26:37</a></header>
+<h3>Mixing models in one task</h3><dl><dt>What they say</dt><dd>Beyang brings up alloys, mixing models in one chain of steps, citing a paper and a blog post that reported better results. Camden calls the Oracle a &#x27;poor man&#x27;s alloy&#x27; and admits mixing tokens feels a bit dirty.</dd><dt>What it means</dt><dd>Two different models can catch each other&#x27;s blind spots.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1725s">≈28:45</a></header>
+<h3>Four-word answers</h3><dl><dt>What they say</dt><dd>GPT-5&#x27;s first run in Amp was &#x27;kind of awful&#x27; because the system prompt asked for brevity and it took that literally, replying in a few words.</dd><dt>What it means</dt><dd>A very obedient model exposes every sloppy line in your prompt.</dd>
+<dt>Try this</dt><dd class="act">When switching models, re-read your system prompt line by line for instructions it may take too literally.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=1853s">≈30:53</a></header>
+<h3>Obedient versus agreeable</h3><dl><dt>What they say</dt><dd>GPT-5 followed instructions like linking answers to code and used no emojis (which pleases Thorsten). Sonnet 3.7 had a strong personality and an agreeable surface (&#x27;you&#x27;re absolutely right&#x27;) while ignoring more instructions.</dd><dt>What it means</dt><dd>Friendly tone and actual instruction-following are different things.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2012s">≈33:32</a></header>
+<h3>Quirks still to tune</h3><dl><dt>What they say</dt><dd>GPT-5 kept asking permission before continuing, and early searches were slow because it sent long natural-language queries to the search subagent. Amp skips OpenAI&#x27;s verbosity setting since prompting works.</dd><dt>What it means</dt><dd>Every model brings habits you have to tune around.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2236s">≈37:16</a></header>
+<h3>Instructable means specialisable</h3><dl><dt>What they say</dt><dd>Beyang plans to use GPT-5 as their main driver for a week. Camden found the early frustration hard because Sonnet habits were ingrained. Beyang sees GPT-5&#x27;s obedience enabling targeted subagents with set verbosity or personas.</dd><dt>What it means</dt><dd>A model that follows instructions closely is a good base for many specialised helpers.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2396s">≈39:56</a></span>Speed, attention and the user</h2><div class="grid">
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2396s">≈39:56</a></header>
+<h3>Free to experiment with speed</h3><dl><dt>What they say</dt><dd>Next steps: productionise GPT-5, run more careful evals and gather wider feedback. Amp&#x27;s usage-based pricing means speed experiments are not limited by margins.</dd><dt>What it means</dt><dd>Pricing choices shape what a product team can afford to try.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2524s">≈42:04</a><span class=badge>Key point</span></header>
+<h3>Do you switch windows?</h3><dl><dt>What they say</dt><dd>Beyang says real-time agents at today&#x27;s quality would be a step change. Camden proposes the true threshold: whether you tab over to Slack while waiting. Streaming text mostly shows progress; Amp collapses subagent activity, which makes people less patient with subagents.</dd><dt>What it means</dt><dd>Latency matters most when it breaks your focus.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2747s">≈45:47</a></span>Vibe checks versus benchmarks</h2><div class="grid">
+<article class="slide key"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2747s">≈45:47</a><span class=badge>Key point</span></header>
+<h3>Numbers as a phone screen</h3><dl><dt>What they say</dt><dd>Camden relies on qualitative evals because one score cannot capture how a model feels to use. Quantitative evals are just a first filter.</dd><dt>What it means</dt><dd>Benchmarks narrow the field; real use decides.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2843s">≈47:23</a></header>
+<h3>A standard set of real tasks</h3><dl><dt>What they say</dt><dd>They run the same tasks many times, such as fixing GitHub issues from their own open source repos, tunes prompts and keeps notes. Scripts double as regression tests; latency, tool-call counts and verbosity are tracked as trends. Beyang calls them a model taster; Camden says &#x27;model sommelier&#x27;.</dd><dt>What it means</dt><dd>A small personal eval set of real work tells you a lot.</dd>
+<dt>Try this</dt><dd class="act">Pick five real tasks from your own repos and run every new model on them before switching.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=2939s">≈48:59</a></header>
+<h3>Not a horse race</h3><dl><dt>What they say</dt><dd>Beyang rejects the idea of one winning model. Each has strengths, so the question is how to use each, not Sonnet versus GPT.</dd><dt>What it means</dt><dd>Model choice is about fit for the job.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=doTI08ukee0&t=3035s">≈50:35</a></header>
+<h3>A pit of success, not a menu</h3><dl><dt>What they say</dt><dd>Camden wants a golden path that still allows people to deviate. Beyang cites advice to cut with the grain of each model and argues the product should name helpers by function (like the Oracle) rather than expose a model selector.</dd><dt>What it means</dt><dd>Good defaults beat exposing every knob.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Test a new model on a long multi-step task, not a single prompt</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Count how often tool calls fail or stall</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Give your agent backup ways to edit and run code</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Tune prompts per model before comparing models</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Re-read your system prompt for lines a literal model will misread</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Try cheap or fast models for side jobs like titles, summaries and search</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Keep fast tests, type checks and linting the agent can run</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Build a small set of real tasks to try each new model on</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~98%</b><span>per-step accuracy that still decays over a long chain</span></div>
+<div class="num"><b>~80%</b><span>how close Camden rated K2 and Qwen (about four of five mini-tasks)</span></div>
+<div class="num"><b>~2,000</b><span>tokens per second, the speed that would allow ten parallel attempts</span></div>
+<div class="num"><b>~100</b><span>tool calls, the rough run length where reliability must hold</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in August 2025 on the day GPT-5 launched; Amp&#x27;s model lineup and the models themselves have changed since.</li>
+<li>Camden&#x27;s ratings are hands-on impressions, not published benchmarks.</li>
+<li>The hosts build and sell Amp, the product they discuss.</li>
+<li>Built from Amp&#x27;s published transcript via a detailed outline; positions in the episode are approximate and I could not check the paper or blog post on alloys that Beyang mentions.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Camden&#x27;s last name is not clear from the transcript, so only their first name is used. &#x27;Geoff Huntley&#x27; is Geoffrey Huntley. Models named as transcribed: Sonnet 4, o3, Gemini Flash, Haiku, Kimi K2, Qwen3 Coder, GPT-5, GPT-OSS. The source credited for the &#x27;cut with the grain&#x27; advice is unclear in the transcript and is left unnamed. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-08-s1e8-how-amp-tastes-models";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

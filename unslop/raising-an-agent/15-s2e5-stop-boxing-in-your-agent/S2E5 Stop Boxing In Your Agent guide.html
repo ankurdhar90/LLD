@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E5 Stop Boxing In Your Agent: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 5, Stop Boxing In Your Agent: €50-a-week token caps, why cheap models can cost more, agents that ship, monitor and fix production, code review getting in the way, simple evals in Orbs, and runners.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E5 · Quinn Slack and Thorsten Ball (Amp) · September 25, 2026 · 56:27</p>
+<h1>Token caps, cheap models and approval gates don&#x27;t save money; they keep the agent from doing the whole job.</h1>
+<p class="lede">A late-night &#x27;Hot Take Thursday&#x27;. Thorsten starts with a consultancy that rationed its engineers to €50 of tokens a week, and the pair argue that boxing agents in, by budget, by tool or by process, is the real cost. Then they show what an unboxed agent does: ship, watch, fix and test itself.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=3v7dIHh15dk">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-05">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../14-s2e4-what-is-the-computer-for-now/S2E4%20What%20Is%20the%20Computer%20For%20Now%20guide.html">← Previous</a> · <a href="../16-s2e6-the-company-of-the-future/S2E6%20The%20Company%20of%20the%20Future%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>At a family dinner Thorsten heard how a German consultancy of about 100 engineers moved from $200-a-month subscriptions to metered API use, capped each engineer at €50 of tokens a week (one engineer used it up in a day), then switched to a cheaper open model that was slow and saved neither time nor money. Their point: weaker models push the hard last 10% back onto expensive people, and frontier models are a different category, like fibre versus dial-up. Companies that save here may slowly lose to faster rivals. The middle of the episode argues agents should cover the whole lifecycle, not just editing: one agent found a bug in read-only production logs, shipped a fix and reported on it hourly for five days. Code review at today&#x27;s volume is called a farce; rules like &#x27;we have ten repos&#x27; box agents in. They explain why most people don&#x27;t yet see what agents can do, then share techniques: don&#x27;t sit and watch your agent, run simple evals in fresh Orbs (including a control group), and use runners to put agents on your own hardware. They end on engineers who have turned conservative and on frameworks mattering less than before.</p></div>
+<div class="ideas">
+<div><b>Rationing is expensive</b>Tight token caps and cheap models shift work back onto costly people and slow everything down.</div>
+<div><b>Go horizontal</b>Let agents cover the whole lifecycle: prototype, ship, monitor, debug, follow up.</div>
+<div><b>Remove the boxes</b>Approval gates, line-by-line review and scattered repos can cancel out what agents offer.</div>
+<div><b>Test with fresh agents</b>Simple evals in clean Orbs, with a control group, show whether agents really find and use what you built.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 14 covered what to hand off and how to stay reliable while moving fast. This episode turns that into an argument against the limits companies put on agents, and adds practical testing methods. Episode 16 then shows how Amp&#x27;s own 21-person team is organised to work this way.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Token cap</dt><dd>A limit on how much model usage (and so money) each person may spend in a period.</dd>
+<dt>Frontier model</dt><dd>One of the strongest, newest models available, usually the most expensive per token.</dd>
+<dt>Open model</dt><dd>A model whose weights are published so anyone can run it, such as Qwen; often cheaper but weaker.</dd>
+<dt>Eval</dt><dd>A set of test cases used to check how well an agent or prompt behaves.</dd>
+<dt>Control group</dt><dd>A comparison run without the change, to check that the normal path still works.</dd>
+<dt>Runner</dt><dd>An Amp agent running on a machine you own, such as a Raspberry Pi or a Mac, controllable remotely.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. €50 a week</a>
+<a href="#ch2">2. Who gets priced out</a>
+<a href="#ch3">3. Agents across the whole lifecycle</a>
+<a href="#ch4">4. Take the boxes away</a>
+<a href="#ch5">5. Why most people don&#x27;t get it yet</a>
+<a href="#ch6">6. Don&#x27;t wait, test in Orbs</a>
+<a href="#ch7">7. People, culture and frameworks</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=135s">≈2:15</a></span>€50 a week</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=135s">≈2:15</a></header>
+<h3>A dinner-table story</h3><dl><dt>What they say</dt><dd>At a birthday dinner a relative described a German consultancy of about 100 engineers. It started with $200-a-month agent subscriptions, then leadership called them too expensive and moved to paying per use.</dd><dt>What it means</dt><dd>The episode&#x27;s case study in how companies ration agents.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=270s">≈4:30</a><span class=badge>Key point</span></header>
+<h3>Used up in a day</h3><dl><dt>What they say</dt><dd>Each engineer got €50 of tokens per week. One used it all in a day, and the request for more was turned down.</dd><dt>What it means</dt><dd>Small caps make agents a treat rather than a tool.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=372s">≈6:12</a></header>
+<h3>The cheaper model that cost more</h3><dl><dt>What they say</dt><dd>The firm switched to Qwen, an open model, which the relative found very slow and no saving of time or money. Thorsten says weak models push the hard last 10% onto the engineer.</dd><dt>What it means</dt><dd>The real cost is the person&#x27;s time spent finding and fixing the model&#x27;s errors.</dd>
+<dt>Try this</dt><dd class="act">For one task, compare total time (including your fixes) using a cheap model and a frontier model.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=508s">≈8:28</a></header>
+<h3>Dial-up versus fibre</h3><dl><dt>What they say</dt><dd>Quinn calls Qwen a good model, but rivals with better tools create a real gap. Thorsten says frontier models are a different category that changes how you work.</dd><dt>What it means</dt><dd>It&#x27;s not a little better; it changes what is possible.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=609s">≈10:09</a></span>Who gets priced out</h2><div class="grid">
+<article class="slide key"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=609s">≈10:09</a><span class=badge>Key point</span></header>
+<h3>The home weavers</h3><dl><dt>What they say</dt><dd>Quinn compares engineers stuck with tight caps to 1800s home weavers who lacked capital to adapt to factories. Quinn advises such engineers to look for jobs with more freedom; Amp&#x27;s roughly 20-person team has no token limits.</dd><dt>What it means</dt><dd>Your employer&#x27;s constraints shape your skills.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=846s">≈14:06</a></header>
+<h3>Saving money, slowly bleeding</h3><dl><dt>What they say</dt><dd>Thorsten notes many firms, even in San Francisco, cap tokens. Companies that save now may slowly lose growth and customers to faster rivals; their friend&#x27;s company has stopped hiring.</dd><dt>What it means</dt><dd>Cost cutting can look prudent while quietly losing ground.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=948s">≈15:48</a></header>
+<h3>Disrupt yourself</h3><dl><dt>What they say</dt><dd>Thorsten suggests small elite teams with unlimited tokens, like Amp Labs. Quinn&#x27;s picture: a factory where workers bring their own robots on a weekly budget. Leaders should rethink teams, goals and processes from scratch.</dd><dt>What it means</dt><dd>AI is not just a better editor; it calls for redesigning how engineering works.</dd>
+<dt>Try this</dt><dd class="act">Propose a small pilot team with no token cap and compare its output after a month.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1049s">≈17:29</a></span>Agents across the whole lifecycle</h2><div class="grid">
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1049s">≈17:29</a></header>
+<h3>Why isn&#x27;t AI raising GDP?</h3><dl><dt>What they say</dt><dd>Alex Kemper described a client where agents were stuck in a text editor and every step needed permissions and approvals from other departments.</dd><dt>What it means</dt><dd>Process, not model quality, is often what holds agents back.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1219s">≈20:19</a><span class=badge>Key point</span></header>
+<h3>Found, fixed and watched for five days</h3><dl><dt>What they say</dt><dd>With read-only production logs, an agent stumbled on a bug, proposed a fix, watched CI and the deploy, set hourly checks with automations and reported to Thorsten for five days.</dd><dt>What it means</dt><dd>Agents should go horizontal: ship, monitor, debug and follow up, not just edit code.</dd>
+<dt>Try this</dt><dd class="act">After a fix ships, ask the agent to check the logs on a schedule and report back for a few days.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1320s">≈22:00</a></header>
+<h3>The ship button grew up</h3><dl><dt>What they say</dt><dd>Quinn now dictates pre-deploy work (who is affected, extra logging) and post-deploy checks, such as a Grafana dashboard every 15 minutes and emailing affected users a $10 credit.</dd><dt>What it means</dt><dd>Shipping is now a short plan with checks before and after.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1388s">≈23:08</a></header>
+<h3>I&#x27;m feeling Pucky</h3><dl><dt>What they say</dt><dd>Amp&#x27;s internal bug system, mostly built by Thorsten, captures reports and diagnostics in Slack with &#x27;I&#x27;m feeling Pucky&#x27; buttons that hand the bug to an agent. It starts about half of the team&#x27;s work.</dd><dt>What it means</dt><dd>Bug reports can go straight to an agent instead of a queue.</dd>
+<dt>Try this</dt><dd class="act">Add a one-click way to start an agent from a bug report in your team chat.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1490s">≈24:50</a></span>Take the boxes away</h2><div class="grid">
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1490s">≈24:50</a></header>
+<h3>Trackers get grown over</h3><dl><dt>What they say</dt><dd>Quinn&#x27;s corn-maze image: the agent grows from the middle, and tools built around it like GitHub Issues, Linear or Jira get overgrown and fall out of use.</dd><dt>What it means</dt><dd>Expect classic project tools to matter less.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1524s">≈25:24</a><span class=badge>Key point</span></header>
+<h3>Code review as a farce</h3><dl><dt>What they say</dt><dd>Quinn says nobody can really review today&#x27;s volume of code. Quinn admits the risk and offsets it with speed, keeping people in flow, agent monitoring after release and real ownership.</dd><dt>What it means</dt><dd>Move checking from before the merge to watching after release.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1625s">≈27:05</a></header>
+<h3>Then get a monorepo</h3><dl><dt>What they say</dt><dd>Thorsten rejects excuses like &#x27;we have ten repos&#x27;. For engineers at slow companies Thorsten suggests carefully bending rules and proving value on a copied customer setup with anonymised data.</dd><dt>What it means</dt><dd>Fix the structure that blocks the agent rather than accepting it.</dd>
+<dt>Try this</dt><dd class="act">Build a safe demo with anonymised data that compares your normal workflow with an agent-driven one.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1761s">≈29:21</a></header>
+<h3>Build the app, not the slides</h3><dl><dt>What they say</dt><dd>Thorsten imagines big companies flooded with AI-written messages, specs and decks. Quinn says slide-based planning no longer fits; build a working app quickly and let people use it.</dd><dt>What it means</dt><dd>People believe what they can try.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1828s">≈30:28</a></span>Why most people don&#x27;t get it yet</h2><div class="grid">
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1828s">≈30:28</a></header>
+<h3>Five minutes to build something</h3><dl><dt>What they say</dt><dd>Quinn shows family members, children included, what they can build in five minutes; even people with &#x27;AI strategist&#x27; titles often don&#x27;t know what agents can do.</dd><dt>What it means</dt><dd>Most people haven&#x27;t seen it, so show rather than tell.</dd>
+<dt>Try this</dt><dd class="act">Spend five minutes building something small with a friend who hasn&#x27;t tried an agent.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=1896s">≈31:36</a></header>
+<h3>Bash output is gibberish</h3><dl><dt>What they say</dt><dd>Programmers can read the agent&#x27;s shell activity; others see noise. Computer use, with a visible cursor, is what impresses people. Quinn expects holidays to spread personal agents as families try them together.</dd><dt>What it means</dt><dd>Legibility, not just ability, drives adoption.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2066s">≈34:26</a></span>Don&#x27;t wait, test in Orbs</h2><div class="grid">
+<article class="slide key"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2066s">≈34:26</a><span class=badge>Key point</span></header>
+<h3>Don&#x27;t wait for your agent</h3><dl><dt>What they say</dt><dd>Thorsten usually runs one to six agents in Orbs, once 22 for an eval, and reviews other work while they run. A favourite ask: give irrefutable proof that it works.</dd><dt>What it means</dt><dd>Watching an agent is wasted time; queue work and ask for proof.</dd>
+<dt>Try this</dt><dd class="act">Start two agents on separate tasks and ask each to return proof that its change works.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2133s">≈35:33</a></header>
+<h3>Simple evals in Orbs</h3><dl><dt>What they say</dt><dd>Amp&#x27;s settings tool behaved differently in Orbs and in Puck. Quinn had an agent build realistic cases from bug reports, run them against both, fix problems and rerun. Browser use was tested on fake shop and permit sites, cookie banners included.</dd><dt>What it means</dt><dd>Like usability testing, the first few runs reveal most problems.</dd>
+<dt>Try this</dt><dd class="act">Have the agent mine your bug reports for ten real requests and use them as a test set.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2404s">≈40:04</a><span class=badge>Key point</span></header>
+<h3>Three fresh Orbs and a control</h3><dl><dt>What they say</dt><dd>In a Laravel app with a dev-only login route documented in AGENTS.md, the agent spun up three fresh Orbs that had to find and use the route, plus, unasked, a control Orb that used the normal login form. Clean Orbs avoid local port, Postgres and file limits.</dd><dt>What it means</dt><dd>Fresh agents show whether your docs really work for agents.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2574s">≈42:54</a></header>
+<h3>Runners on your own hardware</h3><dl><dt>What they say</dt><dd>Runners are Amp agents on machines you own. Thorsten&#x27;s Raspberry Pi let them answer a question about home electricity use from Grafana data on their phone. Others use GPU boxes or a shared Mac for builds.</dd><dt>What it means</dt><dd>Agents can reach special hardware without moving it to the cloud.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2641s">≈44:01</a></span>People, culture and frameworks</h2><div class="grid">
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2641s">≈44:01</a></header>
+<h3>Follow your energy</h3><dl><dt>What they say</dt><dd>Quinn questions the classic product manager, designer and engineer trio; people with a stake should follow their energy. Thorsten calls entrepreneurs the ultimate AI users and praises Lewis for owning a product gap.</dd><dt>What it means</dt><dd>Ownership matters more than fixed roles.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=2743s">≈45:43</a></header>
+<h3>The product keeps the team aligned</h3><dl><dt>What they say</dt><dd>Amp holds a weekly two-hour alignment meeting, and shared threads do the rest. An agent once traced a production error to a commit and a Slack thread, saving Thorsten a conversation.</dd><dt>What it means</dt><dd>Shared, visible agent work replaces many status meetings.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=3048s">≈50:48</a></header>
+<h3>Conservative engineers</h3><dl><dt>What they say</dt><dd>Thorsten is disappointed that many engineers have turned sceptical, likening it to old complaints about Java, JavaScript and garbage collection, and to prominent voices calling agents slop in late 2025. Quinn warns against settling at a local maximum.</dd><dt>What it means</dt><dd>Stay humble; today&#x27;s best workflow will be outdated soon.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=3v7dIHh15dk&t=3319s">≈55:19</a></header>
+<h3>Do frameworks still matter?</h3><dl><dt>What they say</dt><dd>Thorsten&#x27;s last take: frameworks and languages matter less, and runtime behaviour matters more than Rails expertise. Quinn partly disagrees: SvelteKit still helps, though Amp has patched it several times.</dd><dt>What it means</dt><dd>The agent is the biggest lever now, but good foundations still help.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Compare total time with a cheap model and a frontier model</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Make the case for removing tight token caps</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Pilot a small team with no token limit</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Let an agent monitor a fix in production for a few days</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Add a one-click way to hand a bug to an agent</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Move checking from pre-merge review to post-release monitoring</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Remove a structural rule that blocks the agent</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Run several agents at once and ask each for proof</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Build a small eval set from real bug reports</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>Test your agent docs with fresh Orbs and a control</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>€50/week</b><span>token budget per engineer at the consultancy</span></div>
+<div class="num"><b>~100</b><span>engineers at that consultancy</span></div>
+<div class="num"><b>$200/month</b><span>the subscriptions it first used</span></div>
+<div class="num"><b>22</b><span>agents Thorsten once ran at once for an eval</span></div>
+<div class="num"><b>~half</b><span>of Amp&#x27;s work started from the bug-system button</span></div>
+<div class="num"><b>5 days</b><span>an agent kept reporting on a shipped fix</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in September 2026; model prices and the cheap-versus-frontier gap keep moving.</li>
+<li>The consultancy story is second-hand, from a relative at dinner, and couldn&#x27;t be checked.</li>
+<li>The hosts sell Amp, which benefits when companies spend more on tokens.</li>
+<li>Built from detailed outlines of Amp&#x27;s transcript; positions were cross-checked but are still estimates.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Built from detailed outlines of Amp&#x27;s transcript (whole episode, second half, and a position check). The open model is written Qwen. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-15-s2e5-stop-boxing-in-your-agent";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

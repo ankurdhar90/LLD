@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E3 When Tokens Flow Like Electricity: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 3, When Tokens Flow Like Electricity: cheap intelligence, build vs buy, a one-shotted bug tracker, the two Amps, owning vs renting software, and opinionated tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E3 · Quinn Slack and Thorsten Ball (Amp) · August 27, 2026 · 48:02</p>
+<h1>When intelligence gets as cheap as electricity, the question shifts from &#x27;can we build it?&#x27; to &#x27;should we own it?&#x27;</h1>
+<p class="lede">Thorsten (near Frankfurt) and Quinn (in Mill Valley) argue that token prices will keep collapsing, then wrestle with what that means: when should a team build its own tools, when should it pay for software, and why does Amp still think people will pay for Amp?</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=SI3N8MCQHfo">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-03">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../12-s2e2-orbs-and-jellyware/S2E2%20Orbs%20and%20Jellyware%20guide.html">← Previous</a> · <a href="../14-s2e4-what-is-the-computer-for-now/S2E4%20What%20Is%20the%20Computer%20For%20Now%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Thorsten predicts that today&#x27;s top-level intelligence will be &#x27;dirt cheap&#x27; within about half a year and that tokens will be as plentiful as electricity in one to three years, driven by a huge data-centre build-out. Quinn rejects the fear that cheap tokens are a subsidy about to be pulled, and says being stingy with tokens is a sign you are not creating much value. The middle of the episode is a long build-vs-buy debate. Building a personal tool is easy, but a reliable team platform (like Orbs) hides a long tail of hard work. Thorsten one-shotted a bug tracker tightly fitted to Amp, and the team now uses only a sliver of Linear&#x27;s features. They sketch a triangle: generic SaaS is complex, custom tools are cheap but narrow, and load-bearing systems are costly and worth paying for. They want good primitives (auth, payments, storage) so agents can &#x27;paint&#x27; without supplying the paint. Finally Quinn&#x27;s homeowner-versus-renter image: when change is cheap, more teams want to own their software, but slow processes waste any tool. Good, opinionated software and the people who keep rethinking it are still worth paying for.</p></div>
+<div class="ideas">
+<div><b>Tokens like electricity</b>Intelligence prices keep falling, so plan for abundance rather than rationing.</div>
+<div><b>Do X, don&#x27;t build software to do X</b>Only build a tool if it beats doing the job directly or if someone will buy it.</div>
+<div><b>Own or rent</b>Cheap change makes owning your tools attractive, but load-bearing platforms are still worth paying for.</div>
+<div><b>Bring the paint</b>Agents can paint; solid primitives like auth, payments and storage should come from someone else.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 12 described Amp as jellyware built in Orbs. This episode zooms out to the economics: if agents make software cheap to build, what should teams build themselves? It sets up Episode 14&#x27;s question of what the computer is for, and Episode 15&#x27;s argument against rationing tokens.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Token</dt><dd>A chunk of text a model reads or writes; model use is priced per token.</dd>
+<dt>Build vs buy</dt><dd>The choice between making your own tool and paying for an existing product.</dd>
+<dt>SaaS</dt><dd>Software as a service: a hosted product you pay for by subscription, like Linear or Salesforce.</dd>
+<dt>Load-bearing</dt><dd>Software the business truly depends on, where failure is costly.</dd>
+<dt>Primitive</dt><dd>A basic building block, such as login, payments or file storage, that other software is built on.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Intelligence is getting cheap</a>
+<a href="#ch2">2. Why engineers overbuild</a>
+<a href="#ch3">3. Personal tool vs team platform</a>
+<a href="#ch4">4. Build vs buy, reconsidered</a>
+<a href="#ch5">5. Primitives and paint</a>
+<a href="#ch6">6. Two Amps, owners and renters</a>
+<a href="#ch7">7. What is still worth paying for</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=57s">≈0:57</a></span>Intelligence is getting cheap</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=57s">≈0:57</a></header>
+<h3>A new pace</h3><dl><dt>What they say</dt><dd>Thorsten is near Frankfurt Airport, Quinn in Mill Valley. They say how they build changed more in four to six weeks than in all of last year.</dd><dt>What it means</dt><dd>The episode starts from the feeling that the ground is still moving fast.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=115s">≈1:55</a><span class=badge>Key point</span></header>
+<h3>Top models will be dirt cheap</h3><dl><dt>What they say</dt><dd>Thorsten predicts that GPT-5 or GPT-6 level intelligence will be very cheap in about half a year, and mentions a fast mode serving around 750 tokens per second.</dd><dt>What it means</dt><dd>Expect both price and speed to improve steeply.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=172s">≈2:52</a></header>
+<h3>The biggest build-out in history</h3><dl><dt>What they say</dt><dd>Data-centre and GPU spending is among the largest ever, and its results have not yet arrived. In one to three years tokens will be everywhere, like electricity.</dd><dt>What it means</dt><dd>Today&#x27;s careful token counting will look odd soon.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=259s">≈4:19</a></header>
+<h3>Not a rug pull</h3><dl><dt>What they say</dt><dd>Quinn rejects the idea that cheap tokens are a subsidy about to vanish. Being stingy with tokens signals that the work isn&#x27;t worth much, compared with an engineer&#x27;s pay.</dd><dt>What it means</dt><dd>Judge token spend against the value of the work, not against zero.</dd>
+<dt>Try this</dt><dd class="act">Compare the cost of an agent run with the hourly cost of the person who would otherwise do the task.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=345s">≈5:45</a></span>Why engineers overbuild</h2><div class="grid">
+<article class="slide key"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=345s">≈5:45</a><span class=badge>Key point</span></header>
+<h3>Do X, don&#x27;t build software to do X</h3><dl><dt>What they say</dt><dd>Quinn argues developers should just do the job. Building software to do it only pays off if people will buy it.</dd><dt>What it means</dt><dd>Agents make it tempting to build tools instead of finishing work.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=403s">≈6:43</a></header>
+<h3>It can&#x27;t be this easy</h3><dl><dt>What they say</dt><dd>Thorsten&#x27;s pet theory: engineers who have just discovered agents can&#x27;t believe it&#x27;s simple, so they pile on tooling and process.</dd><dt>What it means</dt><dd>Extra scaffolding often adds less than it seems.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=489s">≈8:09</a></header>
+<h3>One prompt, one feature</h3><dl><dt>What they say</dt><dd>Thorsten cites Ian Landsman adding a default-branch setting for Orbs from a single prompt: wired through services, deployed and tested.</dd><dt>What it means</dt><dd>With a good platform, a small feature can be a single request.</dd>
+<dt>Try this</dt><dd class="act">Try a small, complete feature from one well-written prompt before building any helper tooling.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=662s">≈11:02</a></span>Personal tool vs team platform</h2><div class="grid">
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=662s">≈11:02</a></header>
+<h3>Why not EC2 and a VPN?</h3><dl><dt>What they say</dt><dd>Quinn asks how Orbs differ from rolling your own cloud machines with some orchestration, pointing to Thorsten&#x27;s own &#x27;How to Build an Agent&#x27; note.</dd><dt>What it means</dt><dd>The core idea is simple, so where is the value?</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=749s">≈12:29</a><span class=badge>Key point</span></header>
+<h3>The long tail</h3><dl><dt>What they say</dt><dd>The first Orbs took about two weeks; then came a long tail of infrastructure problems. A rewrite on a new platform took a weekend. Thorsten contrasts this with people juggling 18 agents in tmux.</dd><dt>What it means</dt><dd>The first 80% is quick; reliability is the hard part.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=835s">≈13:55</a></header>
+<h3>The 20% that matters</h3><dl><dt>What they say</dt><dd>Choices like one URL per Orb and a fresh Orb for every new thread were controversial but important.</dd><dt>What it means</dt><dd>Product decisions and polish are where the real work hides.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=922s">≈15:22</a></header>
+<h3>Nobody holds the whole design</h3><dl><dt>What they say</dt><dd>A personal tool is easy; a platform for a team of about 20 is complex enough that no one keeps all of it in their head.</dd><dt>What it means</dt><dd>Team-scale systems are worth paying for in a way personal scripts aren&#x27;t.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1095s">≈18:15</a></span>Build vs buy, reconsidered</h2><div class="grid">
+<article class="slide key"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1095s">≈18:15</a><span class=badge>Key point</span></header>
+<h3>A one-shotted bug tracker</h3><dl><dt>What they say</dt><dd>Thorsten built a bug tracker in one go last week, deeply wired into Amp.</dd><dt>What it means</dt><dd>Models now sit on the build-vs-buy scale; small internal tools can be built in an afternoon.</dd>
+<dt>Try this</dt><dd class="act">Pick one small internal tool you pay for and see whether an agent can build the slice you actually use.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1268s">≈21:08</a></header>
+<h3>Why pay for Amp but not Linear?</h3><dl><dt>What they say</dt><dd>Quinn presses: if a Linear clone is easy, why is Amp worth buying? Thorsten says bug workflows differ per company; Quinn counters that agent workflows differ too.</dd><dt>What it means</dt><dd>The honest answer depends on how load-bearing and how hard the software is.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1469s">≈24:29</a></header>
+<h3>From 60% to 10% of Linear</h3><dl><dt>What they say</dt><dd>The team now uses maybe 10% of Linear&#x27;s features, down from about 60%. Agent-centred tools bend more easily; Puck can even set up a webhook.</dd><dt>What it means</dt><dd>As agents do the work, the human-facing tool shrinks.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1613s">≈26:53</a><span class=badge>Key point</span></header>
+<h3>The triangle</h3><dl><dt>What they say</dt><dd>Thorsten&#x27;s sketch: generic SaaS is complex, custom-built tools are cheap but tailored, and load-bearing tools (like Orbs, which cost real money) are costly and need constant care.</dd><dt>What it means</dt><dd>Build the cheap, tailored corner; buy the load-bearing one.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1758s">≈29:18</a></span>Primitives and paint</h2><div class="grid">
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1758s">≈29:18</a></header>
+<h3>Build the 2%, not Salesforce</h3><dl><dt>What they say</dt><dd>Nobody will vibe-code Salesforce, but they will build the 2% of features they need. Thorsten would build one load-bearing spreadsheet, not Excel.</dd><dt>What it means</dt><dd>Agents are great at narrow slices of big products.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1815s">≈30:15</a></header>
+<h3>Good primitives prevent footguns</h3><dl><dt>What they say</dt><dd>Building dictation, Quinn hit traps in macOS audio APIs. Someone should supply solid building blocks that agent-built apps can use safely.</dd><dt>What it means</dt><dd>Agent-built software is only as safe as the parts beneath it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1902s">≈31:42</a></header>
+<h3>Glue code is the worst part</h3><dl><dt>What they say</dt><dd>Thorsten doesn&#x27;t want to handle login, payments or storage themselves; secrets, environment variables and deployment are the painful glue.</dd><dt>What it means</dt><dd>Hosted primitives free agents to do the interesting part.</dd>
+<dt>Try this</dt><dd class="act">When an agent builds an app, have it use an existing service for login and payments instead of writing its own.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=1988s">≈33:08</a></header>
+<h3>The agent can paint</h3><dl><dt>What they say</dt><dd>Bot-blocking login flows (like Google&#x27;s) stop agents. Thorsten&#x27;s image: the agent can paint, but someone else should bring the paint and brushes.</dd><dt>What it means</dt><dd>Platforms that are friendly to agents will win.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2075s">≈34:35</a></span>Two Amps, owners and renters</h2><div class="grid">
+<article class="slide key"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2075s">≈34:35</a><span class=badge>Key point</span></header>
+<h3>The two Amps</h3><dl><dt>What they say</dt><dd>Customers use one Amp. Inside, the team goes from idea to feature flag to Slack feedback to deployed version very quickly; the roughly 10-minute deploy pipeline is the main brake.</dd><dt>What it means</dt><dd>How fast you can change your own tool is a competitive edge.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2247s">≈37:27</a></header>
+<h3>Homeowner vs renter</h3><dl><dt>What they say</dt><dd>Quinn: owners can fix and change their house, renters can&#x27;t. With change this cheap, more teams want to own their software, but a slow process would bottleneck them anyway.</dd><dt>What it means</dt><dd>Ownership only pays if your team can act on it quickly.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2420s">≈40:20</a></header>
+<h3>Redesign from scratch</h3><dl><dt>What they say</dt><dd>Thorsten urges every company to assume cheap, fast intelligence and redesign how it builds from first principles. Thorsten names Linear, Raycast and Shopify as reshaping; firms that don&#x27;t adapt die quietly.</dd><dt>What it means</dt><dd>The process, not the tool, decides the gain.</dd>
+<dt>Try this</dt><dd class="act">Spend an hour sketching how your team would work if agent time were nearly free.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2564s">≈42:44</a></span>What is still worth paying for</h2><div class="grid">
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2564s">≈42:44</a></header>
+<h3>10% of the features, none of the settings</h3><dl><dt>What they say</dt><dd>Quinn thinks many SaaS tools can be replaced by something with a tenth of the features, no settings screen, a fraction of the cost and more flexibility, such as a CRM that pulls ad data through an agent.</dd><dt>What it means</dt><dd>Expect a wave of small, tailored replacements.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2622s">≈43:42</a></header>
+<h3>Paying for a guide in the jungle</h3><dl><dt>What they say</dt><dd>Thorsten says paying for Amp means paying for someone to keep rethinking software, like a guide who reads the weather rather than a rain jacket.</dd><dt>What it means</dt><dd>You buy ongoing thinking, not just features.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2709s">≈45:09</a></header>
+<h3>Opinions are the product</h3><dl><dt>What they say</dt><dd>Good software is opinionated. Quinn trusts Ghostty because of trust in Mitchell&#x27;s taste; Thorsten points to designers like Rasmus Andersson and to Zed.</dd><dt>What it means</dt><dd>Taste and continuous thought from people remain valuable.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=SI3N8MCQHfo&t=2795s">≈46:35</a></header>
+<h3>Even custom tools get dropped</h3><dl><dt>What they say</dt><dd>Tim Culverhouse built their own terminal, window manager and email client, yet now barely uses them since working in Orbs.</dd><dt>What it means</dt><dd>Fast change makes people more open to dropping what they built.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Compare token spend with the value of the work</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Ask whether to do the task or build a tool for it</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Try a small feature from a single good prompt</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Expect the long tail before rolling your own platform</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Rebuild only the slice of a SaaS tool you actually use</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Use existing services for login, payments and storage</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Measure how fast your team can change its own tools</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Sketch your process as if agent time were nearly free</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~6 months</b><span>until top-level intelligence is &#x27;dirt cheap&#x27;, by Thorsten&#x27;s guess</span></div>
+<div class="num"><b>1–3 years</b><span>until tokens are as plentiful as electricity, by their guess</span></div>
+<div class="num"><b>~750</b><span>tokens per second in a fast model mode they mention</span></div>
+<div class="num"><b>~2 weeks</b><span>to build the first version of Orbs</span></div>
+<div class="num"><b>60% → 10%</b><span>share of Linear&#x27;s features the team still uses</span></div>
+<div class="num"><b>~10 minutes</b><span>for Amp&#x27;s deploy pipeline</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in August 2026; price and speed predictions are the hosts&#x27; guesses and may not hold.</li>
+<li>The hosts sell Amp, which sits on the &#x27;buy&#x27; side of their own argument.</li>
+<li>Some names in the transcript were hard to read; only names that came through clearly are used.</li>
+<li>Built from a detailed outline of Amp&#x27;s transcript, not from watching the video.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Built from a detailed outline of Amp&#x27;s transcript. One phrase around Ian Landsman&#x27;s prompt was unclear and is described generally. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-13-s2e3-when-tokens-flow-like-electricity";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

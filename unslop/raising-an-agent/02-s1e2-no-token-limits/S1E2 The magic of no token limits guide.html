@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E2 The magic of no token limits: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 2: where agents fail on architecture, why flat-rate pricing makes worse agents, running several agents in parallel, and seeing the trajectory.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E2 · Quinn Slack and Thorsten Ball · March 13, 2025 · 29:06</p>
+<h1>Agents need your architectural sense, and they only shine when you stop rationing tokens.</h1>
+<p class="lede">One week later. Thorsten finds the agent addictive but sees it go off the rails on cross-cutting changes. The pair argue that cost-cutting is what makes other AI tools feel weak, and start running several agents at once.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=4N814ziAn4o">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-2">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../01-s1e1-the-agent-wakes-up/S1E1%20The%20agent%20wakes%20up%20guide.html">← Previous</a> · <a href="../03-s1e3-paint-by-numbers/S1E3%20Paint%20by%20numbers%20and%20the%20search%20agent%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>This episode is about the mindset you need to work with an agent. The agent is excellent at local changes (one component, one file) and weak where a change needs new APIs across many layers; that is where a human&#x27;s architectural instinct still guides it. Thorsten shows a trick: have the agent write everything it learned into a task.md file, then start a fresh agent to review that and the diff and redo it better. They then make their biggest claim: flat-rate subscriptions push products to save tokens, and saving tokens kills the agent loop. Letting the model retry, undo and explore freely is where the &#x27;magic&#x27; comes from. Finally they start running several agents in parallel tabs, hit the problem of agents sharing one checkout, and urge listeners to judge the trajectory, not today&#x27;s snapshot.</p></div>
+<div class="ideas">
+<div><b>Local yes, architecture no</b>Single-file, self-contained work goes great. New APIs across layers need your guidance.</div>
+<div><b>Restart with what you learned</b>Have the agent write a task.md of what it learned, then let a fresh agent critique and redo the work.</div>
+<div><b>Don&#x27;t ration tokens</b>Products tuned to save tokens break the agent loop. Usage-based pricing allows the retries that make agents good.</div>
+<div><b>Run agents in parallel</b>Several agents at once, each scoped in plain words to one area, soon needing separate workspaces.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Builds on Episode 1&#x27;s &#x27;tools plus feedback&#x27; idea by asking what the human still has to bring (architecture, test sense) and what the business model must allow (unlimited tokens). Parallel agents introduced here become a major theme, ending in Season 2&#x27;s Orbs.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>task.md handoff</dt><dd>A file where an agent writes its learnings so a new agent can pick up with a clean context.</dd>
+<dt>Usage-based pricing</dt><dd>Paying for the tokens you use, rather than a flat monthly fee.</dd>
+<dt>Prompt caching</dt><dd>Reusing the unchanged start of a long prompt so each turn is cheaper and faster.</dd>
+<dt>git worktree</dt><dd>A second checkout of the same repository, so two agents don&#x27;t edit the same files at once.</dd>
+<dt>Puppeteer MCP</dt><dd>A plug-in that lets an agent drive a browser to check what it built.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Where the agent fails</a>
+<a href="#ch2">2. Why cost-cutting kills agents</a>
+<a href="#ch3">3. Many agents at once</a>
+<a href="#ch4">4. See the trajectory</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=69s">≈1:09</a></span>Where the agent fails</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=69s">≈1:09</a></header>
+<h3>Why it is addictive</h3><dl><dt>What they say</dt><dd>Thorsten no longer needs to &#x27;warm up&#x27; before coding. Thorsten writes a wish list into the prompt box and it starts working. Thorsten would rather fix wrong code than face a blank page.</dd><dt>What it means</dt><dd>Agents remove the start-up friction of programming, which is a big part of their pull.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=174s">≈2:54</a><span class=badge>Key point</span></header>
+<h3>Great at local, weak at cross-cutting</h3><dl><dt>What they say</dt><dd>Styling a single Svelte component from screenshots works brilliantly. Adding an editor command that crosses the VS Code API, the extension and the webview went wrong; the agent used a DOM query hack.</dd><dt>What it means</dt><dd>When a change needs new APIs or primitives, the agent needs a human with architectural instinct.</dd>
+<dt>Try this</dt><dd class="act">Before handing over a multi-layer change, sketch where each piece should live.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=296s">≈4:56</a><span class=badge>Key point</span></header>
+<h3>The task.md restart trick</h3><dl><dt>What they say</dt><dd>Thorsten asked the agent to write everything it had learned into task.md. A fresh agent read it plus the git diff, listed seven things it would do differently, and its redo worked.</dd><dt>What it means</dt><dd>A clean context plus written lessons beats pushing a confused agent further.</dd>
+<dt>Try this</dt><dd class="act">When an agent goes off track, ask it to write a handoff note, then start a new thread from that note.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=384s">≈6:24</a></header>
+<h3>The mid-career uncanny valley</h3><dl><dt>What they say</dt><dd>Thorsten wonders why juniors and seniors love AI tools while people in the middle don&#x27;t. Juniors make small local changes; seniors smell bad architecture. Mid-level devs may not yet have that instinct.</dd><dt>What it means</dt><dd>Your value shifts from typing code to judging structure.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=471s">≈7:51</a></header>
+<h3>Tests that test nothing</h3><dl><dt>What they say</dt><dd>Quinn saw the agent mock the very thing it was testing. Thorsten asks the agent which code to comment out to make a test fail; when the test still passed, the agent rewrote the approach.</dd><dt>What it means</dt><dd>You have to check that tests can fail.</dd>
+<dt>Try this</dt><dd class="act">Ask the agent: &#x27;what can I break to prove this test works?&#x27; and try it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=541s">≈9:01</a></header>
+<h3>Should tools do more themselves?</h3><dl><dt>What they say</dt><dd>Quinn asks if the edit tool should automatically check diagnostics, format and verify, or if those should be separate tools the model may call.</dd><dt>What it means</dt><dd>An open design question: bake the human workflow into tools, or trust the model to follow it.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=611s">≈10:11</a></span>Why cost-cutting kills agents</h2><div class="grid">
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=611s">≈10:11</a></header>
+<h3>Sticker shock versus your hourly rate</h3><dl><dt>What they say</dt><dd>Aider charged Thorsten $15 for a silly emoji game. Engineers first wince, then compare it to their hourly pay. Quinn: &#x27;You know what&#x27;s expensive? Software developers.&#x27;</dd><dt>What it means</dt><dd>Agent costs look large until you compare them to people&#x27;s time.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=785s">≈13:05</a><span class=badge>Key point</span></header>
+<h3>The magic of no token limit</h3><dl><dt>What they say</dt><dd>Someone asked why Claude Code feels different. Thorsten&#x27;s answer: it isn&#x27;t built to save tokens. If you return every error and let the model loop freely, it finds another way.</dd><dt>What it means</dt><dd>Flat-rate pricing forces products to cut turns, and that removes the autonomy that makes agents work.</dd>
+<dt>Try this</dt><dd class="act">If a tool limits turns or context to save money, test the same task with a tool that doesn&#x27;t.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=890s">≈14:50</a></header>
+<h3>An env var with a rude name</h3><dl><dt>What they say</dt><dd>The prototype hid prices; to show them you had to set an environment variable with a deliberately insulting name about caring more about cost than building something great.</dd><dt>What it means</dt><dd>A joke, but a real stance: don&#x27;t let cost anxiety steer the product early.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=960s">≈16:00</a></header>
+<h3>Let the model undo its own work</h3><dl><dt>What they say</dt><dd>Instead of building checkpoints to save money, you can ask the model to undo what it did; it remembers its actions well. Like a freelancer you don&#x27;t have to micromanage when cost isn&#x27;t the issue.</dd><dt>What it means</dt><dd>Many features exist only to save tokens. With a generous budget the model covers them.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1047s">≈17:27</a></span>Many agents at once</h2><div class="grid">
+<article class="slide key"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1047s">≈17:27</a><span class=badge>Key point</span></header>
+<h3>Tabs of agents</h3><dl><dt>What they say</dt><dd>Quinn made each tab an agent. Quinn scopes them in plain words, such as &#x27;only work in web/&#x27;, and runs two in parallel. Next questions: how do they share changes, and do they need a supervisor?</dd><dt>What it means</dt><dd>Plain-language scoping beats a UI for picking file paths.</dd>
+<dt>Try this</dt><dd class="act">Try two agents at once on unrelated parts of a repo, each told which folder it owns.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1152s">≈19:12</a></header>
+<h3>35 to 40 threads in a day</h3><dl><dt>What they say</dt><dd>Quinn shares a screenshot of their thread list: about 35 to 40 threads in 24 hours.</dd><dt>What it means</dt><dd>Heavy users run lots of short agent conversations, not one long one.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1222s">≈20:22</a></header>
+<h3>They need separate workspaces</h3><dl><dt>What they say</dt><dd>While one agent ran builds, Thorsten wanted another to fix a small UI bug but they&#x27;d collide on the file system. Thorsten wants git worktrees, long-running tasks, multiple workspaces.</dd><dt>What it means</dt><dd>Parallel agents need isolated environments; this foreshadows Orbs in Season 2.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1292s">≈21:32</a></span>See the trajectory</h2><div class="grid">
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1292s">≈21:32</a></header>
+<h3>The website edit from an email</h3><dl><dt>What they say</dt><dd>Someone emailed that Thorsten&#x27;s site listed an old employer. Thorsten pasted the email into the agent without naming files and it fixed it. The person was unimpressed.</dd><dt>What it means</dt><dd>Look at how far this has come, not whether you could have done it in five seconds.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1361s">≈22:41</a><span class=badge>Key point</span></header>
+<h3>An email-to-website bot in a day</h3><dl><dt>What they say</dt><dd>Thorsten says they could build a bot today that takes an email or annotated screenshot, opens a PR, sends a screenshot and merges on a yes.</dd><dt>What it means</dt><dd>Judge the trajectory, not the snapshot.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1466s">≈24:26</a></header>
+<h3>Why some people don&#x27;t get it</h3><dl><dt>What they say</dt><dd>Some people keep trying new approaches until it works and find that fun; others stop. Thorsten urges everyone to find their own &#x27;aha&#x27; moment, which took them months.</dd><dt>What it means</dt><dd>Using agents well is a skill you build by persisting.</dd>
+<dt>Try this</dt><dd class="act">Pick one real task and keep iterating with the agent until it succeeds, noting what helped.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1588s">≈26:28</a></header>
+<h3>Setup is the real barrier</h3><dl><dt>What they say</dt><dd>To get the good loop today you must make tests runnable, add MCPs like Puppeteer and so on. Quinn wants a colleague to set this up once so it works for everyone.</dd><dt>What it means</dt><dd>An agent is only as good as the feedback loops set up around it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=4N814ziAn4o&t=1676s">≈27:56</a></header>
+<h3>Clone the trained intern</h3><dl><dt>What they say</dt><dd>Thorsten: the company trains one AI &#x27;intern&#x27; that knows the codebase and everyone gets a copy. Quinn adds a code review agent as the safety net.</dd><dt>What it means</dt><dd>Shared setup and shared knowledge are how agents scale across a team.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Sketch the architecture before asking for a cross-cutting change</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Use a task.md handoff when an agent goes off track</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Prove each new test can fail</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Compare agent cost with your hourly cost</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Avoid tools that cap turns to save tokens</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Scope parallel agents to separate folders in plain words</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Give parallel agents separate checkouts (git worktree)</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Set up tests and browser checks once for the whole team</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>$15</b><span>Thorsten&#x27;s bill for a throwaway emoji game in Aider</span></div>
+<div class="num"><b>7</b><span>improvements the fresh agent listed after reading task.md</span></div>
+<div class="num"><b>35–40</b><span>agent threads Quinn ran in 24 hours</span></div>
+<div class="num"><b>10k–50k</b><span>people Quinn guesses are won over by agents every day</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded March 2025; the parallel-agent ideas are early sketches that later became real features.</li>
+<li>Claims about other tools (Claude Code, Aider) are the hosts&#x27; impressions at the time.</li>
+<li>The pricing argument comes from a company that later charged by usage.</li>
+<li>The &#x27;10,000 to 50,000 a day&#x27; figure is a guess, not data.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Transcript wording &#x27;paralyzed&#x27; read as parallelized. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-02-s1e2-no-token-limits";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

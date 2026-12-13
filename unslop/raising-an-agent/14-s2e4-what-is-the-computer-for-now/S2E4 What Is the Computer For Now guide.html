@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E4 What Is the Computer For Now?: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 4, What Is the Computer For Now?: what to hand off to agents with a new model, mini evals and production canaries, Amp&#x27;s outages and reliability, agents in incident response, and the personal computer&#x27;s changing role.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E4 · Quinn Slack and Thorsten Ball (Amp) · September 11, 2026 · 53:18</p>
+<h1>Each new model moves the line of what you can hand off, so keep asking what the agent can do for you, even when things break.</h1>
+<p class="lede">A new model (which the hosts call Astra) has just arrived. Thorsten and Quinn describe how much more they now hand to agents, own up to a run of outages and what caused them, and ask what a personal computer is still for when work lives in Orbs.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=7pstrDQ4xLs">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-04">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../13-s2e3-when-tokens-flow-like-electricity/S2E3%20When%20Tokens%20Flow%20Like%20Electricity%20guide.html">← Previous</a> · <a href="../15-s2e5-stop-boxing-in-your-agent/S2E5%20Stop%20Boxing%20In%20Your%20Agent%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>The episode has three parts. First, hand-off: with the new model Thorsten coordinated work across three Amp projects for two hours without leaving Amp, and agents now watch deploys, email bug reporters, draft customer emails for review and offer credits. Quinn tests agent behaviour with &#x27;mini evals&#x27;, where an agent makes up scenarios to check a system prompt, and Thorsten uses &#x27;production canaries&#x27;, test runs against real data that get rolled back, plus an Orb that spins up three test Orbs to check new tooling. Second, reliability: Amp had 18 to 20 incidents in six weeks as usage and commit rates soared. Thorsten sorts the causes (storage scaling, a cloud zone failure, an autoscaling surprise, broken pushes, a Git upgrade that broke commit signing) and Quinn explains why redundancy is hard when inference, durable execution and sandboxes are all new. They say the answer is better patterns, not slowing down, and that agents can help in incidents once noisy logs are removed. Third, the computer itself: Thorsten lives in Amp full-screen, teammates build tiny Orb tools instead of opening desktop apps, and a seven-year-old builds a Minecraft copy of their town. They close on Amp switching from queued to &#x27;steering&#x27; messages.</p></div>
+<div class="ideas">
+<div><b>Re-ask with every model</b>Each new model resets what you can hand off; keep asking what the agent can do for you.</div>
+<div><b>Test agents with real data</b>Mini evals and production canaries let you check agent behaviour on realistic cases before rollout.</div>
+<div><b>Speed with care, not slowness</b>Outages are answered with patterns and fast customer follow-up, not by freezing changes.</div>
+<div><b>The computer becomes a window</b>With work in cloud boxes, the local machine is mostly a screen, keyboard and microphone.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episodes 12 and 13 covered Orbs and the economics of cheap intelligence. This episode tests that vision against reality: what to hand off with a stronger model, and what happens when a fast-moving system breaks. Episode 15 continues with how to let agents ship, monitor and fix production without boxing them in.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Mini eval</dt><dd>A small, quick test set (often made by an agent) to check that a prompt or agent behaves as intended.</dd>
+<dt>Production canary</dt><dd>A trial run against real production data or traffic that is checked and then rolled back.</dd>
+<dt>Durable execution</dt><dd>Keeping an agent&#x27;s loop running safely even if a laptop closes or a machine dies.</dd>
+<dt>Sandbox</dt><dd>An isolated machine where an agent can run code safely; Orbs are Amp&#x27;s sandboxes.</dd>
+<dt>Incident</dt><dd>An outage or serious fault; teams track them on a public status page.</dd>
+<dt>Steering</dt><dd>Sending a message that the agent reads at its next step, instead of waiting until it finishes.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. A new model resets the hand-off</a>
+<a href="#ch2">2. Agents that close the loop</a>
+<a href="#ch3">3. Testing agent behaviour for real</a>
+<a href="#ch4">4. Owning up to outages</a>
+<a href="#ch5">5. Reliability with agents</a>
+<a href="#ch6">6. What the computer is for now</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=63s">≈1:03</a></span>A new model resets the hand-off</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=63s">≈1:03</a></header>
+<h3>What is the computer for?</h3><dl><dt>What they say</dt><dd>Thorsten opens by asking what a personal computer is for once work moves into Orbs. Quinn says the best tool is one with just what you need that an agent can drive.</dd><dt>What it means</dt><dd>The episode&#x27;s big question, answered at the end.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=223s">≈3:43</a><span class=badge>Key point</span></header>
+<h3>A new model arrives</h3><dl><dt>What they say</dt><dd>Thorsten got access to a new model the hosts call Astra on a Saturday. Quinn says each model resets the hand-off line, so the habit is asking what the agent can do for you.</dd><dt>What it means</dt><dd>Re-test your assumptions whenever a better model lands.</dd>
+<dt>Try this</dt><dd class="act">When a new model comes out, retry a task you gave up handing to an agent last month.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=351s">≈5:51</a></header>
+<h3>Two hours across three projects</h3><dl><dt>What they say</dt><dd>Early one morning the new model coordinated work across three Amp projects for about two hours while Thorsten never left Amp.</dd><dt>What it means</dt><dd>Agents can now hold a multi-part plan over long stretches.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=447s">≈7:27</a></span>Agents that close the loop</h2><div class="grid">
+<article class="slide key"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=447s">≈7:27</a><span class=badge>Key point</span></header>
+<h3>Watching deploys and emailing reporters</h3><dl><dt>What they say</dt><dd>Quinn&#x27;s agents monitor deploys, email people who reported a bug, offer free credits and check logs for other affected users.</dd><dt>What it means</dt><dd>Follow-up work after a fix can be handed off too.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=543s">≈9:03</a></header>
+<h3>Drafts you approve</h3><dl><dt>What they say</dt><dd>An Amp plugin lets the agent draft customer emails; Thorsten reads each one and sends or cancels it.</dd><dt>What it means</dt><dd>Keep a human approval step for anything that reaches customers.</dd>
+<dt>Try this</dt><dd class="act">Let an agent draft replies to bug reporters, but send each one yourself after reading it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=607s">≈10:07</a></header>
+<h3>Behind a feature flag</h3><dl><dt>What they say</dt><dd>Thorsten drafted a memory-warning feature, hid it behind a feature flag and planned to test it on two Orbs that had hit memory limits.</dd><dt>What it means</dt><dd>Flags let agent-built features meet real cases safely.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=671s">≈11:11</a></span>Testing agent behaviour for real</h2><div class="grid">
+<article class="slide key"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=671s">≈11:11</a><span class=badge>Key point</span></header>
+<h3>Mini evals</h3><dl><dt>What they say</dt><dd>When a system prompt misbehaves, Quinn has an agent invent scenarios across modes and models, run them and iterate. Quinn also tries cutting prompt text away.</dd><dt>What it means</dt><dd>Small, generated test sets make prompt changes measurable.</dd>
+<dt>Try this</dt><dd class="act">Ask an agent to write ten test scenarios for your prompt, run them, and remove one instruction to see what changes.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=735s">≈12:15</a></header>
+<h3>Threads hold the intent</h3><dl><dt>What they say</dt><dd>Quinn says Amp&#x27;s threads keep the full reasoning behind code, readable by agents; Thorsten notes the agent finds related threads by itself.</dd><dt>What it means</dt><dd>Saved conversations become context future agents can use.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=831s">≈13:51</a></header>
+<h3>Profiling through CI</h3><dl><dt>What they say</dt><dd>Agents do iOS and macOS performance work through Buildkite pre-flight runs and profiling. Quinn says local setups decay fast and work an agent can&#x27;t reach now feels uncomfortable.</dd><dt>What it means</dt><dd>Put performance checks where agents can run them.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=895s">≈14:55</a></header>
+<h3>Production canaries</h3><dl><dt>What they say</dt><dd>Thorsten tests database changes against production in a way that is rolled back afterwards, like a database transaction that never commits.</dd><dt>What it means</dt><dd>Real data is the best test, as long as changes are undone.</dd>
+<dt>Try this</dt><dd class="act">Have the agent run a risky query or migration against a copy or inside a rolled-back transaction first.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=991s">≈16:31</a></header>
+<h3>An Orb that spawns test Orbs</h3><dl><dt>What they say</dt><dd>An Orb starts three test Orbs, checks whether they used the new tooling, and tunes the parameters. Thorsten calls making a codebase readable to agents the holy grail.</dd><dt>What it means</dt><dd>Agents can run experiments on other agents.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1119s">≈18:39</a></header>
+<h3>Gates slow exploration</h3><dl><dt>What they say</dt><dd>Quinn says agent-driven work needs new team processes; compulsory PR review and other gates slow down exploring. The team is about 20 people and wants to gain the most from agents.</dd><dt>What it means</dt><dd>Old process can cancel out agent speed.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1215s">≈20:15</a></span>Owning up to outages</h2><div class="grid">
+<article class="slide key"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1215s">≈20:15</a><span class=badge>Key point</span></header>
+<h3>Sorry, and not slowing down</h3><dl><dt>What they say</dt><dd>Quinn points to the status page and apologises for recent outages, but says the answer isn&#x27;t to slow down, recalling Slack&#x27;s old &#x27;reliability year&#x27;.</dd><dt>What it means</dt><dd>Reliability is a skill to build while moving fast.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1311s">≈21:51</a></header>
+<h3>18 to 20 incidents in six weeks</h3><dl><dt>What they say</dt><dd>Thorsten counts the incidents during a period of fast growth and sorts them into buckets; upstream providers, including a model-provider outage, were under a third.</dd><dt>What it means</dt><dd>Counting and grouping incidents shows where to invest.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1439s">≈23:59</a></header>
+<h3>Storage, a dead node, a runaway autoscaler</h3><dl><dt>What they say</dt><dd>Storage scaling and compaction caused load outages; a cloud zone failure killed a storage node and forced hours of rebalancing with no data lost; monitoring pods set to a very high priority triggered extra storage nodes, with 20 minutes to recover.</dd><dt>What it means</dt><dd>New infrastructure fails in surprising ways under growth.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1599s">≈26:39</a></header>
+<h3>Shipping faster, breaking more</h3><dl><dt>What they say</dt><dd>Commits tripled from May and June to August. Seven incidents came from broken code, mostly database queries, and a Git upgrade in the Orb image broke commit signing, which Thorsten owns.</dd><dt>What it means</dt><dd>More change means more chances to break things; checks must keep up.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1726s">≈28:46</a></header>
+<h3>Three new pieces at once</h3><dl><dt>What they say</dt><dd>Quinn: Amp rests on inference, durable agent execution and sandboxes, all new and scaling fast. Sandbox providers differ so much that redundancy means a lowest-common-denominator product.</dd><dt>What it means</dt><dd>Easy fixes like &#x27;add a backup provider&#x27; often aren&#x27;t easy.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1854s">≈30:54</a></span>Reliability with agents</h2><div class="grid">
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1854s">≈30:54</a></header>
+<h3>Fast up to the edge</h3><dl><dt>What they say</dt><dd>Thorsten says a leader&#x27;s job is to go as fast as possible up to where things break, sometimes overshooting. Doing nothing is safest; incidents drop over holidays when fewer people push code.</dd><dt>What it means</dt><dd>Zero incidents usually means zero progress.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=1950s">≈32:30</a></header>
+<h3>Customer-first response, run from Orbs</h3><dl><dt>What they say</dt><dd>For each incident they find affected users, update the status page, send apologies and give $10 to $20 credits, all done with agents in Orbs.</dd><dt>What it means</dt><dd>Agents make generous, quick follow-up cheap.</dd>
+<dt>Try this</dt><dd class="act">After an outage, have an agent list affected users and draft a short apology for each.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2110s">≈35:10</a><span class=badge>Key point</span></header>
+<h3>Noisy logs confuse agents</h3><dl><dt>What they say</dt><dd>Agents reading production logs are misled by error logs that need no action, so the team is removing them. The benchmark: an agent should answer &#x27;is the system healthy?&#x27; from the same graphs humans use.</dd><dt>What it means</dt><dd>Clean signals help humans and agents alike.</dd>
+<dt>Try this</dt><dd class="act">Delete or downgrade log lines that report errors nobody needs to act on.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2238s">≈37:18</a></header>
+<h3>Start agent ops before the fire</h3><dl><dt>What they say</dt><dd>Quinn advises giving the agent log access through OIDC on a calm day, having it fix errors and confirm they&#x27;re gone. One shared agent avoids setup sprawl; multi-agent tool setups rarely match a single agent&#x27;s quality.</dd><dt>What it means</dt><dd>Practise agent incident work when nothing is burning.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2398s">≈39:58</a></span>What the computer is for now</h2><div class="grid">
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2398s">≈39:58</a></header>
+<h3>Living in Amp full-screen</h3><dl><dt>What they say</dt><dd>Thorsten handles user email, watches production and rolls out changes from Amp, doing almost nothing locally. Brett built an Orb tool to pick video frames for thumbnails instead of using QuickTime and Figma.</dd><dt>What it means</dt><dd>Small custom tools in the cloud replace desktop apps for narrow jobs.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2558s">≈42:38</a></header>
+<h3>F-keys, iPads and walking</h3><dl><dt>What they say</dt><dd>Quinn uses an iPad Pro and MacBook Pro with F-keys mapped to Amp, Chrome and Slack. Thorsten dictates ideas to their phone while walking and runs Orbs during a garden run.</dd><dt>What it means</dt><dd>The computer becomes a window onto agents.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2686s">≈44:46</a><span class=badge>Key point</span></header>
+<h3>A seven-year-old&#x27;s Minecraft town</h3><dl><dt>What they say</dt><dd>Quinn&#x27;s nephew used the new model to build a Minecraft version of their town from OpenStreetMap and USGS data. The model declined Google and Apple Maps because of their terms and suggested collecting panoramic photos instead.</dd><dt>What it means</dt><dd>Non-programmers, even children, can now build real things.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2814s">≈46:54</a></header>
+<h3>The black-and-white movie moment</h3><dl><dt>What they say</dt><dd>Thorsten once wanted a Vim tattoo; after first using Cursor&#x27;s autocomplete their Vim skills looked like an old black-and-white film. Thorsten wonders if the personal computer will fade the same way.</dd><dt>What it means</dt><dd>Hard-won skills can lose value overnight; stay open.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=7pstrDQ4xLs&t=2942s">≈49:02</a></header>
+<h3>From queue to steer</h3><dl><dt>What they say</dt><dd>Amp&#x27;s default changed from queuing messages until the agent finishes to steering, which slips your message in at the next step. Amp never had a planning mode and aims where things are heading.</dd><dt>What it means</dt><dd>Interacting during the work beats waiting; trust that defaults follow the trend.</dd>
+<dt>Try this</dt><dd class="act">Try sending a correction while the agent is still working instead of waiting for it to finish.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Retry a task you couldn&#x27;t hand off when a new model arrives</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Let agents draft follow-ups that you approve</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Put new agent-built features behind a flag</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Write a small eval set for your agent prompt</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Test risky database changes in a rolled-back run</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Count and group your incidents by cause</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Remove log errors that need no action</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Give agents read-only log access on a calm day</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Send steering messages while the agent works</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~2 hours</b><span>the new model worked across three projects on its own</span></div>
+<div class="num"><b>18–20</b><span>incidents in six weeks</span></div>
+<div class="num"><b>under 1/3</b><span>of incidents caused by upstream providers</span></div>
+<div class="num"><b>3x</b><span>growth in commits from May–June to August</span></div>
+<div class="num"><b>$10–$20</b><span>credits sent to users affected by an outage</span></div>
+<div class="num"><b>20 minutes</b><span>to recover from the autoscaling incident</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in September 2026; &#x27;Astra&#x27; is the name the hosts use for a new model, and the transcript does not make clear exactly what it is.</li>
+<li>Outage numbers and causes are Amp&#x27;s own account; there was no independent check.</li>
+<li>The hosts sell Amp, so the framing of reliability is theirs.</li>
+<li>Built from a detailed outline of Amp&#x27;s transcript, not from watching the video.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Built from detailed outlines of Amp&#x27;s transcript (whole episode plus second half). The new model is named only as the hosts named it. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-14-s2e4-what-is-the-computer-for-now";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

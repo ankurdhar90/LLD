@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E5 Five weeks of agentic coding: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 5: Beyang Liu interviews Quinn Slack and Thorsten Ball in person about five weeks of agentic coding: which predictions held, why curated tools beat huge MCP lists, organising codebases for agents, token costs, feedback loops, how agents shape model training, and what shipped in Amp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E5 · Beyang Liu interviewing Quinn Slack and Thorsten Ball · May 14, 2025 · 1:05:39</p>
+<h1>Five weeks in: the predictions held, and the codebase starts bending toward the agent.</h1>
+<p class="lede">Recorded in person in San Francisco, with Beyang Liu asking the questions. A long, wide-ranging check-in on what they have learned since launch: what makes an agent good, how people are changing the way they code, why feedback loops matter most, and how the agents themselves now influence how models are trained.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=M8kZLuukZgk">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-5">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../04-s1e4-is-code-still-valuable/S1E4%20Is%20code%20still%20valuable%20guide.html">← Previous</a> · <a href="../06-s1e6-claude-4-and-subagents/S1E6%20Claude%204%2C%20subagents%20and%20background%20agents%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Beyang opens by noting five weeks have passed and asks which predictions held. Thorsten says most did: other coding agents are converging on the same recipe of a strong model, unlimited tokens and tool calls. Their &#x27;How to Build an Agent&#x27; post showed an agent fits in about 300 lines, so the &#x27;moat&#x27; is in the details: the system prompt, a small set of well-tuned tools, and not drowning the model in 40 extra MCP tools. They describe Amp as a power drill for people who want it to work, not a one-line website builder. Power users are inventing practices (plan files, one agent per task, supervisor agents running around the clock) and reshaping their codebases, for example splitting a 4,000-line test file. Cost comes up: tokens for every engineer are cheap next to salaries, though big companies roll out in phases. The biggest practical lesson is feedback: Quinn estimates about 90% of failures Quinn sees are the agent not running the build, and noisy warnings distract it. The second half turns to models. Models prefer the tools they were trained on, agent products feed future training data, and Claude 3.7 Sonnet pursues work more eagerly than 3.5 did. They finish with what shipped (a CLI, thread sharing), why they refuse a model picker, and what comes next: remote agents, deterministic hooks and agents that talk to each other.</p></div>
+<div class="ideas">
+<div><b>The recipe is public</b>An agent is a model, tools and a loop; quality comes from careful prompts and a small, tuned tool set.</div>
+<div><b>Fewer tools, better agent</b>Every tool you add makes the prompt longer and choices fuzzier; 40 MCP tools can hurt more than help.</div>
+<div><b>Make the build visible</b>Most failures come from an agent that never ran the build or tests, or drowned in noisy output.</div>
+<div><b>Agents shape models</b>Models favour the tools they were trained with, and today&#x27;s agent usage becomes tomorrow&#x27;s training data.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episodes 1 to 4 were Quinn and Thorsten alone; here Beyang Liu interviews them after Amp&#x27;s early-access launch and checks earlier predictions. The tool-curation and feedback ideas from Episodes 1 and 3 get concrete numbers, and the remote and parallel agents sketched here lead to Episode 6&#x27;s background agents and the model-mixing Oracle in Episode 7.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>MCP server</dt><dd>A plug-in that offers an agent extra tools through the Model Context Protocol; each tool&#x27;s description is added to the prompt.</dd>
+<dt>System prompt</dt><dd>The hidden instructions an agent sends the model on every turn, shaping how bold it is and which tools it picks.</dd>
+<dt>Agent file</dt><dd>A project notes file (agent.md, later AGENTS.md) telling the agent how to build, test and behave in this repo.</dd>
+<dt>Supervisor agent</dt><dd>An agent that watches and directs other agents running tasks in parallel.</dd>
+<dt>Diff format</dt><dd>The way a model writes a code change (whole file, search-and-replace, unified diff); models do best with formats they were trained on.</dd>
+<dt>Deterministic hook</dt><dd>A fixed rule in the program, not the prompt, that stops or corrects the agent when it does a known wrong thing.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Which predictions held</a>
+<a href="#ch2">2. Who it is for and what people do with it</a>
+<a href="#ch3">3. The codebase bends to the agent</a>
+<a href="#ch4">4. What tokens cost and who gets them</a>
+<a href="#ch5">5. Feedback loops, again</a>
+<a href="#ch6">6. How agents and models shape each other</a>
+<a href="#ch7">7. What shipped and what&#x27;s next</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=118s">≈1:58</a></span>Which predictions held</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=118s">≈1:58</a></header>
+<h3>Everyone is converging</h3><dl><dt>What they say</dt><dd>Thorsten says most predictions held: other coding agents are moving to the same recipe of unconstrained tokens and tool calls with Claude 3.7 Sonnet.</dd><dt>What it means</dt><dd>The basic design of a coding agent is settling down across products.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=236s">≈3:56</a></header>
+<h3>The emperor has no clothes</h3><dl><dt>What they say</dt><dd>Their &#x27;How to Build an Agent&#x27; post shows a coding agent in about 300 lines, yet people still ask what Amp&#x27;s moat is.</dd><dt>What it means</dt><dd>The hard part is not the loop but many small decisions around it.</dd>
+<dt>Try this</dt><dd class="act">Read a minimal agent example and build one; it makes every agent product easier to judge.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=354s">≈5:54</a></header>
+<h3>One try is a hand of blackjack</h3><dl><dt>What they say</dt><dd>Quinn says people judge Amp from a single try against Cursor, Windsurf or Claude Code, and the result is partly luck. Quinn mentions a viral repo claiming to show leaked system prompts.</dd><dt>What it means</dt><dd>One run tells you little; agents vary from attempt to attempt.</dd>
+<dt>Try this</dt><dd class="act">Compare agents on several real tasks from your own work, not one demo prompt.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=472s">≈7:52</a><span class=badge>Key point</span></header>
+<h3>The prompt and a curated tool set</h3><dl><dt>What they say</dt><dd>Thorsten says the model matters most, but the system prompt sets how aggressive it is and which tools it picks. Quinn saw the GitHub MCP server&#x27;s write tools confuse the agent into pushing to main; that server alone adds about 40 tools.</dd><dt>What it means</dt><dd>Every extra tool lengthens the prompt and blurs choices. A short, tuned list beats a long one.</dd>
+<dt>Try this</dt><dd class="act">Audit the MCP servers you have turned on and disable tools you do not use.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=669s">≈11:09</a></span>Who it is for and what people do with it</h2><div class="grid">
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=669s">≈11:09</a></header>
+<h3>A power drill, not a website wizard</h3><dl><dt>What they say</dt><dd>Amp aims at people who want it to work well, and champions spread it inside large companies. Thorsten calls it a power drill, not a &#x27;build me a wedding website&#x27; tool; a friend found AI made their tedious busywork visible.</dd><dt>What it means</dt><dd>It is a tool for working engineers who will learn to use it, not a magic button.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=827s">≈13:47</a></header>
+<h3>Mind-reading and clarifying questions</h3><dl><dt>What they say</dt><dd>They tested having the agent ask clarifying questions; users disliked it. Thorsten frames the agent as a skilled senior engineer who is new to your codebase.</dd><dt>What it means</dt><dd>Users want the agent to make a sensible guess and act, then be corrected.</dd>
+<dt>Try this</dt><dd class="act">Give the agent the context a new senior hire would need rather than waiting for it to ask.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=984s">≈16:24</a></header>
+<h3>Practices evolve: plans, splits, supervisors</h3><dl><dt>What they say</dt><dd>Beyang traces a path from writing prompts, to feedback loops like dev servers, to plan files and one agent per task, to supervisor agents. Thread sharing spreads these patterns between users.</dd><dt>What it means</dt><dd>How people use agents is changing fast and learning from others&#x27; threads speeds it up.</dd>
+<dt>Try this</dt><dd class="act">Try writing a short plan file first and have the agent work through it step by step.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1102s">≈18:22</a></header>
+<h3>Agents around the clock</h3><dl><dt>What they say</dt><dd>Geoff Huntley streams four or more agents running nonstop to about 500 viewers, with a supervisor Geoff built. Indigo runs agents in parallel and hand-writes only the high-signal parts.</dd><dt>What it means</dt><dd>Some power users already treat agents as a team they manage.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1221s">≈20:21</a></span>The codebase bends to the agent</h2><div class="grid">
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1221s">≈20:21</a><span class=badge>Key point</span></header>
+<h3>Split the giant files</h3><dl><dt>What they say</dt><dd>Thorsten suggests organising code so agents work well, for example splitting a 4,000-line test file. Quinn says Amp will not optimise for 9,000-line files and rejects also reading claude.md as confusing.</dd><dt>What it means</dt><dd>Code that is easy for a new person to navigate is also easier for an agent.</dd>
+<dt>Try this</dt><dd class="act">Break up your largest file into smaller, well-named ones and see if agent results improve.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1378s">≈22:58</a></header>
+<h3>Vim and Emacs users switch</h3><dl><dt>What they say</dt><dd>Several long-time Vim users moved to VS Code plus Amp. Keegan built an Emacs MCP server, and the agent found an email using Elisp. Thorsten calls it a return to the Unix philosophy of small tools working together.</dd><dt>What it means</dt><dd>Habits people held for decades shift when the agent makes the editor matter less.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1575s">≈26:15</a></header>
+<h3>Keep the editor surface small</h3><dl><dt>What they say</dt><dd>Plans: make VS Code first-class, build a strong CLI plus web and remote access, and support JetBrains only through thin shims.</dd><dt>What it means</dt><dd>The less the agent depends on one editor, the easier it is to run it anywhere.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1772s">≈29:32</a></span>What tokens cost and who gets them</h2><div class="grid">
+<article class="slide key"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1772s">≈29:32</a><span class=badge>Key point</span></header>
+<h3>Give every engineer the agent</h3><dl><dt>What they say</dt><dd>A customer with 20,000 to 40,000 engineers asks whether all of them should get full agents. Thorsten says yes; a user spending about $70 of tokens on a weekend project is small next to a salary. Beyang compares it to asking whether developers may use a compiler.</dd><dt>What it means</dt><dd>Measured against people&#x27;s time, agent tokens are cheap.</dd>
+<dt>Try this</dt><dd class="act">Track a week of your own agent spend next to the hours it saved.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=1969s">≈32:49</a></header>
+<h3>Phased rollouts and hiring</h3><dl><dt>What they say</dt><dd>Quinn expects big companies to roll out in phases, since a 10 to 20% cost increase is hard to absorb. Quinn argues the real effect on jobs is less future hiring rather than cuts.</dd><dt>What it means</dt><dd>Cost and budgeting, not capability, set the pace in large organisations.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2166s">≈36:06</a></span>Feedback loops, again</h2><div class="grid">
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2166s">≈36:06</a></header>
+<h3>No one writes 500 lines blind</h3><dl><dt>What they say</dt><dd>Thorsten says a human asked to write 500 lines without a compiler would get them wrong too. Thorsten recommends type systems, language-server diagnostics and an agent file listing tests, and describes the agent testing a Space Invaders game in a browser with Playwright.</dd><dt>What it means</dt><dd>Give the agent the same checks a person relies on, including a way to try the running app.</dd>
+<dt>Try this</dt><dd class="act">Add your build and test commands to the agent file, and give it a browser tool for UI work.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2363s">≈39:23</a><span class=badge>Key point</span></header>
+<h3>90% of failures: the build never ran</h3><dl><dt>What they say</dt><dd>Quinn estimates about 90% of failing cases Quinn sees are the agent not running the build. Granular commands (build one package, run one test) fix many of them.</dd><dt>What it means</dt><dd>When &#x27;AI doesn&#x27;t work&#x27;, check first whether it could see its own errors.</dd>
+<dt>Try this</dt><dd class="act">Give the agent fast, narrow commands to build and test only the part it changed.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2481s">≈41:21</a></header>
+<h3>Noisy output distracts</h3><dl><dt>What they say</dt><dd>Verbose build warnings hurt agents as they hurt new juniors, since everything in context gets attention. In their monorepo, an error that looked unrelated was really a missing pnpm install, and the agent flagged it correctly.</dd><dt>What it means</dt><dd>Clean, actionable output helps everyone; telling relevant from irrelevant errors still needs judgement.</dd>
+<dt>Try this</dt><dd class="act">Silence or fix long-standing warnings so real errors stand out.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2639s">≈43:59</a></span>How agents and models shape each other</h2><div class="grid">
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2639s">≈43:59</a></header>
+<h3>Agents steer the next models</h3><dl><dt>What they say</dt><dd>Beyang argues the most-used coding agents shape training data and so the next generation of models. Thorsten suggests training on codebases organised for agents.</dd><dt>What it means</dt><dd>Product usage and model training now form a loop.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2757s">≈45:57</a><span class=badge>Key point</span></header>
+<h3>Models prefer their own tools</h3><dl><dt>What they say</dt><dd>Models favour tools like the ones they were trained with, such as edit-file, and Gemini is reluctant to run shell commands. Paul Gauthier of Aider found models do differently with different diff formats. Quinn wants labs to publish which tools they trained on.</dd><dt>What it means</dt><dd>Matching your tools to what the model knows can matter as much as prompt wording.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2875s">≈47:55</a></header>
+<h3>Follow the model&#x27;s grain</h3><dl><dt>What they say</dt><dd>Claude 3.5 Sonnet followed rules closely; 3.7 Sonnet tends to do more than asked. Models must balance chatbot and agent habits.</dd><dt>What it means</dt><dd>Each model has a personality; good agents are tuned to it rather than fighting it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=2993s">≈49:53</a></header>
+<h3>Ask a question, get an edit</h3><dl><dt>What they say</dt><dd>Users were upset when a question led to file edits, yet in Quinn&#x27;s informal poll about 70% said they would edit files for the same prompt. Thorsten finds direct commands work better than polite phrasing.</dd><dt>What it means</dt><dd>Be explicit: say &#x27;only explain&#x27; if you do not want changes.</dd>
+<dt>Try this</dt><dd class="act">Start questions with &#x27;Don&#x27;t change anything yet&#x27; when you only want an answer.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=3151s">≈52:31</a></span>What shipped and what&#x27;s next</h2><div class="grid">
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=3151s">≈52:31</a></header>
+<h3>A CLI, and saying no</h3><dl><dt>What they say</dt><dd>Oscar built a CLI with file mentions; users like command-enter to submit. The team declines many requests and avoids a rich-text editor. Thorsten compares the product&#x27;s scaffolding to a cast that comes off as the model heals.</dd><dt>What it means</dt><dd>Features that prop up today&#x27;s models should be easy to remove later.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=3308s">≈55:08</a></header>
+<h3>Plan first, then build</h3><dl><dt>What they say</dt><dd>Thread sharing was a surprise hit. Beyang learned from a pairing session that having the agent write a plan first kept it on track and made its work easier to audit.</dd><dt>What it means</dt><dd>A visible plan makes agent work reviewable.</dd>
+<dt>Try this</dt><dd class="act">Ask the agent for a plan, approve it, then let it implement.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=3466s">≈57:46</a></header>
+<h3>Quirks and the model picker</h3><dl><dt>What they say</dt><dd>Claude 3.7 keeps leaving comments when it removes code. Gemini Pro seems smarter but more contemplative and dumps whole files into its replies. They still refuse a model selector; Beyang suggests choosing agents, not models, like a Ford engine in a BMW.</dd><dt>What it means</dt><dd>Each model needs its own tuning, so the agent, not the raw model, is what you pick.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=3702s">≈1:01:42</a></header>
+<h3>Agents from the touchline</h3><dl><dt>What they say</dt><dd>Quinn wants to start tasks remotely during their kids&#x27; soccer games; a colleague queued tasks before a weekend trip. Beyang compares partial automation to self-driving cars, and Quinn warns code review will become the bottleneck.</dd><dt>What it means</dt><dd>Running agents away from your desk is next, and review is the new limit.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=M8kZLuukZgk&t=3820s">≈1:03:40</a></header>
+<h3>Hooks and the roadmap</h3><dl><dt>What they say</dt><dd>Quinn proposes hooks that interrupt the model if it writes Svelte 4 code in a Svelte 5 project. The roadmap: a rock-solid UI, task lists, agent-to-agent communication and supervisors. The team runs with no issue tracker and no fixed plans.</dd><dt>What it means</dt><dd>Small deterministic guardrails plus feedback beat long lists of rules in the prompt.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Compare agents on several real tasks, not one demo</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Turn off MCP tools you do not need</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Put build and test commands in the agent file</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Give the agent narrow, fast build and test commands</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Clean up noisy warnings in your build output</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Split very large files into smaller ones</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Say &#x27;don&#x27;t change anything&#x27; when you only want an explanation</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Have the agent write a plan before it implements</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Track token spend against time saved</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~300</b><span>lines of code in their minimal agent example</span></div>
+<div class="num"><b>~40</b><span>tools added by the GitHub MCP server alone</span></div>
+<div class="num"><b>~90%</b><span>of failures Quinn sees come from the agent not running the build</span></div>
+<div class="num"><b>~$70</b><span>of tokens a user spent on a weekend project</span></div>
+<div class="num"><b>20,000–40,000</b><span>engineers at one customer asking about rollout</span></div>
+<div class="num"><b>~70%</b><span>of poll respondents who would edit files when asked a question</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in May 2025 on Claude 3.7 Sonnet and an early Gemini Pro; models and prices have moved on a lot.</li>
+<li>Percentages and costs are the hosts&#x27; estimates and an informal Twitter poll, not measured data.</li>
+<li>Hosts and interviewer all work on Amp, the product discussed.</li>
+<li>Positions in the second half come from a separate outline and may be slightly off.</li>
+<li>Comments about other tools (Cursor, Windsurf, Claude Code, Gemini) are the hosts&#x27; impressions at the time.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Interviewer is Beyang Liu. &#x27;Geoff Huntley&#x27; kept as given in the transcript; Indigo, Keegan and Oscar are first names only. Paul Gauthier is the creator of Aider. The transcript repeats its opening exchange as a teaser. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-05-s1e5-five-weeks-of-agents";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

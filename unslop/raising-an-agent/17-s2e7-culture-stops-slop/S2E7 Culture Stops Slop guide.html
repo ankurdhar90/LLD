@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E7 Culture Stops Slop: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 7, Culture Stops Slop: Quinn Slack and Thorsten Ball answer reactions to The Company of the Future, explain building self-hosted Orbs and macOS Satellites without RFCs, why culture rather than mandatory code review keeps slop off main, removing features, focus, unit tests, and the hidden costs of review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E7 · Quinn Slack and Thorsten Ball (Amp) · October 30, 2026 · 1:00:26</p>
+<h1>You don&#x27;t stop bad code with mandatory review; you stop it with a culture where people own what they ship.</h1>
+<p class="lede">A follow-up to the previous episode, which got a lot of reactions, from teams dropping pull requests to sceptics asking how this could ever work. Thorsten and Quinn answer with two fresh launches and a long talk about quality.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=tEse6n4hEJQ">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-07">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../16-s2e6-the-company-of-the-future/S2E6%20The%20Company%20of%20the%20Future%20guide.html">← Previous</a> · <a href="../18-s2e8-features-are-meaningless-now/S2E8%20Features%20Are%20Meaningless%20Now%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>After S2E6, some teams went all in and others pushed back: security teams that require pull requests, users who want Amp to meet them where they are. The hosts answer with two case studies. Self-hosted Orbs were designed in one Slack thread, a diagram and a launch post, shaped by a customer whose security team blocked inbound connections, and shipped within a week with no RFC (a formal design proposal). macOS Satellites came from a hallway idea: instead of running whole agents on scarce, slow Macs, give the agent a Mac on the side when it needs one; Hamish had a prototype in half a day. On quality, they argue slop is kept off main by culture and incentives: engineers are the public face of what they ship, see feedback directly and fix it fast. They talk about focus, removing features, trusting demos over unit tests, and the unseen cost of slow review.</p></div>
+<div class="ideas">
+<div><b>The launch post is the design doc</b>Instead of an RFC, write the news post early, share it with design partners and let it drive the build.</div>
+<div><b>Small is an asset</b>One team with fluid ownership can make big architecture calls in a thread; separate departments would make the product worse.</div>
+<div><b>Culture beats gatekeeping</b>What a team values, promotes and fires for keeps quality up better than mandatory review with passive-aggressive comments.</div>
+<div><b>Remove before you hire</b>Drop low-value work first; hiring does not fix unclear priorities.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>This directly answers reactions to S2E6&#x27;s account of how the 21-person team works. Both launches build on the Orbs from S2E1 and S2E2, and the stance against mandatory review continues S2E5. S2E8 follows with Spaces and Boxes and the claim that features themselves are losing meaning.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>RFC</dt><dd>Request for comments: a written design proposal circulated for approval before building.</dd>
+<dt>Self-hosted Orbs</dt><dd>Running Amp&#x27;s agent machines on the customer&#x27;s own infrastructure through a small adapter they write.</dd>
+<dt>macOS Satellite</dt><dd>A Mac the agent can spin up on the side when a task needs one, instead of running the whole agent on a Mac.</dd>
+<dt>Slop</dt><dd>Low-quality, unreviewed code or content, often produced quickly by AI.</dd>
+<dt>Two-pizza team</dt><dd>Amazon&#x27;s idea that a team should be small enough to feed with two pizzas, about 5 to 8 people.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Reactions to the last episode</a>
+<a href="#ch2">2. Building self-hosted Orbs without an RFC</a>
+<a href="#ch3">3. Small on purpose</a>
+<a href="#ch4">4. macOS Satellites</a>
+<a href="#ch5">5. What keeps slop off main</a>
+<a href="#ch6">6. Focus, priorities and removing things</a>
+<a href="#ch7">7. Trust, tests and hidden costs</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=108s">≈1:48</a></span>Reactions to the last episode</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=108s">≈1:48</a></header>
+<h3>Excitement and pushback</h3><dl><dt>What they say</dt><dd>Some teams stopped doing pull requests after the last episode. Others had security teams that require them, and some users asked Amp to meet people where they are.</dd><dt>What it means</dt><dd>The way of working in S2E6 landed as both an inspiration and a provocation.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=217s">≈3:37</a><span class=badge>Key point</span></header>
+<h3>Meeting people where they are means falling behind</h3><dl><dt>What they say</dt><dd>Thorsten and Quinn argue that in 2026, staying where people are is falling behind. Quinn promises to walk the frontier together with customers instead.</dd><dt>What it means</dt><dd>Their bet is to lead customers forward rather than slow the product to match old habits.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=362s">≈6:02</a></span>Building self-hosted Orbs without an RFC</h2><div class="grid">
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=362s">≈6:02</a></header>
+<h3>One team, fluid ownership</h3><dl><dt>What they say</dt><dd>Thorsten contrasts big architecture changes at multi-team companies, with RFCs and buy-in, with Amp&#x27;s single team. Thorsten sketched the interface (spawn, pause, delete) and Hitesh owned it.</dd><dt>What it means</dt><dd>With one team, a big design decision does not need a formal approval process.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=543s">≈9:03</a></header>
+<h3>A customer that blocked inbound connections</h3><dl><dt>What they say</dt><dd>Karl, Jesse and Alex flew to a customer whose security team blocked inbound connections. The decision was made in one Slack thread with a screenshot of a diagram.</dd><dt>What it means</dt><dd>Real customer constraints, seen on site, drove the design rather than a document.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=688s">≈11:28</a><span class=badge>Key point</span></header>
+<h3>The launch post as design doc</h3><dl><dt>What they say</dt><dd>The team built a prototype and used the launch post as the design document. Other customers gave feedback on the docs and news post as design partners, and the final design shipped the following week.</dd><dt>What it means</dt><dd>Writing for users early tests the design with the people who will use it.</dd>
+<dt>Try this</dt><dd class="act">Share a draft announcement of your next feature with two real users before building it fully.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=906s">≈15:06</a></header>
+<h3>A small contract, customers write the rest</h3><dl><dt>What they say</dt><dd>Customers own the last 20% of setup instead of getting white-glove installation. They write small adapter programs against a contract; Andrew from Amp Labs reportedly wrote one in a single shot from the docs.</dd><dt>What it means</dt><dd>A tiny, clear interface lets customers&#x27; own agents do the integration work.</dd>
+<dt>Try this</dt><dd class="act">When you offer an integration, define a minimal contract and good docs and let users&#x27; agents fill in the rest.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1124s">≈18:44</a></span>Small on purpose</h2><div class="grid">
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1124s">≈18:44</a></header>
+<h3>Only 21 people</h3><dl><dt>What they say</dt><dd>Quinn says separate sales, marketing, product and finance teams would make the product worse, and calls the small size an asset. Thorsten compares it to Amazon&#x27;s two-pizza teams.</dd><dt>What it means</dt><dd>They see headcount as a cost to coordination, not a sign of strength.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1305s">≈21:45</a></header>
+<h3>Energy and fun</h3><dl><dt>What they say</dt><dd>Thorsten&#x27;s stalled project regained energy after a simple rename. The team turns down drudge work such as building a Jira integration.</dd><dt>What it means</dt><dd>Energy is a resource worth managing; projects that drain it tend to stall.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1414s">≈23:34</a></header>
+<h3>An Android app on a Friday</h3><dl><dt>What they say</dt><dd>Quinn had an agent build an Android app on a Friday without team sign-off, shared it as an APK at a hidden link, iterated on feedback, then bought a Samsung tablet once it worked and gave testers free credits.</dd><dt>What it means</dt><dd>Agents make side bets cheap enough to try before asking anyone.</dd>
+<dt>Try this</dt><dd class="act">Try a small side project with an agent and share it quietly with a few users first.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1595s">≈26:35</a></span>macOS Satellites</h2><div class="grid">
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1595s">≈26:35</a></header>
+<h3>The Mac problem</h3><dl><dt>What they say</dt><dd>Customers wanted iOS and macOS builds. Macs in the cloud are scarce and expensive, Docker runs slowly on them, and a partner, Namespace, helps source machines. Early testers of macOS Orbs needed the Mac only about 35 to 40% of agent time.</dd><dt>What it means</dt><dd>Running the whole agent on a Mac wastes an expensive machine most of the time.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1740s">≈29:00</a><span class=badge>Key point</span></header>
+<h3>A sidecar Mac in half a day</h3><dl><dt>What they say</dt><dd>Jesse proposed giving the agent a Mac on the side, at a table in San Francisco. Hamish had a prototype in about half a day: a tool that spins up a Mac, tested behind a flag with beta customers. Hamish&#x27;s news post stood in for an RFC, and Thorsten never looked at the code.</dd><dt>What it means</dt><dd>A good idea from conversation can become a working prototype the same day.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1849s">≈30:49</a></header>
+<h3>Easy to change because nothing was promised</h3><dl><dt>What they say</dt><dd>Quinn says the design stayed easy to change because nothing was planned or promised in advance; the team stood up like prairie dogs to talk when needed. Thorsten calls it agile in practice: small pieces, in customers&#x27; hands, then iterate.</dd><dt>What it means</dt><dd>Not committing early keeps architecture cheap to change.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=1994s">≈33:14</a></header>
+<h3>Agents change how you ship</h3><dl><dt>What they say</dt><dd>Feature flags, separate builds and branch merges used to be chores. Thorsten traces the agent&#x27;s path from text editor to local dev environment to Orbs, now covering the whole development cycle in one thread. To a founder with sensitive data, Thorsten suggests asking what tooling they would build if they could build anything: better reverts, shadow copies, shipping 50 times a day.</dd><dt>What it means</dt><dd>The agent can also build the safety tools that make fast shipping possible.</dd>
+<dt>Try this</dt><dd class="act">List the shipping chores you avoid (flags, reverts, test environments) and ask an agent to build one.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2175s">≈36:15</a></span>What keeps slop off main</h2><div class="grid">
+<article class="slide key"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2175s">≈36:15</a><span class=badge>Key point</span></header>
+<h3>Culture, not hiring</h3><dl><dt>What they say</dt><dd>Asked how they avoid slop on main, Quinn says it isn&#x27;t about hiring only people who never write slop. It&#x27;s incentives: skin in the game, public ownership, and maintaining what you ship.</dd><dt>What it means</dt><dd>People who must live with their code and face its users write better code.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2284s">≈38:04</a></header>
+<h3>Values, feedback and news posts</h3><dl><dt>What they say</dt><dd>Thorsten defines culture as what a company values, promotes and fires for. Feedback channels give fast signal and Thorsten reviews every news post. Mandatory review plus passive-aggressive comments is not the fix.</dd><dt>What it means</dt><dd>Review the thing users see (the announcement, the behaviour) rather than gatekeeping every diff.</dd>
+<dt>Try this</dt><dd class="act">Replace one mandatory review step with a short public demo or announcement review.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2501s">≈41:41</a></header>
+<h3>Engineers as ambassadors</h3><dl><dt>What they say</dt><dd>Hitesh, who comes from machine learning, shipped self-hosted Orbs and then personal self-hosted Orbs the next day after talking directly to customers. Quinn says adopting a customer means fixing their problems, sometimes within 15 to 30 minutes.</dd><dt>What it means</dt><dd>Without product managers in between, engineers stay connected to outcomes.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2683s">≈44:43</a></span>Focus, priorities and removing things</h2><div class="grid">
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2683s">≈44:43</a></header>
+<h3>Small fixes versus big bets</h3><dl><dt>What they say</dt><dd>Quinn admits the pull toward energising customer fixes over the big bets the team neglects. The team has not hired since January; Quinn uses a container-ship image: throw low-value cargo overboard before hiring for important work.</dd><dt>What it means</dt><dd>Hiring does not fix priorities that were never set.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=2900s">≈48:20</a></header>
+<h3>What did you get done this week?</h3><dl><dt>What they say</dt><dd>Agents make juggling many tasks tempting. People spend less time doomscrolling Hacker News and X and more in agents. Thorsten reframes the test as what you got done this week to move the company forward.</dd><dt>What it means</dt><dd>More parallel work is not the same as more progress.</dd>
+<dt>Try this</dt><dd class="act">End each week by writing down what you shipped that mattered, not how many threads you ran.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3045s">≈50:45</a></header>
+<h3>Agents are good at removal</h3><dl><dt>What they say</dt><dd>Quinn lists what agents do well: zero to one, one to many, removing code, backwards compatibility, migrations. They do badly at convincing cross-functional groups. When people disagree, Amp asks the author or kills the feature; removing Thorsten&#x27;s diff-based sidebar felt like a weight lifted.</dd><dt>What it means</dt><dd>Deleting features is now cheap, so keep the product lean.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3154s">≈52:34</a></header>
+<h3>Slow industries</h3><dl><dt>What they say</dt><dd>Critics say a heart-monitor or healthcare company can&#x27;t work this way. Thorsten cites a bank engineer on a two-week release cycle and suggests building a realistic mockup and sharing a Portal link with a trader for feedback.</dd><dt>What it means</dt><dd>Even if releases are slow, feedback on prototypes can be fast.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3190s">≈53:10</a></span>Trust, tests and hidden costs</h2><div class="grid">
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3190s">≈53:10</a></header>
+<h3>Are they just selling?</h3><dl><dt>What they say</dt><dd>To the charge that they are financially motivated, Thorsten says the move to Amp came from a belief that AI would change software, a belief that started with Sourcegraph&#x27;s AI work. Quinn compares it to marrying for love.</dd><dt>What it means</dt><dd>They acknowledge the bias and argue the belief came first.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3299s">≈54:59</a></header>
+<h3>Demos over unit tests</h3><dl><dt>What they say</dt><dd>Thorsten no longer reads the product&#x27;s unit tests and trusts interfaces, diagrams and demos, except for compiler-like work. Quinn built a virtual executor that fakes bash commands so threads needn&#x27;t wait for Orbs, and judged it by coverage and speedup, never reviewing the tests the agent wrote.</dd><dt>What it means</dt><dd>Judge work by measurable outcomes you understand, not by test code you won&#x27;t read.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3372s">≈56:12</a></header>
+<h3>A GitLab integration in 45 minutes</h3><dl><dt>What they say</dt><dd>For a customer, an agent ran about 45 minutes on an exe.dev machine, installed a GitLab instance and produced videos and screenshots of merge requests. Thorsten checked file names and the running instance instead of tests.</dd><dt>What it means</dt><dd>Ask the agent to set up a realistic environment and show you the feature working in it.</dd>
+<dt>Try this</dt><dd class="act">Have an agent stand up a throwaway instance of the service you integrate with and record a demo.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3444s">≈57:24</a></header>
+<h3>Migrations and risk</h3><dl><dt>What they say</dt><dd>Undoing changes, even migrations, is easier now. Quinn describes a linter that makes the agent check query plans against production before risky schema changes. Not using agents isn&#x27;t an option, since competitors move at agent speed.</dd><dt>What it means</dt><dd>Put automatic guard rails on the truly risky operations instead of slowing everything down.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=tEse6n4hEJQ&t=3553s">≈59:13</a><span class=badge>Key point</span></header>
+<h3>The unseen cost of review</h3><dl><dt>What they say</dt><dd>Niko&#x27;s function made 15 unneeded requests, cut to three to five with the agent&#x27;s help, and Thorsten once took down production by dropping a column. Quinn cites Bastiat&#x27;s seen and unseen: review&#x27;s hidden cost is lost speed. They close on tokens: you&#x27;re graded on output, not token use.</dd><dt>What it means</dt><dd>Mistakes happen either way; slow review has costs you don&#x27;t see.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Write a launch post early and share it with design partners</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Define a minimal integration contract and let customers&#x27; agents do the rest</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Try an agent-built side project before asking for sign-off</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Give agents scarce resources only when they need them</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Make engineers the public owners of what they ship</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Review announcements and demos rather than every diff</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Remove low-value work before deciding to hire</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Ask agents to remove unused features and code</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Add a guard rail for risky migrations, such as query-plan checks</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~1 week</b><span>from customer visit to final self-hosted Orbs design</span></div>
+<div class="num"><b>~½ day</b><span>for Hamish&#x27;s first macOS sidecar prototype</span></div>
+<div class="num"><b>35–40%</b><span>of agent time early testers actually needed a Mac</span></div>
+<div class="num"><b>15–30 min</b><span>to fix some customer problems</span></div>
+<div class="num"><b>~45 min</b><span>for an agent to build and demo a GitLab integration</span></div>
+<div class="num"><b>15 → 3–5</b><span>unneeded requests cut from one function</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in October 2026; Orbs, Satellites and pricing may have changed since.</li>
+<li>The hosts run and sell Amp and openly answer the charge that they are financially motivated.</li>
+<li>Their approach assumes a small, trusted team; regulated industries may not be able to copy it directly.</li>
+<li>Customer names and outcomes are the hosts&#x27; accounts and were not checked.</li>
+<li>Built from Amp&#x27;s published transcript as an outline; segment positions are estimates.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. The transcript uses &#x27;Morbs&#x27; for macOS Orbs and &#x27;Satellites&#x27; for the sidecar Macs. &#x27;Niko&#x27; is given without a full name. Several lines are fragmentary in the transcript. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-17-s2e7-culture-stops-slop";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

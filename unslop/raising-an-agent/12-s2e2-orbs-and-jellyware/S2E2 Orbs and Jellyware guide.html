@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E2 Orbs and Jellyware: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 2, Orbs and Jellyware: isolated cloud Orbs for parallel agents, exhaustive verification with recorded demos, production as a feedback loop, multiplayer threads, dictation, and jellyware.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E2 · Quinn Slack and Thorsten Ball (Amp) · August 11, 2026 · 55:18</p>
+<h1>Put each agent in its own disposable box, make it prove its work, and let production be its feedback loop.</h1>
+<p class="lede">Recorded in person in Munich while the whole Amp team worked together for a week. Quinn and Thorsten explain how the team moved onto Orbs, why agents should prove correctness with artifacts, and a new word for the software they now make: jellyware.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=FfCCEZ00RFw">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-02">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../11-s2e1-the-local-dev-env-is-dead/S2E1%20The%20Local%20Dev%20Env%20is%20Dead%20guide.html">← Previous</a> · <a href="../13-s2e3-when-tokens-flow-like-electricity/S2E3%20When%20Tokens%20Flow%20Like%20Electricity%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Orbs are Amp&#x27;s isolated cloud machines: every thread gets its own, so agents never fight over ports or databases, can install anything, and keep working when your laptop is shut. The team adopted them naturally, helped by a usage leaderboard and by Orbs getting faster and more stable. Quinn&#x27;s main theme is proof: an agent has no reputation, so it should hand back evidence such as recorded demos, frame-by-frame animation checks and tests across a matrix of versions and platforms. A long story about locking down file attachments shows agents doing careful, phased production changes, watching warning logs for hours before enforcing a rule. They argue agents should be shared and multiplayer, that humans now review for risk and invariants rather than every line, and that foundations still need care. Thorsten closes with &#x27;jellyware&#x27;, software softer than software: high quality, nearly all AI-written, and changed by asking rather than through settings screens. Cheap fixes also mean teams should fix bugs right away instead of keeping backlogs.</p></div>
+<div class="ideas">
+<div><b>One box per thread</b>Each agent gets its own disposable machine, so parallel work never collides and setup friction drops to almost nothing.</div>
+<div><b>Make the agent prove it</b>Agents carry no reputation, so ask for evidence: demo videos, frame checks, test matrices.</div>
+<div><b>Production is the feedback loop</b>With limited read-only access, agents can ship in phases and watch real logs before tightening a rule.</div>
+<div><b>Jellyware</b>Soft, malleable software that stays high quality: you change it by asking, and bugs are cheap to fix.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 11 declared the local dev environment dead and rebuilt Amp around remote agents. This episode shows what that looks like day to day inside Orbs and takes the S1 idea of feedback loops (Episode 1) all the way into production. The jellyware and &#x27;cheap intelligence&#x27; themes continue straight into Episode 13.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Orb</dt><dd>Amp&#x27;s isolated cloud machine; each agent thread runs in its own and can sleep at no cost.</dd>
+<dt>Portal</dt><dd>A way to view a running app or page inside an Orb, for example to click through a UI the agent built.</dd>
+<dt>Puck</dt><dd>Amp&#x27;s meta-agent, which can set up and coordinate other agents and tools.</dd>
+<dt>Multiplayer thread</dt><dd>An agent conversation several teammates can join, watch and steer.</dd>
+<dt>OIDC</dt><dd>A standard login protocol; here used to give agents short-lived, limited cloud credentials instead of long-lived keys.</dd>
+<dt>Jellyware</dt><dd>Thorsten&#x27;s word for software softer than software: high quality, AI-built, changed by asking.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Munich, and what shipped</a>
+<a href="#ch2">2. How the team moved onto Orbs</a>
+<a href="#ch3">3. Disposable machines change behaviour</a>
+<a href="#ch4">4. Proof, not trust</a>
+<a href="#ch5">5. Production as the feedback loop</a>
+<a href="#ch6">6. Sharing, reviewing and foundations</a>
+<a href="#ch7">7. Voice, jellyware and bugs</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=66s">≈1:06</a></span>Munich, and what shipped</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=66s">≈1:06</a></header>
+<h3>Recorded together in Munich</h3><dl><dt>What they say</dt><dd>The whole Amp team spent a week working in Munich. Thorsten jokes that the local dev environment is dead but local meetups are not.</dd><dt>What it means</dt><dd>Season 2 is about remote agents, yet the team still values meeting in person.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=165s">≈2:45</a></header>
+<h3>A long list of launches</h3><dl><dt>What they say</dt><dd>Since the last episode Amp shipped subscriptions, agent-to-agent messages, the Puck meta-agent, Portals, multiplayer threads, Slack, secrets, automations, schedules and webhooks.</dd><dt>What it means</dt><dd>The pieces of a remote, always-on agent platform are now in place; the rest of the episode is about how they get used.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=265s">≈4:25</a></header>
+<h3>Why local dev stopped making sense</h3><dl><dt>What they say</dt><dd>Portals plus isolated Orbs end fights over ports and databases. One thread asking another for a screenshot would fail if that work lived on a closed laptop.</dd><dt>What it means</dt><dd>Once agents talk to each other, they need machines that are always reachable.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=398s">≈6:38</a></span>How the team moved onto Orbs</h2><div class="grid">
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=398s">≈6:38</a></header>
+<h3>Twenty opinionated co-founders</h3><dl><dt>What they say</dt><dd>Some teammates (Nicolay, Tim, Camden) resisted Orbs at first. Nobody mandated them; adoption was left to happen on its own.</dd><dt>What it means</dt><dd>Let a better tool win on merit rather than forcing it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=530s">≈8:50</a></header>
+<h3>The Orb leaderboard</h3><dl><dt>What they say</dt><dd>Thorsten had an agent in an Orb query the production database for internal Orb use and reran it daily as a friendly nudge. Tim Lucas topped it while Quinn was on vacation.</dd><dt>What it means</dt><dd>A small visible metric can shift habits without rules.</dd>
+<dt>Try this</dt><dd class="act">Track how often your team actually uses a new tool and share the numbers lightly.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=630s">≈10:30</a></header>
+<h3>What tipped adoption</h3><dl><dt>What they say</dt><dd>OIDC support, Portals, and faster, steadier Orbs won people over. Some teammates wiped their machines and never set up dotfiles or an editor again.</dd><dt>What it means</dt><dd>Speed and reliability, not features, are what make people switch.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=729s">≈12:09</a><span class=badge>Key point</span></header>
+<h3>Ops work from inside a box</h3><dl><dt>What they say</dt><dd>Camden runs ops through agents in Orbs with deliberately limited, read-only cloud access to logs and BigQuery. Quinn calls this safer than a laptop with emergency admin keys.</dd><dt>What it means</dt><dd>Narrow, short-lived permissions for agents can be safer than what humans usually hold.</dd>
+<dt>Try this</dt><dd class="act">Give your agent read-only access to logs rather than pasting logs in by hand, and keep the scope tight.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=829s">≈13:49</a></span>Disposable machines change behaviour</h2><div class="grid">
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=829s">≈13:49</a></header>
+<h3>Just an apt-get away</h3><dl><dt>What they say</dt><dd>Each thread gets a fresh Orb, so agents install whatever they need. Quinn had an agent test a matrix of Node and Bun versions.</dd><dt>What it means</dt><dd>When environments are throwaway, agents can try things that would be risky on your own machine.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=962s">≈16:02</a></header>
+<h3>Low friction means more threads</h3><dl><dt>What they say</dt><dd>Lewis noted people start more Orbs because it costs nothing to begin. Several local checkouts now feel &#x27;dirty&#x27;, and idle Orbs sleep for free.</dd><dt>What it means</dt><dd>It is less about running many things at once and more about starting a new task with zero setup.</dd>
+<dt>Try this</dt><dd class="act">Start each new task in a fresh, isolated environment instead of reusing a messy working copy.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1061s">≈17:41</a></span>Proof, not trust</h2><div class="grid">
+<article class="slide key"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1061s">≈17:41</a><span class=badge>Key point</span></header>
+<h3>Agents can&#x27;t post a bond</h3><dl><dt>What they say</dt><dd>Quinn&#x27;s thought experiment: a human contractor has a reputation to lose; an agent does not. So Quinn wants the agent to hand over full proof through artifacts Quinn can inspect.</dd><dt>What it means</dt><dd>Shift from trusting the agent to checking its evidence.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1194s">≈19:54</a></header>
+<h3>Demos and test matrices</h3><dl><dt>What they say</dt><dd>Agents record demo videos (a 7-second jitter can expose a bug hidden by hours of work), write user-facing notes from them, and test across CLI versions, platforms, web, SDK, runners and account types.</dd><dt>What it means</dt><dd>Exhaustive checks that bored humans skip are cheap for agents.</dd>
+<dt>Try this</dt><dd class="act">Ask your agent to record a short screen video of the feature working and attach it to the change.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1393s">≈23:13</a></header>
+<h3>The agent that doesn&#x27;t get annoyed</h3><dl><dt>What they say</dt><dd>After pasting errors back three times, Thorsten gave an agent a short-lived API token and told it to test end to end itself. It just kept going, and their trust grew with repeat use.</dd><dt>What it means</dt><dd>Hand the agent the means to test, not just the error messages.</dd>
+<dt>Try this</dt><dd class="act">Give the agent a short-lived test credential so it can run the real end-to-end flow.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1659s">≈27:39</a></span>Production as the feedback loop</h2><div class="grid">
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1659s">≈27:39</a></header>
+<h3>Amp is now a distributed system</h3><dl><dt>What they say</dt><dd>With agents running in the cloud and laptops closing mid-task, old and new versions run side by side. Changes roll out in phases, warnings first.</dd><dt>What it means</dt><dd>Backwards compatibility becomes a daily concern.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1725s">≈28:45</a><span class=badge>Key point</span></header>
+<h3>Locking down attachments</h3><dl><dt>What they say</dt><dd>Attachments moved from unguessable links to logged-in access, but some nine-month-old files lacked metadata. The agent first only logged what it would reject, then grouped the gaps over six hours of logs.</dd><dt>What it means</dt><dd>Start with a &#x27;tracer bullet&#x27; that warns before it blocks.</dd>
+<dt>Try this</dt><dd class="act">Before enforcing a new rule in production, ship it as warn-only and have the agent summarise what would break.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=1824s">≈30:24</a></header>
+<h3>Turning the vise from Mexico City</h3><dl><dt>What they say</dt><dd>Quinn ran this while travelling from Mexico City to Munich, made the thread multiplayer so teammates could step in, then had the agent enforce the rule step by step.</dd><dt>What it means</dt><dd>Work that used to occupy a developer full-time can be steered in short check-ins.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2057s">≈34:17</a></span>Sharing, reviewing and foundations</h2><div class="grid">
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2057s">≈34:17</a></header>
+<h3>Agents should be multiplayer</h3><dl><dt>What they say</dt><dd>Quinn argues that when a team shares one agent, people can jump into threads, nudge them, build on them and spot conflicts. Most tools treat agents as single-player.</dd><dt>What it means</dt><dd>Software is a team sport, so agent work should be visible and joinable.</dd>
+<dt>Try this</dt><dd class="act">Share a live agent thread with a teammate and let them steer it for a step.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2189s">≈36:29</a></header>
+<h3>Ten versions, pick one</h3><dl><dt>What they say</dt><dd>Brett, a design engineer, gives the agent screenshots and existing components, asks for 10 HTML variations, runs them in a Portal and picks the best.</dd><dt>What it means</dt><dd>Cheap generation turns design into choosing among options.</dd>
+<dt>Try this</dt><dd class="act">Ask for several variations of a UI piece and compare them side by side.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2322s">≈38:42</a><span class=badge>Key point</span></header>
+<h3>Checking an animation frame by frame</h3><dl><dt>What they say</dt><dd>Agents record 120 fps video in a virtual screen and inspect every frame. That finally fixed a sidebar animation Quinn had failed to get right four months earlier.</dd><dt>What it means</dt><dd>Visual bugs can be made measurable for an agent.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2422s">≈40:22</a></header>
+<h3>Between hand-written and vibe-coded</h3><dl><dt>What they say</dt><dd>Thorsten places Amp between classic reviewed development and vibe coding: nearly all AI-written, but held to a high quality bar.</dd><dt>What it means</dt><dd>AI-written does not have to mean low quality.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2654s">≈44:14</a><span class=badge>Key point</span></header>
+<h3>Reviewing for risk, not lines</h3><dl><dt>What they say</dt><dd>Quinn accepts about two-thirds of agent output and scans for red flags like overcomplication. Thorsten removed a CLI subcommand the agent added during a refactor, judging from the file list alone.</dd><dt>What it means</dt><dd>Review means judging risk, blast radius and invariants, not reading every line.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2820s">≈47:00</a></header>
+<h3>Foundations first</h3><dl><dt>What they say</dt><dd>Commits have roughly tripled. Thorsten spent about two months alone cleaning the core; early UI experiments were thrown out as &#x27;slop on slop&#x27;. Invariants live in AGENTS.md.</dd><dt>What it means</dt><dd>Get the core right by hand and document its rules; the edges need less scrutiny.</dd>
+<dt>Try this</dt><dd class="act">Write your codebase&#x27;s key rules (invariants) into AGENTS.md so the agent follows them.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2953s">≈49:13</a></span>Voice, jellyware and bugs</h2><div class="grid">
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=2953s">≈49:13</a></header>
+<h3>Talking to the agent</h3><dl><dt>What they say</dt><dd>Quinn moved from Superwhisper to Amp&#x27;s own dictation, which learns words from the thread. Voice is now 85 to 95% of their input, using a DJI Mic 3. Thorsten&#x27;s rule: ask where the agent will get the information it needs.</dd><dt>What it means</dt><dd>Speaking is faster for sharing intent, and agents recover from rambling. Vague asks like &#x27;fix the database&#x27; still fail.</dd>
+<dt>Try this</dt><dd class="act">Try dictating your next prompt, and check it says where the needed information lives.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=3052s">≈50:52</a><span class=badge>Key point</span></header>
+<h3>Jellyware: softer than software</h3><dl><dt>What they say</dt><dd>Thorsten photographed a school festival menu and had Amp build an ordering app. Rather than use its admin forms, Thorsten just asked the agent for changes.</dd><dt>What it means</dt><dd>Some software is now best changed by asking, not by settings screens.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=3118s">≈51:58</a></header>
+<h3>Raise your risk tolerance</h3><dl><dt>What they say</dt><dd>Quinn says people tolerate bugs in products they love, citing slow but stable expense tools. If fixes take a tenth of the time, teams can take more risks.</dd><dt>What it means</dt><dd>Cheap fixes change the cost-benefit of moving fast.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=3185s">≈53:05</a></header>
+<h3>Delete the backlog</h3><dl><dt>What they say</dt><dd>Amp fixes bugs immediately, follows up with reporters, and uses agents to find affected users and issue credits. Thorsten suggests deleting backlogs and starting an agent per reported bug; slop means no taste, not AI.</dd><dt>What it means</dt><dd>Fast fixing builds trust; culture decides quality.</dd>
+<dt>Try this</dt><dd class="act">Pick three small bugs from your backlog and start one agent on each today.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">26</span><a class="t" href="https://www.youtube.com/watch?v=FfCCEZ00RFw&t=3284s">≈54:44</a></header>
+<h3>Automations without YAML</h3><dl><dt>What they say</dt><dd>Automations are simple polling loops, like checking an inbox every 10 minutes or 500 errors every 30. Webhooks give an Orb a reachable URL. A macOS and iOS app is coming.</dd><dt>What it means</dt><dd>Recurring agent jobs can be set up by asking, not by writing config files.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Run each new task in a fresh, isolated environment</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Give agents narrow, read-only, short-lived credentials</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Ask the agent for proof: a demo video or test results</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Let the agent test across versions and platforms</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Ship risky production changes as warn-only first</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Share or co-steer an agent thread with a teammate</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Review agent work for risk and invariants</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Write your invariants into AGENTS.md</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Try dictating prompts that say where information lives</span></label></li>
+<li><label><input type="checkbox" id="c9"><span>Start an agent on a backlog bug instead of filing it away</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~3x</b><span>increase in the team&#x27;s commit rate</span></div>
+<div class="num"><b>6 hours</b><span>of warning logs the agent reviewed before enforcing the attachment rule</span></div>
+<div class="num"><b>120 fps</b><span>video the agent inspects frame by frame</span></div>
+<div class="num"><b>85–95%</b><span>of Quinn&#x27;s input now dictated by voice</span></div>
+<div class="num"><b>~2/3</b><span>of agent output Quinn accepts as-is</span></div>
+<div class="num"><b>$20/month</b><span>entry point Quinn mentions for subscriptions</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in August 2026; Amp&#x27;s features, model choices and prices change quickly.</li>
+<li>The hosts run and sell Amp, so their enthusiasm for Orbs is not neutral.</li>
+<li>Some product names mentioned in passing (such as &#x27;Neo&#x27; and &#x27;May&#x27;) are not explained in the transcript, so they are left out here.</li>
+<li>This guide is built from Amp&#x27;s transcript via a detailed outline; positions are estimates.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Built from a detailed outline of Amp&#x27;s transcript. One subscription partner name was garbled in the transcript and is omitted. Tim Lucas and Tim Culverhouse are two different teammates. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-12-s2e2-orbs-and-jellyware";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

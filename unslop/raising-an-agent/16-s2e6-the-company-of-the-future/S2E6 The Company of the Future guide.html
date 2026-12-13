@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E6 The Company of the Future: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 6, The Company of the Future: Quinn Slack and Thorsten Ball on how the 21-person Amp team works without managers or fixed teams, the weekly meeting and writing rhythm, news posts before shipping, feedback channels, agent-driven code review, 90 deploys a day, read-only production access for Orbs, and plugins that let the agent run company chores.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E6 · Quinn Slack and Thorsten Ball (Amp) · October 20, 2026 · 1:10:50</p>
+<h1>Twenty-one people, no managers and no fixed teams: a small crew with agents can run like a much bigger company.</h1>
+<p class="lede">Recorded in San Francisco after the team&#x27;s week in New York. Listeners kept asking how Amp ships so much, so Thorsten and Quinn skip the features and walk through how the team actually works from week to week.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=deiLxNZH_DM">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-06">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../15-s2e5-stop-boxing-in-your-agent/S2E5%20Stop%20Boxing%20In%20Your%20Agent%20guide.html">← Previous</a> · <a href="../17-s2e7-culture-stops-slop/S2E7%20Culture%20Stops%20Slop%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Amp is run by 21 people and, by Quinn&#x27;s account, earns revenue comparable to competitors with 30 to 50 times the staff. There are no departments, executives or fixed teams; anyone can work on anything, and work goes to whoever has the energy for it. Coordination happens through writing: Thorsten&#x27;s Sunday post on priorities, one Monday meeting where everyone silently writes ambitious weekly goals, news posts drafted before a feature ships, and public channels for work in progress, praise and complaints. Code review means asking the agent for proof that a change works, not reading every line. Changes land straight on main, about 90 times a day, behind feature flags, with logs added first. Agents get read-only access to production logs and data, and plugins let them send customer emails, flip flags and investigate incidents. Their pitch: more companies will look like this, and growing headcount from 20 to 200 is the wrong reflex.</p></div>
+<div class="ideas">
+<div><b>Ownership without territory</b>No one owns an area, so anyone can fix anything; but whoever ships a change talks to users and fixes what breaks.</div>
+<div><b>Writing replaces management</b>A weekly priorities post, a shared goals doc and news posts written before shipping keep everyone aligned without managers.</div>
+<div><b>Proof over code reading</b>Ask the agent to demonstrate a change works end to end (screenshots, test matrix) before you read any code.</div>
+<div><b>Agents run the chores</b>With plugins and read-only production access, the agent sends emails, flips flags, triages bugs and digs into outages.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Season 2 so far argued for parallel agents in Orbs (S2E1, S2E2), cheap tokens (S2E3) and agents that ship, monitor and fix production with code review out of the way (S2E5). This episode shows the company those ideas produce. S2E7 answers the reactions it got, and S2E9 explains how this team spun out of Sourcegraph.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Orb</dt><dd>Amp&#x27;s isolated cloud machine where an agent works, so many agents can run in parallel.</dd>
+<dt>FDE</dt><dd>Forward-deployed engineer: an engineer who works closely with a specific customer on site.</dd>
+<dt>Feature flag</dt><dd>A switch that turns a feature on for chosen users (a workspace, 10% of users) without a new deploy.</dd>
+<dt>Trunk-based development</dt><dd>Everyone merges small changes straight into the main branch many times a day instead of using long-lived branches.</dd>
+<dt>OIDC and PAM</dt><dd>Ways to give a machine short-lived, limited credentials; here, read-only production access that expires.</dd>
+<dt>AGENTS.md</dt><dd>A file in the repo that tells agents how the code is organised and how to work in it.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Why everyone asks how Amp works</a>
+<a href="#ch2">2. One meeting a week and a lot of writing</a>
+<a href="#ch3">3. Work goes where the energy is</a>
+<a href="#ch4">4. Making work visible without managers</a>
+<a href="#ch5">5. When things break, and why there are no goals</a>
+<a href="#ch6">6. Reviewing and shipping code</a>
+<a href="#ch7">7. Agents run the company&#x27;s chores</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=42s">≈0:42</a></span>Why everyone asks how Amp works</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=42s">≈0:42</a></header>
+<h3>A company of the future</h3><dl><dt>What they say</dt><dd>Quinn calls Amp one of the big coding agents, built by 21 people, with revenue Quinn compares to rivals that have 30 to 50 times the staff.</dd><dt>What it means</dt><dd>The claim is that agents change how a company is organised, not just how code is written.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=212s">≈3:32</a><span class=badge>Key point</span></header>
+<h3>Twenty-one people and no hiring plan</h3><dl><dt>What they say</dt><dd>The last hire, Hamish, joined in February. Apart from forward-deployed engineers, they plan no more hiring. Thorsten says listeners care more about how they ship than what.</dd><dt>What it means</dt><dd>Small headcount is a deliberate choice, not a stage to grow out of.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=425s">≈7:05</a></span>One meeting a week and a lot of writing</h2><div class="grid">
+<article class="slide key"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=425s">≈7:05</a><span class=badge>Key point</span></header>
+<h3>No departments, no executives</h3><dl><dt>What they say</dt><dd>Quinn describes no departments, no fixed teams and no executives. Everyone can do everything, and trust and ownership come without anyone guarding a territory.</dd><dt>What it means</dt><dd>Without org boundaries, nobody waits for another team to agree before fixing something.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=552s">≈9:12</a></header>
+<h3>The Sunday post and weekly numbers</h3><dl><dt>What they say</dt><dd>Thorsten writes a Sunday post on priorities and lessons, about 25 in the past year. Alex shares weekly metrics.</dd><dt>What it means</dt><dd>A short, regular written update does much of what layers of managers used to do.</dd>
+<dt>Try this</dt><dd class="act">Try a weekly one-page note of priorities and lessons for your team.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=765s">≈12:45</a></header>
+<h3>The Monday meeting and silent writing</h3><dl><dt>What they say</dt><dd>One hour-long Monday meeting runs in the European morning and again 8 to 9 hours later for San Francisco. Thorsten pre-fills notes from posts, Slack and stuck work. Cameras are on, silence means move on, and in a silent writing period everyone drafts ambitious weekly goals in a shared Google Doc, then reads headlines aloud while Thorsten asks when each ships and whether there will be a news post.</dd><dt>What it means</dt><dd>Writing goals down in public, with a ship date, creates accountability without a manager.</dd>
+<dt>Try this</dt><dd class="act">Run a ten-minute silent writing slot where each person writes what they will ship this week.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1062s">≈17:42</a></span>Work goes where the energy is</h2><div class="grid">
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1062s">≈17:42</a></header>
+<h3>Do what gives you energy</h3><dl><dt>What they say</dt><dd>Hitesh and Nicolay handle model releases and evals, Camden infrastructure, Tim Lucas and Brett design, Dario workspaces and model routing. Nicolay proposed a button to reset usage limits for top-tier subscribers and asked for input, not permission.</dd><dt>What it means</dt><dd>People drift to what they are good at and enjoy; asking for input instead of permission keeps things moving.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1275s">≈21:15</a></header>
+<h3>A one-week spike became a product</h3><dl><dt>What they say</dt><dd>Hamish spent an unplanned week trying native iOS and macOS apps. They became real products. Shared taste (no one would add emojis to the interface) means such surprises are rarely bad.</dd><dt>What it means</dt><dd>Unplanned experiments are cheap with agents, as long as the team shares a sense of what good looks like.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1402s">≈23:22</a></header>
+<h3>Who wants to help with what?</h3><dl><dt>What they say</dt><dd>On a visit to a New York bank, a team member gave an unscheduled talk. Karl asked who wanted to help with what, and everyone raised a hand.</dd><dt>What it means</dt><dd>When ownership is shared, people volunteer instead of waiting to be assigned.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1487s">≈24:47</a></span>Making work visible without managers</h2><div class="grid">
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1487s">≈24:47</a><span class=badge>Key point</span></header>
+<h3>Why the old playbook fails</h3><dl><dt>What they say</dt><dd>In a traditional company, engineers and product managers must coordinate to reach customers. The 2016 playbook was to triple headcount, but growing from 20 to 200 in 18 months does not work. Quarterly delivery calendars and Jira point estimates are a lossy way to make a company legible.</dd><dt>What it means</dt><dd>Much process exists so leaders can see what is happening. If the work is visible anyway, you need less of it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1657s">≈27:37</a></header>
+<h3>Channels, news posts and flags</h3><dl><dt>What they say</dt><dd>A work-in-progress channel shows what people are doing and a shipped channel announces releases. News posts are written before shipping as a design check, like writing the README first. Feature flags are managed through the agent: turn one on for a workspace, 10% of users or named people, and see who toggled it.</dd><dt>What it means</dt><dd>Writing the announcement first forces you to explain the feature simply; if you can&#x27;t, the design may be wrong.</dd>
+<dt>Try this</dt><dd class="act">Before your next feature, write the release note first and see if it reads well.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=1912s">≈31:52</a></header>
+<h3>Orb good, orb bad</h3><dl><dt>What they say</dt><dd>Two channels collect positive and negative feedback. Thorsten checks the good one each morning; the bad one is a cold shower. Direct criticism is the culture.</dd><dt>What it means</dt><dd>Blunt, fast feedback replaces formal review cycles.</dd>
+<dt>Try this</dt><dd class="act">Set up a channel for praise and one for complaints, and read both daily.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2040s">≈34:00</a></header>
+<h3>Everyone sees the customer</h3><dl><dt>What they say</dt><dd>Everyone sees bug-report channels, shared Slack, X and email. Camden found major pain points with Claude Code SDK subscriptions this way. Nicolay took over bug triage, and a table tracks bugs fixed per person.</dd><dt>What it means</dt><dd>In big companies people see a small slice of feedback; here everyone has the whole picture.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2210s">≈36:50</a></span>When things break, and why there are no goals</h2><div class="grid">
+<article class="slide key"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2210s">≈36:50</a><span class=badge>Key point</span></header>
+<h3>Fixing bad shipments overnight</h3><dl><dt>What they say</dt><dd>Amp threads record the intent behind each change, so whoever is awake can roll back or fix it. Camden put a band-aid on a database performance problem overnight, and Thorsten started the proper fix in a shared thread. Quinn contrasts this with pull requests whose AI-written descriptions hide whether a change was a whim or critical.</dd><dt>What it means</dt><dd>The conversation with the agent is a better record of why a change was made than a commit message.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2422s">≈40:22</a></header>
+<h3>No quarterly or annual goals</h3><dl><dt>What they say</dt><dd>There are no quarterly or annual goals. One company goal was set below current revenue, half as a joke, because someone said they needed one. Revenue and funnel dashboards, token use and Orb hours per customer are what they watch.</dd><dt>What it means</dt><dd>Quinn argues leadership goals create lossy alignment and hurt confidence when they change, though a sales team would still need quarterly structure.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2507s">≈41:47</a></header>
+<h3>Big pivots instead</h3><dl><dt>What they say</dt><dd>They ripped out tab completion and the VS Code extension and moved to cloud agents on Orbs, a call they made in February.</dd><dt>What it means</dt><dd>Without fixed goals, the team can drop whole product lines when the frontier moves.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2635s">≈43:55</a></span>Reviewing and shipping code</h2><div class="grid">
+<article class="slide key"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2635s">≈43:55</a><span class=badge>Key point</span></header>
+<h3>Ask the agent for proof first</h3><dl><dt>What they say</dt><dd>Thorsten&#x27;s code review starts by asking the agent for irrefutable proof that a change works end to end: a test matrix or screenshots, for example tmux output for a new &#x27;amp whoami&#x27; command. Thorsten reads code closely only for hot paths such as tool-call streaming. Sticking with one agent builds trust in its proofs.</dd><dt>What it means</dt><dd>Reviewing evidence of behaviour is faster than reading every line, and catches more real problems.</dd>
+<dt>Try this</dt><dd class="act">Before reviewing an agent&#x27;s change, ask it to show you it works end to end with output or screenshots.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2847s">≈47:27</a></header>
+<h3>Of course you&#x27;re stuck</h3><dl><dt>What they say</dt><dd>Tagged into a thread, Camden told Thorsten to rethink an approach, then took over and shipped it. On a stuck project, a model told Thorsten that of course the work was stuck and proposed five shippable steps. Architecture lives in AGENTS.md and docs in the repo; Thorsten reviews them with the agent and rarely writes product requirement documents.</dd><dt>What it means</dt><dd>Agents can break big tangled work into small steps you can ship one at a time.</dd>
+<dt>Try this</dt><dd class="act">When a project stalls, ask the agent to split it into five small steps that can each ship.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=2975s">≈49:35</a></header>
+<h3>Ninety deploys a day</h3><dl><dt>What they say</dt><dd>Pushes to main deploy automatically when CI is green: about 90 deploys a day for the website, CLI releases every two hours, 7.7 minutes on average from merge to all users. No human review is required. New work ships logging first, is watched for an hour or a day, then goes behind flags with multi-step database migrations.</dd><dt>What it means</dt><dd>Many tiny, watched changes are safer than one big risky one.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=3102s">≈51:42</a></header>
+<h3>Read-only production for agents</h3><dl><dt>What they say</dt><dd>Orbs get read-only production logs via OIDC, time-limited PAM grants for more, and a read-only BigQuery copy of part of the database. Encrypted data stays out of reach. Laptops, by contrast, once held write access.</dd><dt>What it means</dt><dd>Giving agents narrow, expiring, read-only access can be safer than what humans had before.</dd>
+<dt>Try this</dt><dd class="act">List what production data your agent needs to debug, and grant only read-only, expiring access to that.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=3272s">≈54:32</a></span>Agents run the company&#x27;s chores</h2><div class="grid">
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=3272s">≈54:32</a></header>
+<h3>Small changes behind flags</h3><dl><dt>What they say</dt><dd>Experimental flags in Amp&#x27;s settings reached 500 to 1,000 users; the team saw who turned them on and off and emailed them for feedback with free credits. Thorsten prefers dead code behind a flag to a 4,000-line Friday pull request, and Quinn ties trunk-based work to how John Carmack and John Romero worked at id Software.</dd><dt>What it means</dt><dd>Continuous integration means integrating into main constantly, not just running CI.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=3400s">≈56:40</a></header>
+<h3>Plugins give the agent hands</h3><dl><dt>What they say</dt><dd>Amp plugins let the agent send user emails, fetch user status, grant flags, fetch bug reports, cut releases via a GitHub Action and check Buildkite. Thorsten says an agent can write one from API docs in minutes. A Slack bug-report button starts a thread that reads diagnostics, proposes a fix and drafts an email offering $10 in credit for a human to edit.</dd><dt>What it means</dt><dd>Wrap your internal tools as agent tools and the agent can close the loop from bug to customer reply.</dd>
+<dt>Try this</dt><dd class="act">Pick one repetitive admin task and give your agent a small tool to do it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=3570s">≈59:30</a></header>
+<h3>Incidents and cheap chores</h3><dl><dt>What they say</dt><dd>Dario&#x27;s plugin lets the agent query Grafana, logs and Kubernetes. During outages in August they used it to find affected users and email them $100 credits. Jobs that used to be unreasonable, like tracking credits the way a CRM would, are now cheap, so they avoid buying separate support and accounting tools.</dd><dt>What it means</dt><dd>Tedious internal tooling used to be skipped; with agents it is worth building.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=3825s">≈1:03:45</a></header>
+<h3>Fish in an overcrowded pond</h3><dl><dt>What they say</dt><dd>Quinn compares crowded, overlapping teams to fish in an overfed pond. Sourcegraph peaked around 300 people; Thorsten joined at 19. Splitting Amp out let each company stay the right size.</dd><dt>What it means</dt><dd>Past a certain size, people spend more effort bumping into each other than shipping.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=deiLxNZH_DM&t=4080s">≈1:08:00</a></header>
+<h3>Advice if you work somewhere big</h3><dl><dt>What they say</dt><dd>Kill the gossip channel, speak up, and leave if the CEO isn&#x27;t improving things. They tell a possibly apocryphal story of Navy mechanics who must sign off on the jets they fix. Thorsten promises more practical videos, such as how they deploy.</dd><dt>What it means</dt><dd>Ownership with real skin in the game is the core of the model, whatever your company size.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Write a short weekly priorities note for your team</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Run a silent goal-writing slot in your weekly meeting</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Write the news post before you ship a feature</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Create public channels for work in progress, praise and complaints</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Ask the agent for end-to-end proof before reading its code</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Ship logging first and watch before switching on a feature</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Keep architecture notes in AGENTS.md and docs in the repo</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Give agents read-only, expiring access to production logs</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Wrap one internal admin task as an agent tool</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>21</b><span>people on the Amp team</span></div>
+<div class="num"><b>30–50×</b><span>the staff of competitors Quinn says have similar revenue</span></div>
+<div class="num"><b>~90</b><span>deploys a day to ampcode.com</span></div>
+<div class="num"><b>7.7 min</b><span>average from merge to live for all users</span></div>
+<div class="num"><b>~25</b><span>Sunday priority posts in the past year</span></div>
+<div class="num"><b>$100</b><span>credits emailed to users hit by the August outages</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in October 2026; tools, models and the team itself will have moved on.</li>
+<li>Revenue comparisons and team metrics are the hosts&#x27; own claims, not checked.</li>
+<li>The hosts run and sell Amp, and this episode doubles as a pitch for their way of working.</li>
+<li>This setup relies on a small, senior, self-selected team; Quinn concedes a sales team would still need quarterly structure.</li>
+<li>Built from Amp&#x27;s published transcript as an outline; segment positions are estimates.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Team size is given as 21 and once as 20. The Slack bug button is transcribed as &#x27;I&#x27;m feeling pucky&#x27;; &#x27;Puck&#x27; seems to be a name tied to Amp&#x27;s agent, not confirmed. The Navy story is told as possibly apocryphal. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-16-s2e6-the-company-of-the-future";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

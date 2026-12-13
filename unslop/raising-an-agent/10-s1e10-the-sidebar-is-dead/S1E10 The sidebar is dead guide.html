@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1E10 The sidebar is dead: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 1 episode 10: Quinn Slack and Thorsten Ball on Amp&#x27;s Smart, Rush and Deep modes, skills, optimising codebases for agents over humans, why the Amp editor extension will self-destruct, and how fast the AI market now moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S1E10 · Quinn Slack and Thorsten Ball · February 5, 2026 · 55:51</p>
+<h1>When an agent can work for 45 minutes alone, you don&#x27;t need it sitting in your editor.</h1>
+<p class="lede">Deep mode has shipped, and it changes how the team works: long, well-scoped tasks that run on their own. Quinn and Thorsten explain why that makes the chat sidebar in your editor obsolete, announce that Amp&#x27;s editor extension will self-destruct, and describe a market that reinvents itself every few weeks.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=4rx36wc9ugw">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/episode-10">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../09-s1e9-the-assistant-is-dead/S1E9%20The%20assistant%20is%20dead%2C%20long%20live%20the%20factory%20guide.html">← Previous</a> · <a href="../11-s2e1-the-local-dev-env-is-dead/S2E1%20The%20Local%20Dev%20Env%20is%20Dead%20guide.html">Next →</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Amp now has three modes: Smart (Opus, for normal agent work), Rush (a fast model, Haiku, for quick edits) and Deep (a GPT-5 Codex model that researches at length before acting). Deep mode feels lazy for quick back-and-forth but shines on big, well-scoped jobs that run for tens of minutes. That pushes work away from the sidebar assistant in an editor and toward long asynchronous runs. To support it, the team leans on skills (reusable instructions for tasks like releases, tmux and log analysis, with a BigQuery skill used most), keeps tooling simple, and is willing to make things worse for humans if agents get faster. Quinn announces that the Amp editor extension will self-destruct in about 60 days and users should move to the Amp CLI. They argue the market changes every few weeks, praise independent builders, and describe Amp as closer to an art installation than a normal software company: features get removed, revenue must be re-earned every quarter, and shipping is research.</p></div>
+<div class="ideas">
+<div><b>Match the mode to the task</b>Fast models for quick edits, smart ones for normal work, deep ones for long, well-scoped jobs.</div>
+<div><b>Skills for repeated work</b>Write down how to do a recurring task once and let every agent reuse it.</div>
+<div><b>Optimise for the agent</b>When the agent is the main user of your tooling, its speed can matter more than human comfort.</div>
+<div><b>Shipping is research</b>In a market that shifts every few weeks, you learn by releasing and removing, not by waiting.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>Episode 9 declared the assistant dead and teased Deep mode. This episode ships it and draws the conclusion: the editor sidebar goes. Season 2 (Episode 11 onward) shows what replaced it: Amp rebuilt around remote-controllable agents running in parallel, locally or in Orbs.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Agent mode</dt><dd>An Amp setting (Smart, Rush or Deep) that picks the model and behaviour for a kind of task.</dd>
+<dt>Skill</dt><dd>A reusable bundle of instructions (and sometimes scripts) that teaches an agent how to do a specific recurring job.</dd>
+<dt>Sidebar assistant</dt><dd>A chat panel inside a code editor where you work turn by turn with an AI.</dd>
+<dt>Amp CLI</dt><dd>Amp&#x27;s command-line and terminal interface, which replaces the editor extension.</dd>
+<dt>Auto-compaction</dt><dd>The agent automatically summarising older parts of a long conversation so it fits in the context window.</dd>
+<dt>Broken window theory</dt><dd>The idea that small signs of neglect invite more neglect; here applied to developer tooling.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Three modes and the new Deep mode</a>
+<a href="#ch2">2. From sidebar to factory</a>
+<a href="#ch3">3. Skills and simple tooling</a>
+<a href="#ch4">4. Agents first, humans second</a>
+<a href="#ch5">5. The extension will self-destruct</a>
+<a href="#ch6">6. A market that changes every few weeks</a>
+<a href="#ch7">7. Amp as an art installation</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=100s">≈1:40</a></span>Three modes and the new Deep mode</h2><div class="grid">
+<article class="slide"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=100s">≈1:40</a></header>
+<h3>Deep mode has shipped</h3><dl><dt>What they say</dt><dd>Quinn asks Thorsten how Thorsten has been using Deep mode since it launched.</dd><dt>What it means</dt><dd>The mode teased in Episode 9 is now real, and the episode is about what it changes.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=167s">≈2:47</a><span class=badge>Key point</span></header>
+<h3>Smart, Rush and Deep</h3><dl><dt>What they say</dt><dd>Smart uses Opus for everyday agent work, Rush uses a fast model (Haiku at the time) and Deep uses a GPT-5 Codex model at medium reasoning.</dd><dt>What it means</dt><dd>Amp picks models per kind of task instead of offering a model menu.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=268s">≈4:28</a></header>
+<h3>Lazy for chat, great for big jobs</h3><dl><dt>What they say</dt><dd>Thorsten says Deep mode suits large, well-scoped tasks. For quick back-and-forth it feels lazy because it researches for a long time first.</dd><dt>What it means</dt><dd>A model that seems slow may just be built for a different shape of work.</dd>
+<dt>Try this</dt><dd class="act">Give a deep or reasoning-heavy model one big, clearly scoped task and leave it alone until it finishes.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=402s">≈6:42</a></header>
+<h3>Old prompts, wrong verdict</h3><dl><dt>What they say</dt><dd>Their first trial didn&#x27;t fit; a second, more open-minded try worked. They credit Nico and Hitesh for building Deep mode. Quinn says people often judge new models with old prompts and habits, and modes are meant to break that.</dd><dt>What it means</dt><dd>New models may need a new way of working, not just a new name in a menu.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=536s">≈8:56</a></span>From sidebar to factory</h2><div class="grid">
+<article class="slide key"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=536s">≈8:56</a><span class=badge>Key point</span></header>
+<h3>45 minutes on its own</h3><dl><dt>What they say</dt><dd>Thorsten says long asynchronous tasks, around 45 minutes, are replacing the sidebar assistant, and repeats &#x27;the assistant is dead, long live the factory&#x27;.</dd><dt>What it means</dt><dd>If the agent works for most of an hour, sitting next to it in your editor makes little sense.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=603s">≈10:03</a></header>
+<h3>Why watch one agent?</h3><dl><dt>What they say</dt><dd>Quinn asks why you would run one agent at a time, or watch it in a sidebar, if future models are only slightly better than today&#x27;s.</dd><dt>What it means</dt><dd>Even small gains in reliability make parallel, unattended work the norm.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=670s">≈11:10</a></span>Skills and simple tooling</h2><div class="grid">
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=670s">≈11:10</a></header>
+<h3>A skill for releases</h3><dl><dt>What they say</dt><dd>Thorsten has optimised dev tooling for agents, including a skill that teaches the agent how to release the web server and clients. Quinn says the skills idea has really stuck.</dd><dt>What it means</dt><dd>Skills turn tribal knowledge into something every agent can use.</dd>
+<dt>Try this</dt><dd class="act">Write a skill (a short instruction file) for one task you repeat, such as releasing or reading logs.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=804s">≈13:24</a></header>
+<h3>tmux, gcloud and a skill creator</h3><dl><dt>What they say</dt><dd>Examples include a built-in skill-creator, a tmux skill (including how to quit the terminal UI with a double Ctrl+C) and a gcloud skill for log analysis. Thorsten wonders what software even is now.</dd><dt>What it means</dt><dd>Small, specific skills cover the awkward corners where agents used to get stuck.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=904s">≈15:04</a><span class=badge>Key point</span></header>
+<h3>BigQuery is the favourite</h3><dl><dt>What they say</dt><dd>Shared threads on the Amp site show which team skills are used most; the BigQuery skill leads, answering questions like how many users tried a feature.</dd><dt>What it means</dt><dd>Letting agents query your own data is one of the most useful skills.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1340s">≈22:20</a></header>
+<h3>Dumb tools are fine</h3><dl><dt>What they say</dt><dd>Thorsten describes pnpm test, which reuses cached results and skips unchanged packages. Quinn jokes that sounds like Bazel; Thorsten says agents work well with simple tools and don&#x27;t need heavy build systems.</dd><dt>What it means</dt><dd>Fast, simple, cached checks are enough for agents.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1474s">≈24:34</a></span>Agents first, humans second</h2><div class="grid">
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1474s">≈24:34</a></header>
+<h3>A Zig rewrite that hurt humans</h3><dl><dt>What they say</dt><dd>With 19 people on the team, Tim wrote Zvelte Check, a Zig rewrite of Svelte Check. It made SvelteKit in VS Code worse for people, so it was briefly rolled back. The team is split between VS Code and Neovim.</dd><dt>What it means</dt><dd>Speeding up agents can have real costs for humans, and you have to weigh them.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1641s">≈27:21</a><span class=badge>Key point</span></header>
+<h3>Broken windows in dev tooling</h3><dl><dt>What they say</dt><dd>Thorsten invokes the broken window theory and says the team will trade human comfort for agent speed, since the agent is now the main reader of logs and tooling output.</dd><dt>What it means</dt><dd>Readability for humans matters less when an agent reads most of it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1742s">≈29:02</a></header>
+<h3>Who Amp is for</h3><dl><dt>What they say</dt><dd>Quinn says the audience is people willing to invest in optimising their codebases for agents and who want to stay on the frontier.</dd><dt>What it means</dt><dd>Amp is deliberately not for everyone.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1809s">≈30:09</a></span>The extension will self-destruct</h2><div class="grid">
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1809s">≈30:09</a></header>
+<h3>Editor ping-pong is over</h3><dl><dt>What they say</dt><dd>Thorsten says one-on-one back-and-forth with an agent in an editor sidebar is ending; the editor-centred workflow &#x27;is not it anymore&#x27;.</dd><dt>What it means</dt><dd>The centre of work moves from the editor to managing agents.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=1943s">≈32:23</a><span class=badge>Key point</span></header>
+<h3>A 60-day timer</h3><dl><dt>What they say</dt><dd>Quinn announces Amp&#x27;s editor extension will self-destruct in about 60 days, with a visible timer. Users should move to the Amp CLI; a small team can&#x27;t maintain it without focus, and Amp can&#x27;t stay a year behind the frontier.</dd><dt>What it means</dt><dd>Amp would rather cut a popular surface than keep an outdated one alive.</dd>
+<dt>Try this</dt><dd class="act">If you rely on an AI editor extension, try the same work from a terminal-based agent for a week.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2111s">≈35:11</a></span>A market that changes every few weeks</h2><div class="grid">
+<article class="slide"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2111s">≈35:11</a></header>
+<h3>Personal software everywhere</h3><dl><dt>What they say</dt><dd>Thorsten compares the pace to the PC, internet and App Store eras squeezed into months. Examples: Jeffrey Litt&#x27;s AI-made HTML workout plan for a hotel gym, Ryan Florence&#x27;s voice-mode workout with ChatGPT, and Thorsten swapping Todoist for an agent plus a text-file shopping list.</dd><dt>What it means</dt><dd>People now make small tools for themselves instead of buying apps.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2211s">≈36:51</a></header>
+<h3>Reinvent every few weeks</h3><dl><dt>What they say</dt><dd>They say the market now shifts every three to six weeks, so companies must keep reinventing themselves.</dd><dt>What it means</dt><dd>Plans measured in years don&#x27;t fit this market.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2278s">≈37:58</a></header>
+<h3>No Super Bowl ad</h3><dl><dt>What they say</dt><dd>Quinn asks whether a 19-person Amp should add enterprise sales, marketing or a Super Bowl ad, and says the assumptions behind that playbook don&#x27;t hold for coding agents. &#x27;You have to be paranoid all the time.&#x27;</dd><dt>What it means</dt><dd>Speed and staying at the frontier are Amp&#x27;s only moat.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2379s">≈39:39</a></header>
+<h3>Independent builders</h3><dl><dt>What they say</dt><dd>Quinn credits Mario Zechner&#x27;s Pi and Peter Steinberger&#x27;s OpenClaw as opinionated products from independent builders, not VC-backed companies chasing quarterly targets.</dd><dt>What it means</dt><dd>Strong opinions and small teams can beat big roadmaps right now.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2513s">≈41:53</a></header>
+<h3>The rug keeps getting pulled</h3><dl><dt>What they say</dt><dd>Thorsten says the ground shifts every few months, so keep your Lego pieces ready. Thorsten traces Copilot to Cursor to Claude Code and Amp, notes Cursor now hears that VS Code holds it back, and recalls predicting a year ago that the editor&#x27;s days were numbered.</dd><dt>What it means</dt><dd>Each generation of tools makes the previous one look old.</dd>
+<dt>Try this</dt><dd class="act">Keep your workflow modular so you can swap one tool without rebuilding everything.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2613s">≈43:33</a></span>Amp as an art installation</h2><div class="grid">
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2613s">≈43:33</a></header>
+<h3>Manual context management fades</h3><dl><dt>What they say</dt><dd>Thorsten says auto-compaction now works well because the GPT-5 Codex model researches before acting, reversing their earlier worry that important details get lost.</dd><dt>What it means</dt><dd>You may no longer need to start fresh threads by hand to keep context clean.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2714s">≈45:14</a></header>
+<h3>Something above the thread</h3><dl><dt>What they say</dt><dd>Quinn says the team is rethinking the thread, possibly adding a layer above it tied to a repo, branch and commit, and thanks users for a bumpy ride.</dd><dt>What it means</dt><dd>The unit of work is moving from a single conversation to a bigger container.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2848s">≈47:28</a><span class=badge>Key point</span></header>
+<h3>Four features removed</h3><dl><dt>What they say</dt><dd>Thorsten calls Amp more an art installation than a software company. In January they removed To-Dos, Forking, Amp Tab and Custom Commands, and customers accepted it.</dd><dt>What it means</dt><dd>Removing features is part of keeping a product current.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=2982s">≈49:42</a></header>
+<h3>Re-earn revenue every quarter</h3><dl><dt>What they say</dt><dd>They say Amp must re-earn its customers&#x27; usage and revenue every three months, recalls the Sourcegraph spin-off, and says shipping is research.</dd><dt>What it means</dt><dd>Ship to learn, because nobody can predict where things will land.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">25</span><a class="t" href="https://www.youtube.com/watch?v=4rx36wc9ugw&t=3116s">≈51:56</a></header>
+<h3>Don&#x27;t wait for the big picture</h3><dl><dt>What they say</dt><dd>Thorsten argues that waiting for certainty leaves you too far from where the dice fall. They sign off with &#x27;happy coding&#x27; and &#x27;happy hacking&#x27;.</dd><dt>What it means</dt><dd>Act on small bets now rather than waiting for a full plan.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Pick a mode or model to match each task&#x27;s size</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Hand one big, well-scoped task to a deep model and leave it</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Write a skill for a task you repeat</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Give agents a way to query your own data</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Make your test command fast, cached and simple</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Weigh where agent speed is worth some human inconvenience</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Try a terminal-based agent instead of an editor sidebar</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Keep your tools swappable as the market shifts</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>3</b><span>agent modes: Smart, Rush and Deep</span></div>
+<div class="num"><b>~45 min</b><span>length of the long autonomous tasks replacing the sidebar</span></div>
+<div class="num"><b>~60 days</b><span>until the Amp editor extension self-destructs</span></div>
+<div class="num"><b>19</b><span>people on the Amp team at the time</span></div>
+<div class="num"><b>3–6 weeks</b><span>how often Thorsten says the market shifts</span></div>
+<div class="num"><b>4</b><span>features removed in January: To-Dos, Forking, Amp Tab, Custom Commands</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded around February 2026; the modes, their models and Amp&#x27;s product surface have changed since.</li>
+<li>Model names were garbled in the transcript; the Deep mode model is read as a GPT-5 Codex model and Smart as Opus (likely 4.5), which I could not confirm.</li>
+<li>Hosts build and sell Amp and are making the case for their own product direction.</li>
+<li>Built from detailed outlines of Amp&#x27;s published transcript; positions in the episode are approximate, especially in the middle.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Transcript errors corrected: &#x27;GPT-5-to-Codec&#x27; read as a GPT-5 Codex model, &#x27;Codec 5.5&#x27; as Codex, &#x27;Opus 4 files&#x27; as Opus (likely 4.5). &#x27;Zvelte Check&#x27; is the team&#x27;s Zig rewrite of Svelte Check. Tim, Nico and Hitesh are given by first name only. &#x27;Open Claw&#x27; is OpenClaw. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-10-s1e10-the-sidebar-is-dead";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

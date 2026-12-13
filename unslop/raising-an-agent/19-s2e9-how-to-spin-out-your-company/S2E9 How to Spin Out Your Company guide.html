@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2E9 How to Spin Out Your Company: episode guide</title>
+<meta name="claude:search" content="Episode guide to Raising an Agent season 2 episode 9, How to Spin Out Your Company: Quinn Slack and Thorsten Ball on how Amp spun out of Sourcegraph, why leaders feel their companies must change, mirrored cap tables, the timeline, self-selecting the team, 20 co-founders with large equity stakes, removing managers, one-on-ones and mandatory pull requests, and advice for founders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+</style></head><body>
+<div class="wrap top">
+<p class="kick">Raising an Agent (Amp) · S2E9 · Quinn Slack and Thorsten Ball (Amp) · December 9, 2026 · 1:03:55</p>
+<h1>If five agent-savvy people can outpace a department, the hard part is reshaping the company around them.</h1>
+<p class="lede">Founders and CEOs keep asking Thorsten and Quinn the same thing: how did Amp get out of Sourcegraph and become its own company? This episode is the answer, with the board conversation, the timeline, who came along and what they&#x27;d tell a leader facing the same choice.</p>
+<p class="meta">
+<a href="https://www.youtube.com/watch?v=PKujuU-hPto">Watch on YouTube</a> · <a href="https://ampcode.com/podcast/season-02/episode-09">Episode page and full transcript on ampcode.com</a> · <a href="../index.html">All episodes</a> · <a href="../18-s2e8-features-are-meaningless-now/S2E8%20Features%20Are%20Meaningless%20Now%20guide.html">← Previous</a></p>
+<div class="gist"><h4>What this episode is about</h4><p>Thorsten opens with examples from other companies: a regulated firm with 150 engineers whose CTO sees five to ten agent-savvy people doing most of the work, and a startup where five people outpace twenty. Quinn explains why Sourcegraph split: two products in one company meant neither got enough focus. Shareholders got matching stakes in both companies and employees could carry options over. The split was announced internally in November 2025 and took effect at the end of May 2026; about 21 of roughly 200 people moved to Amp. The groundwork was cultural: an internal podcast repeating that everything is changing, and a &#x27;pack light&#x27; stance so a new model can&#x27;t sink you. People self-selected into a team with no managers, no one-on-ones and no safety net, and each of 20 co-founders got a large stake. Their advice to CEOs: remove process rather than calling it optional, set how much risk to take, and don&#x27;t wait.</p></div>
+<div class="ideas">
+<div><b>A new product may need a new company</b>When two products share one company, neither gets enough focus; a spin-out can give the new one room.</div>
+<div><b>Culture first, paperwork later</b>An internal podcast, a constant &#x27;everything is changing&#x27; message and a separate Slack prepared people long before the legal split.</div>
+<div><b>Let people opt in</b>Tell people plainly what they are signing up for (no managers, no safety net) and let them choose; openness mattered more than seniority.</div>
+<div><b>Ownership should match impact</b>If one person with agents creates five to ten times the value, their equity should reflect that.</div>
+</div>
+<div class="hero"><div class="box mem"><h4>Where it fits in the series</h4><p>This is the backstory behind the whole series: the internal podcast that became S1E1, the &#x27;rip it out&#x27; choices of S1E10, and the 21-person team S2E6 described. It closes the episode list by turning Amp&#x27;s way of working into advice for other companies&#x27; leaders.</p></div>
+<div class="box dream"><h4>Words to know</h4><dl class="terms">
+<dt>Spin-out</dt><dd>Creating a new, separate company from part of an existing one, usually sharing owners at first.</dd>
+<dt>Cap table</dt><dd>The list of who owns what share of a company.</dd>
+<dt>Option pool</dt><dd>A block of shares set aside to grant to employees as stock options.</dd>
+<dt>Agent-pilled / AI-pilled</dt><dd>Slang for someone fully convinced by, and fluent with, AI agents.</dd>
+<dt>ZIRP era</dt><dd>The period of near-zero interest rates when startups raised money easily and grew headcount fast.</dd>
+</dl></div></div></div>
+<nav class="scroll" aria-label="Sections">
+<a href="#ch1">1. Why founders keep asking</a>
+<a href="#ch2">2. How Sourcegraph decided to split</a>
+<a href="#ch3">3. Timeline and groundwork</a>
+<a href="#ch4">4. Who came along</a>
+<a href="#ch5">5. New norms, new ownership</a>
+<a href="#ch6">6. Separating in practice</a>
+<a href="#ch7">7. Advice for CEOs</a>
+<a href="#checklist">Recap</a></nav><div class="wrap">
+<p class="note">This is a two-person podcast, not a slide talk, so there are no slides to check. Each card below is one stretch of the conversation, in order. I worked from Amp&#x27;s own published transcript, which has no timestamps, so the times are estimates that jump you to roughly the right spot.</p>
+<section class="chap" id="ch1"><h2><span>Part 1 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=38s">≈0:38</a></span>Why founders keep asking</h2><div class="grid">
+<article class="slide key"><header><span class="no">1</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=38s">≈0:38</a><span class=badge>Key point</span></header>
+<h3>Five people can do a department&#x27;s work</h3><dl><dt>What they say</dt><dd>Thorsten says five to ten agent-savvy people can do the work of an engineering department. Quinn says the most AI-fluent staff are being recruited away every day.</dd><dt>What it means</dt><dd>Leaders see the gap, but turning that into a new structure is hard.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">2</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=153s">≈2:33</a></header>
+<h3>Leaders feel the need to change</h3><dl><dt>What they say</dt><dd>Quinn says many leaders feel their companies must change but don&#x27;t know how to get from here to there. The Amp team did it, so founders keep asking how.</dd><dt>What it means</dt><dd>The episode is a practical case study, not a theory.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">3</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=345s">≈5:45</a></header>
+<h3>Three companies in the same spot</h3><dl><dt>What they say</dt><dd>Thorsten describes a heavily regulated company with about 400 staff, 150 in engineering, whose CTO sees five to ten people pulling ahead; an eight-year-old startup where five people outpace twenty; and a founder-owned creative-software firm of 50 to 60 that spun out an experiment with loyal customers. Quinn notes a product can stop fitting its customers, and a new team building a new product becomes the growth path.</dd><dt>What it means</dt><dd>The pattern isn&#x27;t unique to Amp; it shows up at many sizes.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch2"><h2><span>Part 2 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=728s">≈12:08</a></span>How Sourcegraph decided to split</h2><div class="grid">
+<article class="slide key"><header><span class="no">4</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=728s">≈12:08</a><span class=badge>Key point</span></header>
+<h3>Two products, not enough focus</h3><dl><dt>What they say</dt><dd>Quinn says a founder&#x27;s job now is to take the company to its next step, which will look different. Sourcegraph&#x27;s board heard that running two products in one company was failing because neither got enough focus.</dd><dt>What it means</dt><dd>Naming the problem plainly to the board was the first step.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">5</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=920s">≈15:20</a></header>
+<h3>Candor with investors</h3><dl><dt>What they say</dt><dd>Investors want candor. Venture capitalists focus on winners and may not help turn a company around. It took about a month to put the spin-out proposal together.</dd><dt>What it means</dt><dd>Bring the board a clear diagnosis and a concrete plan, not just a worry.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">6</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1035s">≈17:15</a></header>
+<h3>Mirrored ownership</h3><dl><dt>What they say</dt><dd>The ownership tables were mirrored so every shareholder owned both companies, and employees could carry their options over to both.</dd><dt>What it means</dt><dd>Making the split fair for existing owners removes the main reason to resist it.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">7</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1150s">≈19:10</a></header>
+<h3>Other paths</h3><dl><dt>What they say</dt><dd>Founders can also leave to start fresh; Thorsten cites Fly.io&#x27;s founders leaving to build an agentic phone operating system. Quinn says staying or leaving is a personal choice.</dd><dt>What it means</dt><dd>A spin-out is one option among several, not the only answer.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch3"><h2><span>Part 3 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1227s">≈20:27</a></span>Timeline and groundwork</h2><div class="grid">
+<article class="slide"><header><span class="no">8</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1227s">≈20:27</a></header>
+<h3>From announcement to new company</h3><dl><dt>What they say</dt><dd>The plan was announced internally in November 2025 and publicly weeks later. Most details were settled by February 2026 and the split took effect at the end of May 2026; Amp options were granted a few weeks before recording. Connor handled the logistics. Of about 200 Sourcegraph people, 21 went to Amp.</dd><dt>What it means</dt><dd>The legal work took months; the team had been working as a separate unit well before that.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">9</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1418s">≈23:38</a></header>
+<h3>Everything is changing</h3><dl><dt>What they say</dt><dd>The podcast began internally around spring 2025 and stayed internal for two months, to get people used to rapid change. &#x27;Everything is changing&#x27; became a company mantra. Amp was built on a &#x27;mortal fear&#x27; of the next model drop and a habit of packing light, drawn from the Cody years at Sourcegraph.</dd><dt>What it means</dt><dd>Repeating the message early made the eventual split feel like a natural next step.</dd>
+<dt>Try this</dt><dd class="act">If you want your team to change how it works, start talking about it openly and often, long before reorganising.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">10</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1534s">≈25:34</a></header>
+<h3>Conviction over roadmaps</h3><dl><dt>What they say</dt><dd>Quinn says leaders need conviction and should not give customers or sales false 12-month or three-month roadmap promises, or they&#x27;ll end up guilty and anxious.</dd><dt>What it means</dt><dd>Promising a fixed future in a fast-moving field sets you up to break promises.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch4"><h2><span>Part 4 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1687s">≈28:07</a></span>Who came along</h2><div class="grid">
+<article class="slide"><header><span class="no">11</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1687s">≈28:07</a></header>
+<h3>Warning people off</h3><dl><dt>What they say</dt><dd>Both the team and customers were told Amp might not suit them and that features could be ripped out. Contributors had to opt in.</dd><dt>What it means</dt><dd>Self-selection gives you a team and customer base that wants the pace.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">12</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1840s">≈30:40</a><span class=badge>Key point</span></header>
+<h3>Openness over seniority</h3><dl><dt>What they say</dt><dd>Some talented Sourcegraph people didn&#x27;t want this path, and some people Quinn and Thorsten doubted thrived. Thorsten says people must know what they&#x27;re buying into: no safety net, no directors, no one-on-ones, no managers.</dd><dt>What it means</dt><dd>Willingness to work a new way predicted success better than title or track record.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">13</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=1994s">≈33:14</a></header>
+<h3>Clear membership</h3><dl><dt>What they say</dt><dd>Amp had clear membership; part-time contributors can&#x27;t own a product end to end. Early contributions were messy, with some people still waiting on reviews out of habit and allegiances split. Quinn says leaders may feel they neglect people by not giving detailed feedback, but shouldn&#x27;t keep people who can&#x27;t show they belong.</dd><dt>What it means</dt><dd>A half-in team can&#x27;t run on end-to-end ownership.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch5"><h2><span>Part 5 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2109s">≈35:09</a></span>New norms, new ownership</h2><div class="grid">
+<article class="slide"><header><span class="no">14</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2109s">≈35:09</a></header>
+<h3>There&#x27;s nowhere to hide</h3><dl><dt>What they say</dt><dd>Thorsten cites Gergely Orosz on people returning to X and says AI is everywhere; at a Sourcegraph offsite Thorsten told sceptics there&#x27;s nowhere to hide. The easy-money pace is gone: labs give early access to a model on Friday and want feedback by Saturday. Over Thanksgiving about 15 Google staff joined a Slack channel to help with Gemini work.</dd><dt>What it means</dt><dd>The pace of the field forces companies to change how they organise, not just which tools they use.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">15</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2262s">≈37:42</a></header>
+<h3>Twenty co-founders</h3><dl><dt>What they say</dt><dd>The team formed organically, growing from a call with Beyang and Tim; people who noticed the work joined without formal onboarding. Amp, Inc. was announced with 20 co-founders, each with significant equity from a new option pool.</dd><dt>What it means</dt><dd>Calling everyone a co-founder signals that each person owns the outcome.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">16</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2377s">≈39:37</a><span class=badge>Key point</span></header>
+<h3>Equity that matches impact</h3><dl><dt>What they say</dt><dd>Quinn argues someone who wields agents well may create five to ten times more value, so their ownership should reflect that. Investors were surprised by the stake sizes. Quinn and Beyang took no extra Amp equity beyond their Sourcegraph stakes and must re-earn it over time. Apart from one top user hired, the team is unchanged since the spin-out.</dd><dt>What it means</dt><dd>Pay and ownership models built for average contributors don&#x27;t fit people with very high leverage.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch6"><h2><span>Part 6 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2531s">≈42:11</a></span>Separating in practice</h2><div class="grid">
+<article class="slide"><header><span class="no">17</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2531s">≈42:11</a></header>
+<h3>New Slack, new email</h3><dl><dt>What they say</dt><dd>Amp got its own Slack, email addresses and Google Workspace long before the legal paperwork was done. Quinn&#x27;s time on Amp went from about 90% to 98% within a month or two.</dd><dt>What it means</dt><dd>Digital separation changes who people feel they work for faster than legal separation does.</dd>
+<dt>Try this</dt><dd class="act">If you&#x27;re starting a new team inside a company, give it its own channels and tools from day one.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">18</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2646s">≈44:06</a></header>
+<h3>Meetups and inherited trust</h3><dl><dt>What they say</dt><dd>The all-remote team met in San Francisco, Tallinn, Singapore, Munich, London and New York, with Sydney next. Quinn says the most valuable thing carried over from Sourcegraph was customer trust, which let Amp make bolder moves than a newcomer could.</dd><dt>What it means</dt><dd>A careful split that respects customers keeps that trust intact.</dd>
+</dl></article>
+</div></section>
+<section class="chap" id="ch7"><h2><span>Part 7 · <a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2761s">≈46:01</a></span>Advice for CEOs</h2><div class="grid">
+<article class="slide"><header><span class="no">19</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2761s">≈46:01</a></header>
+<h3>Getting people on board</h3><dl><dt>What they say</dt><dd>Thorsten says if people still resist agents by late 2026, leaders may need to cut their losses. Two tactics: have a senior person visibly do a team&#x27;s planned three-month project in about a week, and remove rituals; at Zed, dropping regular one-on-ones worked fine. Quinn keeps about three scheduled meetings a week and moves text threads to quick video calls. CEOs going into hero mode to do the work themselves don&#x27;t change minds.</dd><dt>What it means</dt><dd>Show results and remove rituals; lectures and heroics don&#x27;t persuade.</dd>
+<dt>Try this</dt><dd class="act">Pick one recurring meeting or ritual and drop it for a month to see if anything breaks.</dd>
+</dl></article>
+<article class="slide key"><header><span class="no">20</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=2952s">≈49:12</a><span class=badge>Key point</span></header>
+<h3>Actually remove the process</h3><dl><dt>What they say</dt><dd>Quinn says a CEO should ask people whether reviewing pull requests gives them energy, then actually remove the process rather than saying it&#x27;s optional. Quinn resisted a proposed &#x27;stamper&#x27; approval system and made pull requests non-mandatory on Amp, noting that review friction stops people doing things like a Saturday tech-debt cleanup.</dd><dt>What it means</dt><dd>An &#x27;optional&#x27; process that everyone still follows hasn&#x27;t been removed.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">21</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=3144s">≈52:24</a></header>
+<h3>Proof first, and set the risk level</h3><dl><dt>What they say</dt><dd>Thorsten answers &#x27;how do I know it&#x27;s good?&#x27; by having authors test their own work first, with agents writing manual test plans and proof. Quinn says the CEO&#x27;s main lever is telling people how much risk to take; new products need far more risk, since most new things die. Broken linters on main were fixed quickly and reviewed changes break things too.</dd><dt>What it means</dt><dd>Leaders unlock speed by explicitly allowing risk, not by adding checks.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">22</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=3374s">≈56:14</a></header>
+<h3>Twenty-one people, no managers</h3><dl><dt>What they say</dt><dd>All 21 people report to Quinn, with no one-on-ones, performance reviews or managers; people who slip back into hierarchy get corrected. Average tenure in tech is about 1.5 years. Thorsten admits holding a &#x27;dictator&#x27; title that can override product decisions, so informal power still exists.</dd><dt>What it means</dt><dd>Flat doesn&#x27;t mean no one decides; it means fewer layers between decisions and work.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">23</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=3566s">≈59:26</a></header>
+<h3>Headcount isn&#x27;t success</h3><dl><dt>What they say</dt><dd>Old org design assumes every company is heading for Google scale and adds layers as it grows. Quinn says to lead with being small rather than apologising for it; a company selling the future of work can&#x27;t credibly run like a 500-person old-style firm. Thorsten cites Alex Kemper&#x27;s point that a company is a harness for humans, and agents mean rethinking it.</dd><dt>What it means</dt><dd>Hiring a big go-to-market team buys short-term reach at the cost of agility.</dd>
+</dl></article>
+<article class="slide"><header><span class="no">24</span><a class="t" href="https://www.youtube.com/watch?v=PKujuU-hPto&t=3719s">≈1:01:59</a></header>
+<h3>Don&#x27;t wait and see</h3><dl><dt>What they say</dt><dd>Quinn offers sympathy to founders facing this choice and offers to talk in confidence. Thorsten says to rip off the bandage, because waiting to see isn&#x27;t a winning strategy now, and teases a future episode with team members&#x27; views of the spin-off.</dd><dt>What it means</dt><dd>Their closing message is urgency: change now rather than later.</dd>
+</dl></article>
+</div></section>
+</div><div class="wrap end"><div class="cols">
+<section id="checklist"><h2>Recap checklist</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div><ul class="chk">
+<li><label><input type="checkbox" id="c0"><span>Name the focus problem plainly if one company runs two products</span></label></li>
+<li><label><input type="checkbox" id="c1"><span>Bring the board a concrete plan, not just a worry</span></label></li>
+<li><label><input type="checkbox" id="c2"><span>Keep ownership fair for existing shareholders in any split</span></label></li>
+<li><label><input type="checkbox" id="c3"><span>Start the culture change well before the legal change</span></label></li>
+<li><label><input type="checkbox" id="c4"><span>Tell people honestly what a new team will demand and let them opt in</span></label></li>
+<li><label><input type="checkbox" id="c5"><span>Give a new team its own Slack, email and tools early</span></label></li>
+<li><label><input type="checkbox" id="c6"><span>Match equity to the leverage people actually have</span></label></li>
+<li><label><input type="checkbox" id="c7"><span>Remove a process outright instead of making it optional</span></label></li>
+<li><label><input type="checkbox" id="c8"><span>Tell your team explicitly how much risk to take</span></label></li>
+</ul><p class="cap">Ticks are saved in this browser only.</p></section><div>
+<section id="numbers"><h2>Numbers mentioned</h2><div class="nums">
+<div class="num"><b>~200 → 21</b><span>Sourcegraph staff, and the number who went to Amp</span></div>
+<div class="num"><b>Nov 2025 → May 2026</b><span>from internal announcement to the split taking effect</span></div>
+<div class="num"><b>20</b><span>co-founders named when Amp, Inc. was announced</span></div>
+<div class="num"><b>5–10×</b><span>more value Quinn says an agent-fluent person can create</span></div>
+<div class="num"><b>90% → 98%</b><span>of Quinn&#x27;s time spent on Amp within a month or two</span></div>
+<div class="num"><b>~15</b><span>Google staff who joined a Slack channel over Thanksgiving</span></div>
+</div></section>
+<section id="caveats"><h2 style="margin-top:28px">Caveats</h2><ul class="cav">
+<li>Recorded in December 2026; this is one company&#x27;s account of its own reorganisation.</li>
+<li>Equity, cap-table and investor details are as the hosts describe them, not checked, and are not legal or financial advice.</li>
+<li>Quinn is the CEO and both hosts benefit from the story being told well.</li>
+<li>The approach depends on a small, self-selected team and may not transfer to every company.</li>
+<li>Built from Amp&#x27;s published transcript as an outline; segment positions are estimates and were adjusted where two outlines disagreed.</li>
+</ul></section></div></div></div>
+<footer class="wrap">Sources: Amp's own transcript on ampcode.com and the episode description. Amp&#x27;s page notes the season listing links a different video id; the embedded player shows PKujuU-hPto, which matches the brief. Outlines disagreed on whether Quinn and Beyang re-earn their stake by vesting or reinvesting, so it is described only as re-earned over time. Gergely Orosz is the writer cited. Timestamps are estimated from where each point falls in the transcript, so they can be off by a minute or two.</footer>
+<script>{const K="raa-19-s2e9-how-to-spin-out-your-company";let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(x){s={}}const boxes=[...document.querySelectorAll("ul.chk input")];const upd=()=>{const d=boxes.filter(b=>b.checked).length;document.getElementById("prog").textContent=d+" of "+boxes.length+" done";document.getElementById("bar").style.width=(100*d/boxes.length)+"%"};boxes.forEach(b=>{b.checked=!!s[b.id];b.addEventListener("change",()=>{s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}upd()})});upd();}</script></body></html>

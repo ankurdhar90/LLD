@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising an Agent: series guide</title>
+<meta name="claude:search" content="Index of episode guides for Amp's podcast Raising an Agent, seasons 1 and 2, with what the series teaches and a one-line summary of each episode.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5a4f4a,#bfb1aa);--card:light-dark(#fff6f2,#2a201c);--line:light-dark(#e9c5bb,#44352f);--teal:light-dark(#0d7680,#5fc3cc);--claret:light-dark(#990f3d,#ff7aa3);--keybg:light-dark(#fbd0d9,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding:36px 0 20px}
+.kick{font-size:14px;color:var(--mut);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}
+.meta{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0 8px}
+.box{background:var(--card);border:2px solid var(--line);padding:18px}
+.box h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.box p{margin:0 0 10px;font-size:15px}
+.mem{border-color:var(--teal)}.mem h4{color:var(--teal)}
+.dream{border-color:var(--claret)}.dream h4{color:var(--claret)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.flow span{background:var(--bg);padding:4px 8px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.layers div{padding:10px;background:var(--card);border-top:4px solid var(--teal);font-size:14px}
+.layers div:last-child{border-color:var(--claret)}
+.layers b{display:block;font-size:15px}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 0}
+nav.scroll{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:12px 20px;border-block:1px solid var(--line);background:var(--bg);font-size:14px}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.note{background:var(--card);border-left:4px solid var(--claret);padding:12px 16px;margin:24px 0;font-size:15px}
+.chap{padding:24px 0 8px}
+.chap h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
+.chap h2 span{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.slide{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.slide.key{background:var(--keybg);border:2px solid var(--claret)}
+.slide header{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.no{font-weight:800;color:var(--mut)}
+.t{font-weight:600}
+.badge{background:var(--claret);color:#fff;font-size:13px;padding:1px 8px}
+.slide h3{font-size:18px;margin:6px 0 8px;line-height:1.2}
+dl{margin:0;font-size:15px}dt{font-weight:600;font-size:13px;color:var(--mut);margin-top:6px}dd{margin:0}
+dd.act{font-weight:600;color:var(--teal)}
+.end{padding:32px 0 48px}
+.end h2{font-size:28px;font-weight:800;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{border-bottom:1px solid var(--line)}
+ul.chk label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;padding:6px 0}
+ul.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.prog{font-size:14px;color:var(--mut);margin:8px 0}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num{background:var(--card);padding:12px}
+.num b{display:block;font-size:30px;font-weight:800;color:var(--claret);line-height:1.1}
+.num span{font-size:14px}
+ul.cav{padding-left:18px;font-size:15px}ul.cav li{margin-bottom:6px}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:minmax(0,1fr)}}
+
+.gist{background:var(--card);border:2px solid var(--claret);padding:18px;margin:20px 0 12px}
+.gist h4{margin:0 0 6px;font-size:20px;font-weight:800;color:var(--claret)}.gist p{margin:0;font-size:16px;max-width:80ch}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
+.ideas div{padding:12px;background:var(--card);border-top:4px solid var(--teal);font-size:15px}
+.ideas b{display:block;font-size:16px;margin-bottom:4px}
+dl.terms dt{color:var(--ink);font-size:14px}dl.terms dd{font-size:14px;margin-bottom:4px}
+
+ol.eps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+ol.eps li{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+ol.eps a{text-decoration:none;font-size:17px} .sub{display:block;font-size:13px;color:var(--mut)} ol.eps p{margin:6px 0 0;font-size:15px}
+</style></head><body><div class="wrap top">
+<p class="kick">Podcast by Amp, Inc. · hosts Quinn Slack and Thorsten Ball, with Beyang Liu and Camden in Season 1 · March 2025 to December 2026</p>
+<h1>Raising an Agent: what the whole series teaches</h1>
+<div class="gist"><h4>The series in one paragraph</h4><p>The people building Amp, a coding agent that started inside Sourcegraph, record what they learn as they go. Season 1 starts with the discovery that a model plus a few tools plus real feedback (compiler errors, tests) can do genuine engineering work, then works out how to use that well: guide the architecture and let the agent fill it in, don't ration tokens, keep the context window clean with subagents, pick models by how well they call tools, and move from chatting with one assistant to running a "factory" of agents, which ends with them killing their own editor extension. Season 2 moves agents off the laptop into isolated cloud machines called Orbs, then asks what follows: software that is cheap to change ("jellyware"), tokens as cheap as electricity, agents that ship, monitor and fix production, and a 21-person company that works without roadmaps, departments or mandatory code review, and how it spun out of Sourcegraph.</p></div>
+<div class="ideas"><div><b>Episodes 1 to 4</b>Basics: tools and feedback, architecture, first drafts, what code is worth.</div><div><b>Episodes 5 to 8</b>Technique: context windows, subagents, the Oracle, choosing models.</div><div><b>Episodes 9 to 10</b>The turn: from assistant to factory, killing the sidebar.</div><div><b>Season 2</b>Agents in the cloud, and how a company has to change around them.</div></div>
+<p class="note">Each guide explains one episode in order, with estimated timestamps, what it means and something to try, then a recap checklist. They are built from Amp's own transcripts on ampcode.com. The playlist also holds a 48-minute video titled "(OLD DRAFT)", which I left out as an earlier cut. Season 2 Episode 8 isn't in the playlist, so I added it from Amp's site to keep the series complete.</p>
+<h2>Season 1</h2><ol class="eps"><li><a href="01-s1e1-the-agent-wakes-up/S1E1%20The%20agent%20wakes%20up%20guide.html"><b>S1E1 · The agent wakes up</b></a><span class="sub">March 6, 2025 · 29:41</span><p>Give a good model a few tools and real feedback, and it starts acting like a programmer.</p></li><li><a href="02-s1e2-no-token-limits/S1E2%20The%20magic%20of%20no%20token%20limits%20guide.html"><b>S1E2 · The magic of no token limits</b></a><span class="sub">March 13, 2025 · 29:06</span><p>Agents need your architectural sense, and they only shine when you stop rationing tokens.</p></li><li><a href="03-s1e3-paint-by-numbers/S1E3%20Paint%20by%20numbers%20and%20the%20search%20agent%20guide.html"><b>S1E3 · Paint by numbers and the search agent</b></a><span class="sub">March 28, 2025 · 36:47</span><p>You draw the lines, the agent fills them in. And search becomes an agent too.</p></li><li><a href="04-s1e4-is-code-still-valuable/S1E4%20Is%20code%20still%20valuable%20guide.html"><b>S1E4 · Is code still valuable?</b></a><span class="sub">April 4, 2025 · 33:36</span><p>When code becomes almost free to write, what is it still worth?</p></li><li><a href="05-s1e5-five-weeks-of-agents/S1E5%20Five%20weeks%20of%20agentic%20coding%20guide.html"><b>S1E5 · Five weeks of agentic coding</b></a><span class="sub">May 14, 2025 · 1:05:39</span><p>Five weeks in: the predictions held, and the codebase starts bending toward the agent.</p></li><li><a href="06-s1e6-claude-4-and-subagents/S1E6%20Claude%204%2C%20subagents%20and%20background%20agents%20guide.html"><b>S1E6 · Claude 4, subagents and background agents</b></a><span class="sub">May 29, 2025 · 35:05</span><p>A stronger model takes bigger tasks, and starts handing work to helpers of its own.</p></li><li><a href="07-s1e7-context-subagents-oracle/S1E7%20Agentic%20coding%20101%2C%20context%20and%20the%20Oracle%20guide.html"><b>S1E7 · Agentic coding 101, context and the Oracle</b></a><span class="sub">July 22, 2025 · 53:55</span><p>The context window is the budget you manage. Subagents and the Oracle help you spend it well.</p></li><li><a href="08-s1e8-how-amp-tastes-models/S1E8%20How%20Amp%20tastes%20new%20models%20guide.html"><b>S1E8 · How Amp tastes new models</b></a><span class="sub">August 21, 2025 · 53:15</span><p>A model is only as good as its tool calls, and you only find out by living with it.</p></li><li><a href="09-s1e9-the-assistant-is-dead/S1E9%20The%20assistant%20is%20dead%2C%20long%20live%20the%20factory%20guide.html"><b>S1E9 · The assistant is dead, long live the factory</b></a><span class="sub">January 22, 2026 · 40:51</span><p>Stop chatting with one helper. Start running a factory of agents.</p></li><li><a href="10-s1e10-the-sidebar-is-dead/S1E10%20The%20sidebar%20is%20dead%20guide.html"><b>S1E10 · The sidebar is dead</b></a><span class="sub">February 5, 2026 · 55:51</span><p>When an agent can work for 45 minutes alone, you don&#x27;t need it sitting in your editor.</p></li></ol>
+<h2 style="margin-top:28px">Season 2</h2><ol class="eps"><li><a href="11-s2e1-the-local-dev-env-is-dead/S2E1%20The%20Local%20Dev%20Env%20is%20Dead%20guide.html"><b>S2E1 · The Local Dev Env is Dead</b></a><span class="sub">July 17, 2026 · 48:31</span><p>Your laptop is no longer where the work happens. Agents run in their own machines, and you steer them from anywhere.</p></li><li><a href="12-s2e2-orbs-and-jellyware/S2E2%20Orbs%20and%20Jellyware%20guide.html"><b>S2E2 · Orbs and Jellyware</b></a><span class="sub">August 11, 2026 · 55:18</span><p>Put each agent in its own disposable box, make it prove its work, and let production be its feedback loop.</p></li><li><a href="13-s2e3-when-tokens-flow-like-electricity/S2E3%20When%20Tokens%20Flow%20Like%20Electricity%20guide.html"><b>S2E3 · When Tokens Flow Like Electricity</b></a><span class="sub">August 27, 2026 · 48:02</span><p>When intelligence gets as cheap as electricity, the question shifts from &#x27;can we build it?&#x27; to &#x27;should we own it?&#x27;</p></li><li><a href="14-s2e4-what-is-the-computer-for-now/S2E4%20What%20Is%20the%20Computer%20For%20Now%20guide.html"><b>S2E4 · What Is the Computer For Now?</b></a><span class="sub">September 11, 2026 · 53:18</span><p>Each new model moves the line of what you can hand off, so keep asking what the agent can do for you, even when things break.</p></li><li><a href="15-s2e5-stop-boxing-in-your-agent/S2E5%20Stop%20Boxing%20In%20Your%20Agent%20guide.html"><b>S2E5 · Stop Boxing In Your Agent</b></a><span class="sub">September 25, 2026 · 56:27</span><p>Token caps, cheap models and approval gates don&#x27;t save money; they keep the agent from doing the whole job.</p></li><li><a href="16-s2e6-the-company-of-the-future/S2E6%20The%20Company%20of%20the%20Future%20guide.html"><b>S2E6 · The Company of the Future</b></a><span class="sub">October 20, 2026 · 1:10:50</span><p>Twenty-one people, no managers and no fixed teams: a small crew with agents can run like a much bigger company.</p></li><li><a href="17-s2e7-culture-stops-slop/S2E7%20Culture%20Stops%20Slop%20guide.html"><b>S2E7 · Culture Stops Slop</b></a><span class="sub">October 30, 2026 · 1:00:26</span><p>You don&#x27;t stop bad code with mandatory review; you stop it with a culture where people own what they ship.</p></li><li><a href="18-s2e8-features-are-meaningless-now/S2E8%20Features%20Are%20Meaningless%20Now%20guide.html"><b>S2E8 · Features Are Meaningless Now</b></a> <span class="badge">Not in the playlist</span><span class="sub">November 18, 2026 · 1:10:34</span><p>When any feature can be dictated into existence, a feature list stops being a reason to choose a product.</p></li><li><a href="19-s2e9-how-to-spin-out-your-company/S2E9%20How%20to%20Spin%20Out%20Your%20Company%20guide.html"><b>S2E9 · How to Spin Out Your Company</b></a><span class="sub">December 9, 2026 · 1:03:55</span><p>If five agent-savvy people can outpace a department, the hard part is reshaping the company around them.</p></li></ol>
+</div><footer class="wrap" style="padding-top:24px">Playlist: <a href="https://www.youtube.com/playlist?list=PLhToAAkWJ58f-en2ifL9n5ixjzDPWnV9u">Raising An Agent on YouTube</a> · Transcripts: <a href="https://ampcode.com/podcast">ampcode.com/podcast</a></footer></body></html>
